@@ -535,45 +535,8 @@
     }
 
     /* ------------------------------------------------------------------
-       Takeaways + page nav
+       Page nav
        ------------------------------------------------------------------ */
-    .takeaway-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 12px;
-      margin: 0;
-      padding: 0;
-      list-style: none;
-    }
-
-    .takeaway {
-      display: grid;
-      grid-template-columns: auto minmax(0, 1fr);
-      gap: 12px;
-      align-items: start;
-      margin: 0 !important;
-      padding: 14px 16px !important;
-      border-left: 2px solid var(--spice) !important;
-    }
-
-    .takeaway:nth-child(even) {
-      border-left-color: var(--gold) !important;
-    }
-
-    .takeaway-num {
-      color: var(--spice) !important;
-      font-family: var(--display);
-      font-size: 1.4rem;
-      line-height: 1;
-    }
-
-    .takeaway p {
-      margin: 0 !important;
-      color: var(--beige) !important;
-      font-size: 0.84rem;
-      line-height: 1.6;
-    }
-
     .page-nav {
       display: flex;
       flex-wrap: wrap;
@@ -602,10 +565,6 @@
 
       .exercise-card {
         padding: 16px 15px !important;
-      }
-
-      .takeaway-grid {
-        grid-template-columns: 1fr;
       }
     }
   </style>
@@ -912,21 +871,6 @@ navigate("/success", { replace: true });</code></pre>
         </details>
       </article>
     </div>
-
-    <!-- ============ Takeaways ============ -->
-    <div class="section-heading section-heading-spaced">
-      <h2>Key takeaways</h2>
-      <p>Six rules for routing</p>
-    </div>
-
-    <ol class="takeaway-grid">
-      <li class="takeaway"><span class="takeaway-num">01</span><p><code>BrowserRouter</code> wraps the app, <code>Routes</code> holds the routes, <code>Route</code> maps a path to an element.</p></li>
-      <li class="takeaway"><span class="takeaway-num">02</span><p>Use <code>Link</code> or <code>NavLink</code> for internal navigation — never <code>&lt;a href&gt;</code>.</p></li>
-      <li class="takeaway"><span class="takeaway-num">03</span><p><code>NavLink</code> adds the active style automatically when the URL matches its <code>to</code> prop.</p></li>
-      <li class="takeaway"><span class="takeaway-num">04</span><p><code>useParams()</code> reads URL parameters such as <code>:id</code> — always as strings.</p></li>
-      <li class="takeaway"><span class="takeaway-num">05</span><p><code>useNavigate()</code> moves from code: after a form submit, a login, or a back button.</p></li>
-      <li class="takeaway"><span class="takeaway-num">06</span><p>Nested routes plus <code>Outlet</code> give one shared layout: navbar, footer, sidebars.</p></li>
-    </ol>
 
     <nav class="page-nav" aria-label="Related pages">
       <a class="btn" href="portfolio/index.html">Portfolio SPA</a>
