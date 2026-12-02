@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#15120F">
+  <meta name="description" content="Week 13: React forms and controlled components — controlled vs uncontrolled, multi-field handler, validation, useRef, accessibility, multi-step registration, student profile editor homework, study guide exercises, quizzes and key takeaways. Xasanov Elbek (202537363).">
+  <title>Week 13 · React Forms &amp; Controlled Components</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../dune-theme.css">
+  <style>
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0.5rem;
+      z-index: 9999;
+      padding: 0.55rem 1rem;
+      border: 1px solid var(--spice);
+      border-radius: var(--radius);
+      background: var(--surface-solid);
+      color: var(--gold);
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+
+    .skip-link:focus {
+      left: 0.5rem;
+    }
+
+    /* ------------------------------------------------------------------
+       Week 13 intro
+       ------------------------------------------------------------------ */
+    .week13-hero {
+      padding-top: clamp(96px, 14vw, 150px) !important;
+      padding-bottom: clamp(40px, 6vw, 64px) !important;
+    }
+
+    body:has(.banner) main {
+      padding-top: 34px !important;
+    }
+
+    .week13-hero .hero-kicker {
+      margin: 0 0 1em;
+      color: var(--spice) !important;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+    }
+
+    .week13-hero h1 {
+      margin: 0 !important;
+      color: var(--beige) !important;
+      font-size: clamp(2.3rem, 7vw, 4.6rem) !important;
+      letter-spacing: 0.04em;
+      line-height: 1;
+      text-transform: none;
+    }
+
+    .week13-hero .subtitle {
+      max-width: 680px;
+      margin: 1.2em auto 0 !important;
+      color: var(--beige) !important;
+      font-size: clamp(0.92rem, 1.6vw, 1.02rem);
+      line-height: 1.8;
+    }
+
+    .week13-hero .student {
+      display: inline-block;
+      margin-top: 1.6em;
+      padding: 0.7em 1.1em;
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--spice);
+      border-radius: var(--radius);
+      background: rgba(11, 9, 7, 0.55);
+      text-align: left;
+    }
+
+    .week13-hero .student-name {
+      margin: 0;
+      color: var(--gold) !important;
+      font-family: var(--display);
+      font-size: 1.15rem;
+      letter-spacing: 0.06em;
+    }
+
+    .week13-hero .student-id {
+      margin: 0.15em 0 0;
+      color: var(--muted) !important;
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .week13-hero .student-id strong {
+      color: var(--spice-bright) !important;
+      letter-spacing: 0.18em;
+    }
+
+    .week13-topics {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin: 1.8em 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .week13-topics li {
+      padding: 0.3em 0.8em;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(200, 117, 50, 0.1);
+      color: var(--sand) !important;
+      font-size: 0.64rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    /* ------------------------------------------------------------------
+       Section headings
+       ------------------------------------------------------------------ */
+    .section-heading {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      margin: 2.6rem 0 1.1rem;
+      padding-bottom: 0.7rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-heading h2 {
+      margin: 0 !important;
+      padding: 0 !important;
+      border: 0 !important;
+      font-size: clamp(1.45rem, 3vw, 2rem) !important;
+    }
+
+    .section-heading p {
+      margin: 0 !important;
+      color: var(--muted) !important;
+      font-size: 0.74rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .section-heading-spaced {
+      margin-top: 3.4rem;
+    }
+
+    .note {
+      margin: 0 0 1.4rem !important;
+      padding: 0.85em 1.1em !important;
+      font-size: 0.88rem;
+      line-height: 1.7;
+    }
+
+    .note a {
+      white-space: nowrap;
+    }
+
+    /* ------------------------------------------------------------------
+       Demo cards
+       ------------------------------------------------------------------ */
+    .exercise-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 18px;
+      align-items: stretch;
+      margin-bottom: 0.5rem;
+    }
+
+    .exercise-card {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      margin: 0 !important;
+      padding: 18px 20px !important;
+      border-left: 2px solid var(--spice) !important;
+    }
+
+    .exercise-card:nth-child(even) {
+      border-left-color: var(--gold) !important;
+    }
+
+    .exercise-card--wide {
+      grid-column: 1 / -1;
+    }
+
+    .exercise-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 0.4em;
+    }
+
+    .exercise-tag {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 38px;
+      padding: 0.2em 0.5em;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius);
+      background: rgba(200, 117, 50, 0.16);
+      color: var(--spice-bright) !important;
+      font-family: var(--mono);
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+    }
+
+    .exercise-head h3 {
+      margin: 0 !important;
+      color: var(--beige) !important;
+      font-size: 1.08rem !important;
+      letter-spacing: 0.01em;
+    }
+
+    .exercise-desc {
+      margin: 0 0 0.9em !important;
+      color: var(--muted) !important;
+      font-size: 0.84rem;
+      line-height: 1.65;
+    }
+
+    .demo {
+      display: grid;
+      align-content: start;
+      gap: 10px;
+      margin: 0 0 4px;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(11, 9, 7, 0.55);
+    }
+
+    .effect-demo {
+      display: grid;
+      gap: 10px;
+    }
+
+    .demo-fallback {
+      color: var(--muted) !important;
+      font-size: 0.82rem;
+    }
+
+    .demo-hint {
+      margin: 0 !important;
+      color: var(--muted) !important;
+      font-family: var(--body) !important;
+      font-size: 0.76rem !important;
+      font-weight: 400;
+      letter-spacing: 0.02em;
+      line-height: 1.5;
+    }
+
+    .preview {
+      margin: 0;
+      padding: 0 !important;
+      border: 0 !important;
+      background: transparent !important;
+      color: var(--beige) !important;
+      font-size: 0.88rem;
+    }
+
+    .preview strong {
+      color: var(--gold) !important;
+    }
+
+    .result-count {
+      margin: 0;
+      color: var(--muted) !important;
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.04em;
+    }
+
+    /* ------------------------------------------------------------------
+       Form controls used by the React demos
+       ------------------------------------------------------------------ */
+    .field-stack {
+      display: grid;
+      gap: 6px;
+    }
+
+    .field-label {
+      color: var(--sand) !important;
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .field-input,
+    .field-area {
+      width: 100%;
+      min-height: 38px;
+      font-size: 0.9rem;
+    }
+
+    .field-area {
+      resize: vertical;
+      min-height: 96px;
+    }
+
+    input[type="file"] {
+      color: var(--muted) !important;
+      font-size: 0.78rem !important;
+    }
+
+    input[type="file"]::file-selector-button {
+      margin-right: 10px;
+      padding: 0.55em 0.9em;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius);
+      background: var(--surface-2);
+      color: var(--gold);
+      font-family: var(--body);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    input[type="file"]::file-selector-button:hover {
+      border-color: var(--spice);
+      color: var(--spice-bright);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-text {
+      padding: 0.2em 0 !important;
+      border: 0 !important;
+      background: transparent !important;
+      color: var(--sand) !important;
+      font-size: 0.74rem !important;
+      text-decoration: underline;
+      text-transform: none;
+    }
+
+    .btn-text:hover {
+      background: transparent !important;
+      color: var(--spice-bright) !important;
+    }
+
+    .remove-btn {
+      padding: 0 0 0 6px !important;
+      border: 0 !important;
+      background: transparent !important;
+      color: var(--spice-bright) !important;
+      font-size: 0.78rem !important;
+      line-height: 1;
+      text-decoration: none;
+    }
+
+    .todo-check {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--beige) !important;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .todo-check input {
+      width: 16px;
+      height: 16px;
+      padding: 0 !important;
+      cursor: pointer;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      cursor: pointer;
+      transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease;
+    }
+
+    .chip:hover {
+      border-color: var(--spice) !important;
+      color: var(--spice-bright) !important;
+    }
+
+    .chip[aria-pressed="true"] {
+      border-color: var(--spice) !important;
+      background: rgba(200, 117, 50, 0.22) !important;
+      color: var(--beige) !important;
+    }
+
+    .check-list {
+      display: grid;
+      gap: 4px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .check-list li {
+      color: var(--beige) !important;
+      font-size: 0.86rem;
+    }
+
+    .status-line {
+      margin: 0;
+      color: var(--gold) !important;
+      font-size: 0.82rem;
+      line-height: 1.5;
+    }
+
+    .status-line--error {
+      color: var(--spice-bright) !important;
+    }
+
+    .profile-card {
+      display: grid;
+      gap: 12px;
+      padding: 16px !important;
+      border-left: 2px solid var(--spice) !important;
+    }
+
+    .profile-head {
+      display: grid;
+      grid-template-columns: 96px minmax(0, 1fr);
+      gap: 14px;
+      align-items: start;
+    }
+
+    .profile-avatar {
+      width: 96px;
+      height: 96px;
+      object-fit: cover;
+    }
+
+    .profile-name {
+      margin: 0;
+      color: var(--gold) !important;
+      font-family: var(--display);
+      font-size: 1.35rem;
+    }
+
+    .profile-login {
+      margin: 0.2em 0;
+      color: var(--spice-bright) !important;
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.06em;
+    }
+
+    .profile-bio {
+      margin: 0;
+      color: var(--beige) !important;
+      font-size: 0.86rem;
+      overflow-wrap: anywhere;
+    }
+
+    .code-block {
+      margin: 0;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      padding: 0;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    progress {
+      width: 100%;
+      height: 8px;
+      accent-color: var(--spice);
+    }
+
+    /* ------------------------------------------------------------------
+       Code disclosures
+       ------------------------------------------------------------------ */
+    .code-disclosure {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px dashed var(--line);
+    }
+
+    .code-disclosure summary {
+      color: var(--sand) !important;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .code-disclosure summary:hover {
+      color: var(--spice-bright) !important;
+    }
+
+    .code-disclosure pre {
+      margin: 10px 0 0 !important;
+    }
+
+    /* ------------------------------------------------------------------
+       Takeaways + page nav
+       ------------------------------------------------------------------ */
+    .takeaway-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .takeaway {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 12px;
+      align-items: start;
+      margin: 0 !important;
+      padding: 14px 16px !important;
+      border-left: 2px solid var(--spice) !important;
+    }
+
+    .takeaway:nth-child(even) {
+      border-left-color: var(--gold) !important;
+    }
+
+    .takeaway-num {
+      color: var(--spice) !important;
+      font-family: var(--display);
+      font-size: 1.4rem;
+      line-height: 1;
+    }
+
+    .takeaway p {
+      margin: 0 !important;
+      color: var(--beige) !important;
+      font-size: 0.84rem;
+      line-height: 1.6;
+    }
+
+    .page-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 2.6rem;
+      padding-top: 1.4rem;
+      border-top: 1px solid var(--line);
+    }
+
+    @media (max-width: 700px) {
+      .section-heading {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.35rem;
+      }
+
+      .exercise-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .exercise-card {
+        padding: 16px 15px !important;
+      }
+
+      .profile-head {
+        grid-template-columns: 72px minmax(0, 1fr);
+      }
+
+      .profile-avatar {
+        width: 72px;
+        height: 72px;
+      }
+
+      .takeaway-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body class="week13-page">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="banner week13-hero">
+    <p class="hero-kicker">Web Programming · K0126002 · Week 13 Monday</p>
+    <h1>React Forms &amp; Controlled Components</h1>
+    <p class="subtitle">
+      Controlled vs uncontrolled inputs, one handler for every field,
+      client-side validation, refs, accessible labels, a student profile
+      editor, a multi-step registration wizard, study guide practice and
+      key takeaways.
+    </p>
+
+    <div class="student">
+      <p class="student-name">Xasanov Elbek</p>
+      <p class="student-id">Student ID <strong>202537363</strong></p>
+    </div>
+
+    <ul class="week13-topics">
+      <li>Controlled inputs</li>
+      <li>value + onChange</li>
+      <li>One handler</li>
+      <li>Validation</li>
+      <li>useRef</li>
+      <li>Accessibility</li>
+    </ul>
+  </header>
+
+  <main id="main">
+    <div class="section-heading">
+      <h2>React in my personal page</h2>
+      <p>Portfolio contact form</p>
+    </div>
+
+    <p class="note">
+      The portfolio's contact section uses the Week 13 multi-field handler
+      pattern with validation and an errors object.
+      <a href="../portfolio/">Open the portfolio &rarr;</a>
+    </p>
+
+    <div class="section-heading">
+      <h2>Form samples</h2>
+      <p>Controlled components and friends</p>
+    </div>
+
+    <p class="note">
+      Seven live demos from the lecture: controlled vs uncontrolled, the
+      controlled input pattern, select/textarea/checkbox/radio, one handler
+      for all fields, form submission with status, client-side validation,
+      and useRef for focus and file inputs.
+    </p>
+
+    <div class="exercise-grid">
+      <article class="exercise-card" id="sample-01">
+        <header class="exercise-head"><span class="exercise-tag">01</span><h3>Controlled vs uncontrolled</h3></header>
+        <p class="exercise-desc">Three inputs: a controlled one, a stuck one (value without onChange) and an uncontrolled one read through a ref.</p>
+        <div class="demo" data-demo="controlled-vs-uncontrolled"><noscript><p class="demo-fallback">This interactive demo needs JavaScript. The code is below.</p></noscript></div>
+        <details class="code-disclosure"><summary>View React code</summary><pre><code>&lt;input value={text} onChange={e =&gt; setText(e.target.value)} /&gt;
+&lt;input value="I cannot be edited" /&gt;  {/* stuck */}
+&lt;input ref={inputRef} defaultValue="..." /&gt;</code></pre></details>
+      </article>
+
+      <article class="exercise-card" id="sample-02">
+        <header class="exercise-head"><span class="exercise-tag">02</span><h3>Controlled input pattern</h3></header>
+        <p class="exercise-desc">A search bar whose value lives in state, with a live character count and a Clear button that resets state.</p>
+        <div class="demo" data-demo="search-bar"><noscript><p class="demo-fallback">This interactive demo needs JavaScript. The code is below.</p></noscript></div>
+        <details class="code-disclosure"><summary>View React code</summary><pre><code>&lt;input value={query} onChange={e =&gt; setQuery(e.target.value)} /&gt;
+&lt;span&gt;{query.length} / 100&lt;/span&gt;
+&lt;button onClick={() =&gt; setQuery('')}&gt;Clear&lt;/button&gt;</code></pre></details>
+      </article>
+
+      <article class="exercise-card" id="sample-03">
+        <header class="exercise-head"><span class="exercise-tag">03</span><h3>Select, textarea, checkbox, radio</h3></header>
+        <p class="exercise-desc">A preference form: select uses value on the select, textarea uses value not children, checkbox uses checked, radio uses checked === value.</p>
+        <div class="demo" data-demo="preference-form"><noscript><p class="demo-fallback">This interactive demo needs JavaScript. The code is below.</p></noscript></div>
+        <details class="code-disclosure"><summary>View React code</summary><pre><code>&lt;select value={country} onChange={...}&gt;...&lt;/select&gt;
+&lt;textarea value={bio} onChange={...} /&gt;
+&lt;input type="checkbox" checked={agree} onChange={...} /&gt;
+&lt;input type="radio" checked={plan === 'free'} onChange={...} /&gt;</code></pre></details>
+      </article>
+
+      <article class="exercise-card" id="sample-04">
+        <header class="exercise-head"><span class="exercise-tag">04</span><h3>One handler for all fields</h3></header>
+        <p class="exercise-desc">A single handleChange reads e.target.name and uses a computed property key to update the right field of a form object.</p>
+        <div class="demo" data-demo="registration-form"><noscript><p class="demo-fallback">This interactive demo needs JavaScript. The code is below.</p></noscript></div>
+        <details class="code-disclosure"><summary>View React code</summary><pre><code>const handleChange = (e) =&gt; {
+  const { name, value, type, checked } = e.target;
+  setForm(prev =&gt; ({ ...prev, [name]: type === 'checkbox' ? checked : value }));
+};</code></pre></details>
+      </article>
+
+      <article class="exercise-card" id="sample-05">
+        <header class="exercise-head"><span class="exercise-tag">05</span><h3>Form submission and status</h3></header>
+        <p class="exercise-desc">A login form with e.preventDefault(), a loading state that disables the button, and success/error feedback.</p>
+        <div class="demo" data-demo="login-form"><noscript><p class="demo-fallback">This interactive demo needs JavaScript. The code is below.</p></noscript></div>
+        <details class="code-disclosure"><summary>View React code</summary><pre><code>const handleSubmit = async (e) =&gt; {
+  e.preventDefault();
+  setStatus('loading');
+  // fetch...
+};</code></pre></details>
+      </article>
+
+      <article class="exercise-card" id="sample-06">
+        <header class="exercise-head"><span class="exercise-tag">06</span><h3>Client-side validation</h3></header>
+        <p class="exercise-desc">A registration form that builds an errors object and shows field-level messages; an empty object means valid.</p>
+        <div class="demo" data-demo="register-validation"><noscript><p class="demo-fallback">This interactive demo needs JavaScript. The code is below.</p></noscript></div>
+        <details class="code-disclosure"><summary>View React code</summary><pre><code>const errs = {};
+if (!form.name.trim()) errs.name = 'Name is required';
+if (Object.keys(errs).length) { setErrors(errs); return; }</code></pre></details>
+      </article>
+
+      <article class="exercise-card" id="sample-07">
+        <header class="exercise-head"><span class="exercise-tag">07</span><h3>useRef: focus and file inputs</h3></header>
+        <p class="exercise-desc">Focus and select text with a ref, and read a chosen file from an uncontrolled file input.</p>
+        <div class="demo" data-demo="focus-and-file"><noscript><p class="demo-fallback">This interactive demo needs JavaScript. The code is below.</p></noscript></div>
+        <details class="code-disclosure"><summary>View React code</summary><pre><code>const inputRef = useRef(null);
+inputRef.current.focus();
+const file = fileRef.current.files[0];</code></pre></details>
+      </article>
+    </div>
+
+    <div class="section-heading section-heading-spaced">
+      <h2>Homework — Student Profile Editor</h2>
+      <p>Full form for a student management system</p>
+    </div>
+
+    <p class="note">
+      Fields: name, student ID (10 digits), major (dropdown), year (1-4
+      radio), bio, photo (file + preview). Validate all required; ID exactly
+      10 digits; bio under 200 characters. Live bio counter. On submit show a
+      Profile Preview card. Stretch: skills as tags.
+    </p>
+
+    <div class="exercise-grid">
+      <article class="exercise-card exercise-card--wide" id="homework-profile">
+        <header class="exercise-head"><span class="exercise-tag">HW</span><h3>Student Profile Editor</h3></header>
+        <p class="exercise-desc">A complete controlled form with validation, a live bio counter, photo preview and a profile preview card on submit.</p>
+        <div class="demo" data-demo="profile-editor"><noscript><p class="demo-fallback">This interactive demo needs JavaScript. The code is below.</p></noscript></div>
+        <details class="code-disclosure"><summary>View React code</summary><pre><code>const [form, setForm] = useState({ name: '', studentId: '', major, year: '1', bio: '', skills: [] });
+// validation, photo preview, skills tags...</code></pre></details>
+      </article>
+    </div>
+
+    <div class="section-heading section-heading-spaced">
+      <h2>Code Challenge — Multi-Step Registration</h2>
+      <p>3 steps with per-step validation</p>
+    </div>
+
+    <p class="note">
+      A 3-step wizard: personal info, account setup, preferences. Validate
+      each step before Next is enabled; keep entered data; show a review
+      summary; submit logs the form object.
+    </p>
+
+    <div class="exercise-grid">
+      <article class="exercise-card exercise-card--wide" id="challenge-wizard">
+        <header class="exercise-head"><span class="exercise-tag">CC</span><h3>Multi-step registration wizard</h3></header>
+        <p class="exercise-desc">Step 1: name and email. Step 2: username, password, confirm. Step 3: role (radio), newsletter (checkbox), review. Per-step validation derived from state.</p>
+        <div class="demo" data-demo="multi-step"><noscript><p class="demo-fallback">This interactive demo needs JavaScript. The code is below.</p></noscript></div>
+        <details class="code-disclosure"><summary>View React code</summary><pre><code>const errors = validateStep(step, form);
+const valid = Object.keys(errors).length === 0;
+// Next disabled until valid; Previous keeps data</code></pre></details>
+      </article>
+    </div>
+
+    <div class="section-heading section-heading-spaced">
+      <h2>Study Guide Practice</h2>
+      <p>Exercises 1 to 3</p>
+    </div>
+
+    <p class="note">
+      Three exercises from the study guide: a live character counter, a
+      contact form with validation, and a skills checklist with a counter.
+    </p>
+
+    <div class="exercise-grid">
+      <article class="exercise-card" id="practice-bio">
+        <header class="exercise-head"><span class="exercise-tag">E1</span><h3>Live character counter</h3></header>
+        <p class="exercise-desc">A controlled textarea with a 200-character maximum, a live count, and disabled state at the limit.</p>
+        <div class="demo" data-demo="bio-field"><noscript><p class="demo-fallback">This interactive demo needs JavaScript. The code is below.</p></noscript></div>
+        <details class="code-disclosure"><summary>View React code</summary><pre><code>&lt;textarea value={bio} onChange={e =&gt; setBio(e.target.value.slice(0, 200))} /&gt;
+&lt;p&gt;{bio.length} / 200&lt;/p&gt;</code></pre></details>
+      </article>
+
+      <article class="exercise-card" id="practice-contact">
+        <header class="exercise-head"><span class="exercise-tag">E2</span><h3>Contact form with validation</h3></header>
+        <p class="exercise-desc">Name, email and message fields validated on submit, with errors next to each field and a thank-you message on success.</p>
+        <div class="demo" data-demo="contact-form"><noscript><p class="demo-fallback">This interactive demo needs JavaScript. The code is below.</p></noscript></div>
+        <details class="code-disclosure"><summary>View React code</summary><pre><code>if (!form.name.trim()) errs.name = 'Name is required';
+if (Object.keys(errs).length) { setErrors(errs); return; }
+setSubmitted(true);</code></pre></details>
+      </article>
+
+      <article class="exercise-card" id="practice-skills">
+        <header class="exercise-head"><span class="exercise-tag">E3</span><h3>Skills checklist with counter</h3></header>
+        <p class="exercise-desc">Six skills as checkboxes with a live selected count and a warning when more than three are selected.</p>
+        <div class="demo" data-demo="skill-picker"><noscript><p class="demo-fallback">This interactive demo needs JavaScript. The code is below.</p></noscript></div>
+        <details class="code-disclosure"><summary>View React code</summary><pre><code>checked={selected.includes(skill)}
+onChange={e =&gt; toggle(skill, e.target.checked)}</code></pre></details>
+      </article>
+    </div>
+
+    <div class="section-heading section-heading-spaced">
+      <h2>Accessibility in Forms</h2>
+      <p>Labels, ARIA, keyboard</p>
+    </div>
+
+    <p class="note">
+      Link labels to inputs with htmlFor/id, mark invalid fields with
+      aria-invalid, and connect error messages with aria-describedby.
+    </p>
+
+    <div class="exercise-grid">
+      <article class="exercise-card" id="accessibility-form">
+        <header class="exercise-head"><span class="exercise-tag">A11Y</span><h3>Accessible form</h3></header>
+        <p class="exercise-desc">An email field with a linked label, aria-required, aria-invalid and an aria-describedby error message.</p>
+        <div class="demo" data-demo="accessible-form"><noscript><p class="demo-fallback">This interactive demo needs JavaScript. The code is below.</p></noscript></div>
+        <details class="code-disclosure"><summary>View React code</summary><pre><code>&lt;label htmlFor="email"&gt;Email&lt;/label&gt;
+&lt;input id="email" aria-invalid={!!error} aria-describedby={error ? 'email-error' : undefined} /&gt;
+&lt;p id="email-error"&gt;{error}&lt;/p&gt;</code></pre></details>
+      </article>
+    </div>
+
+    <div class="section-heading section-heading-spaced">
+      <h2>Practice Challenge — Course Evaluation Form</h2>
+      <p>Live app</p>
+    </div>
+
+    <div class="exercise-grid">
+      <article class="exercise-card exercise-card--wide" id="challenge-eval">
+        <header class="exercise-head"><span class="exercise-tag">EVAL</span><h3>Course evaluation form</h3></header>
+        <p class="exercise-desc">
+          A course feedback form: student name, 8-digit student ID, star rating,
+          optional topics, and comments with a live 300-character counter.
+          Submit anonymously or with your student ID and name. Validates on
+          submit, thanks the student by name, and disables the submit button
+          while a required field is empty.
+        </p>
+        <div class="btn-row">
+          <a class="btn" href="course-feedback.html">Open live app &rarr;</a>
+        </div>
+      </article>
+    </div>
+
+    <div class="section-heading section-heading-spaced">
+      <h2>Key takeaways</h2>
+      <p>Five rules for React forms</p>
+    </div>
+
+    <ol class="takeaway-grid">
+      <li class="takeaway"><span class="takeaway-num">01</span><p>Controlled input: <code>value={state}</code> + <code>onChange</code>. React owns the value.</p></li>
+      <li class="takeaway"><span class="takeaway-num">02</span><p>One handler for all fields: read <code>e.target.name</code> and use <code>[name]: value</code>.</p></li>
+      <li class="takeaway"><span class="takeaway-num">03</span><p>Always <code>e.preventDefault()</code> in <code>onSubmit</code> to stop the page reload.</p></li>
+      <li class="takeaway"><span class="takeaway-num">04</span><p>Validation: build an errors object; an empty object means all fields are valid.</p></li>
+      <li class="takeaway"><span class="takeaway-num">05</span><p>File inputs must use <code>useRef</code> — they cannot be controlled by React state.</p></li>
+    </ol>
+
+    <nav class="page-nav" aria-label="Related pages">
+      <a class="btn btn-ghost" href="../week12/task1.html">Week 12 · Shopping cart</a>
+      <a class="btn btn-ghost" href="../week12/task2.html">Week 12 · State exercises</a>
+      <a class="btn btn-ghost" href="../week12_2/task1.html">Week 12.2 · React effects</a>
+      <a class="btn btn-ghost" href="../portfolio/">Portfolio</a>
+      <a class="btn btn-ghost" href="../index.html">Course archive</a>
+    </nav>
+  </main>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js" crossorigin></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js" crossorigin></script>
+  <script defer src="app.js?v=1"></script>
+  <script src="../reveal.js"></script>
+  <script src="../dune.js" data-root="../" data-week="Week 13" defer></script>
+</body>
+</html>
