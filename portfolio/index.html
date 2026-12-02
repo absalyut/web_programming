@@ -104,6 +104,10 @@
     .contact-success p { color: var(--beige) !important; font-size: 0.9rem; line-height: 1.6; }
     .form-note { color: var(--muted) !important; font-size: 0.85rem; line-height: 1.6; }
     .portfolio-footer { text-align: center; padding: 40px 20px; border-top: 1px solid var(--line); color: var(--muted) !important; font-size: 0.8rem; letter-spacing: 0.1em; }
+
+    @media (max-width: 760px) {
+      .dune-topbar-links .nav-spa { display: none; }
+    }
     @media (max-width: 760px) {
       .two-col { grid-template-columns: 1fr; }
       .contact-layout { grid-template-columns: 1fr; }
@@ -121,6 +125,7 @@
       <a href="#projects">Projects</a>
       <a href="#contact">Contact</a>
       <a href="https://github.com/absalyut" target="_blank" rel="noopener">GitHub</a>
+      <a href="../week13_2/portfolio/" class="nav-spa">React SPA ↗</a>
       <a href="../index.html">Course ↗</a>
 
     </div>
@@ -363,7 +368,7 @@
 
   <footer class="portfolio-footer">
     <p>&copy; 2026 Xasanov Elbek · 202537363 · Web Programming · Gachon University</p>
-    <p style="margin-top:8px"><a href="../index.html" style="color:var(--gold)">← Back to course archive</a></p>
+    <p style="margin-top:8px"><a href="../index.html" style="color:var(--gold)">← Back to all weeks</a> · <a href="../week13_2/portfolio/" style="color:var(--gold)">React Router SPA</a></p>
   </footer>
 
   <button id="back-to-top" aria-label="Back to top" style="position:fixed;bottom:24px;right:24px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--gold);font-size:1.2rem;cursor:pointer;opacity:0;pointer-events:none;transition:opacity 0.3s,transform 0.3s;z-index:50">↑</button>

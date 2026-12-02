@@ -1,0 +1,568 @@
+/* Course Catalog — Dune-themed React Router practice app.
+   Every rule is scoped to .cc-app so the same file works embedded in the
+   Week 13.2 lesson and as a standalone page. */
+
+.cc-app {
+  --cc-line: rgba(201, 163, 106, 0.24);
+  --cc-line-strong: rgba(201, 163, 106, 0.5);
+  --cc-panel: rgba(41, 32, 24, 0.82);
+  --cc-panel-2: rgba(58, 44, 32, 0.72);
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  color: var(--beige);
+  font-family: var(--body);
+  line-height: 1.65;
+}
+
+body.cc-standalone {
+  width: 100% !important;
+  min-height: 100vh;
+  margin: 0 !important;
+  padding: 0 !important;
+  background-color: var(--dune-black) !important;
+  background-image:
+    radial-gradient(900px 480px at 84% -6%, rgba(200, 117, 50, 0.15), transparent 68%),
+    radial-gradient(760px 420px at -8% 18%, rgba(201, 163, 106, 0.08), transparent 70%),
+    linear-gradient(180deg, #15120f 0%, #1a1511 46%, #15120f 100%) !important;
+  background-attachment: fixed !important;
+}
+
+body.cc-standalone:has(main) main.cc-main {
+  width: min(100% - 40px, 980px);
+  max-width: 980px;
+  margin: 0 auto;
+  padding: clamp(26px, 5vw, 52px) 0 clamp(44px, 7vw, 70px);
+}
+
+body.cc-standalone #root {
+  min-height: 100vh;
+}
+
+.cc-app *,
+.cc-app *::before,
+.cc-app *::after {
+  box-sizing: border-box;
+}
+
+.cc-app a {
+  color: var(--gold);
+  text-decoration: none;
+}
+
+.cc-app a:hover {
+  color: var(--beige);
+}
+
+.cc-app a:focus-visible,
+.cc-app button:focus-visible {
+  outline: 2px solid var(--spice-bright);
+  outline-offset: 3px;
+}
+
+/* ---------------------------------------------------------------- header */
+.cc-app .cc-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 24px;
+  padding: 16px clamp(16px, 4vw, 34px);
+  border-bottom: 1px solid var(--cc-line);
+  background: rgba(15, 13, 11, 0.9);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+body.cc-standalone .cc-app .cc-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.cc-app .cc-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--gold) !important;
+  text-decoration: none;
+}
+
+.cc-app .cc-brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--cc-line-strong);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, rgba(224, 146, 74, 0.35), rgba(21, 18, 15, 0.9));
+  color: var(--beige) !important;
+  font-family: var(--display);
+  font-size: 0.86rem;
+  letter-spacing: 0.08em;
+  box-shadow: 0 0 24px rgba(200, 117, 50, 0.22);
+}
+
+.cc-app .cc-brand-text {
+  display: grid;
+  gap: 1px;
+  line-height: 1.25;
+}
+
+.cc-app .cc-brand-text strong {
+  color: var(--beige);
+  font-family: var(--display);
+  font-size: 1.02rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.cc-app .cc-brand-text span {
+  color: var(--muted);
+  font-size: 0.6rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.cc-app .cc-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.cc-app .cc-nav-link {
+  padding: 0.45em 0.95em;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  color: var(--muted) !important;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: border-color 160ms ease, color 160ms ease, background 160ms ease;
+}
+
+.cc-app .cc-nav-link:hover {
+  border-color: var(--cc-line);
+  color: var(--gold) !important;
+}
+
+.cc-app .cc-nav-link.is-active {
+  border-color: var(--cc-line-strong);
+  background: rgba(200, 117, 50, 0.16);
+  color: var(--gold) !important;
+}
+
+.cc-app .cc-lesson-link {
+  padding: 0.45em 0.95em;
+  border: 1px dashed var(--cc-line);
+  border-radius: 999px;
+  color: var(--spice-bright) !important;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.cc-app .cc-lesson-link:hover {
+  border-color: var(--spice);
+  color: var(--beige) !important;
+}
+
+/* ------------------------------------------------------------------ main */
+.cc-app .cc-main {
+  flex: 1;
+  width: 100%;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: clamp(26px, 5vw, 52px) clamp(16px, 4vw, 30px) clamp(44px, 7vw, 70px);
+}
+
+.cc-app .cc-page {
+  display: grid;
+  gap: 16px;
+  align-content: start;
+  animation: cc-fade 320ms ease both;
+}
+
+@keyframes cc-fade {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.cc-app .cc-page--center {
+  text-align: center;
+  justify-items: center;
+  padding: clamp(20px, 6vw, 56px) 0;
+}
+
+.cc-app .cc-kicker {
+  margin: 0;
+  color: var(--spice-bright);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+.cc-app .cc-h1 {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: var(--beige);
+  font-family: var(--display);
+  font-size: clamp(1.9rem, 5vw, 3.1rem);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  line-height: 1.08;
+}
+
+.cc-app .cc-text {
+  max-width: 660px;
+  margin: 0;
+  color: var(--sand);
+  font-size: 0.95rem;
+  line-height: 1.75;
+}
+
+.cc-app .cc-muted {
+  margin: 0;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.02em;
+}
+
+.cc-app .cc-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+/* --------------------------------------------------------------- buttons */
+.cc-app .cc-btn,
+.cc-app button.cc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0.68em 1.2em !important;
+  border: 1px solid var(--cc-line-strong) !important;
+  border-radius: var(--radius) !important;
+  background: rgba(41, 32, 24, 0.9) !important;
+  color: var(--gold) !important;
+  font-family: var(--body) !important;
+  font-size: 0.68rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.14em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 160ms ease, background 160ms ease, color 160ms ease;
+}
+
+.cc-app .cc-btn:hover,
+.cc-app button.cc-btn:hover {
+  border-color: var(--spice) !important;
+  background: rgba(200, 117, 50, 0.18) !important;
+  color: var(--beige) !important;
+  transform: none;
+  box-shadow: none;
+}
+
+.cc-app .cc-btn--primary,
+.cc-app button.cc-btn--primary {
+  border-color: rgba(200, 117, 50, 0.75) !important;
+  background: linear-gradient(135deg, #a95c26, var(--spice)) !important;
+  color: #fff8e9 !important;
+}
+
+.cc-app .cc-btn--primary:hover,
+.cc-app button.cc-btn--primary:hover {
+  background: linear-gradient(135deg, #b9662a, var(--spice-bright)) !important;
+  color: #fff !important;
+}
+
+.cc-app .cc-btn--text {
+  padding: 0.2em 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  color: var(--sand) !important;
+  font-size: 0.72rem !important;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.cc-app .cc-btn--text:hover {
+  background: transparent !important;
+  color: var(--spice-bright) !important;
+}
+
+/* ------------------------------------------------------------- home grid */
+.cc-app .cc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.cc-app .cc-card {
+  display: grid;
+  gap: 4px;
+  padding: 18px 18px 16px;
+  border: 1px solid var(--cc-line);
+  border-left: 2px solid var(--spice);
+  border-radius: var(--radius);
+  background: linear-gradient(150deg, var(--cc-panel-2), rgba(21, 18, 15, 0.94));
+}
+
+.cc-app .cc-card:nth-child(even) {
+  border-left-color: var(--gold);
+}
+
+.cc-app .cc-card strong {
+  color: var(--gold);
+  font-family: var(--display);
+  font-size: 2rem;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.cc-app .cc-card span {
+  color: var(--muted);
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* ---------------------------------------------------------- course list */
+.cc-app .cc-course-list {
+  display: grid;
+  gap: 10px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cc-app .cc-course {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  padding: 16px 18px;
+  border: 1px solid var(--cc-line);
+  border-left: 2px solid var(--spice);
+  border-radius: var(--radius);
+  background: var(--cc-panel);
+  transition: border-color 160ms ease, background 160ms ease;
+}
+
+.cc-app .cc-course:nth-child(even) {
+  border-left-color: var(--gold);
+}
+
+.cc-app .cc-course:hover {
+  border-color: var(--cc-line-strong);
+  background: rgba(58, 44, 32, 0.8);
+}
+
+.cc-app .cc-course-main {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.cc-app .cc-course-title {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-family: var(--display);
+  font-size: 1.24rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  line-height: 1.25;
+}
+
+.cc-app .cc-course-title a {
+  color: var(--beige) !important;
+}
+
+.cc-app .cc-course-title a:hover {
+  color: var(--gold) !important;
+}
+
+.cc-app .cc-course-meta {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.74rem;
+  letter-spacing: 0.04em;
+}
+
+.cc-app .cc-course-link {
+  color: var(--spice-bright) !important;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* --------------------------------------------------------- detail facts */
+.cc-app .cc-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1px;
+  margin: 6px 0 0;
+  border: 1px solid var(--cc-line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--cc-line);
+}
+
+.cc-app .cc-facts > div {
+  display: grid;
+  gap: 2px;
+  padding: 12px 14px;
+  background: var(--cc-panel);
+}
+
+.cc-app .cc-facts dt {
+  color: var(--spice-bright);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.cc-app .cc-facts dd {
+  margin: 0;
+  color: var(--beige);
+  font-size: 0.86rem;
+}
+
+.cc-app .cc-points {
+  display: grid;
+  gap: 6px;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cc-app .cc-points li {
+  padding: 9px 13px;
+  border: 1px solid var(--cc-line);
+  border-left: 2px solid var(--gold);
+  border-radius: var(--radius);
+  background: var(--cc-panel);
+  color: var(--beige);
+  font-size: 0.84rem;
+}
+
+/* --------------------------------------------------------------- footer */
+.cc-app .cc-footer {
+  padding: 20px clamp(16px, 4vw, 34px);
+  border-top: 1px solid var(--cc-line);
+  background: rgba(11, 9, 7, 0.72);
+  text-align: center;
+}
+
+.cc-app .cc-footer p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* --------------------------------------------------- embedded overrides */
+.demo .cc-app {
+  border: 1px solid var(--cc-line);
+  border-radius: var(--radius);
+  background: rgba(11, 9, 7, 0.55);
+  overflow: hidden;
+}
+
+.demo .cc-app .cc-header {
+  position: static;
+  padding: 10px 12px;
+}
+
+.demo .cc-app .cc-brand-mark {
+  width: 28px;
+  height: 28px;
+  font-size: 0.66rem;
+}
+
+.demo .cc-app .cc-brand-text strong {
+  font-size: 0.8rem;
+}
+
+.demo .cc-app .cc-brand-text span {
+  display: none;
+}
+
+.demo .cc-app .cc-main {
+  padding: 16px 14px 20px;
+}
+
+.demo .cc-app .cc-h1 {
+  font-size: 1.45rem;
+}
+
+.demo .cc-app .cc-text {
+  font-size: 0.82rem;
+}
+
+.demo .cc-app .cc-grid {
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+}
+
+.demo .cc-app .cc-card {
+  padding: 12px;
+}
+
+.demo .cc-app .cc-card strong {
+  font-size: 1.5rem;
+}
+
+.demo .cc-app .cc-course {
+  padding: 11px 12px;
+}
+
+.demo .cc-app .cc-course-title {
+  font-size: 1rem;
+}
+
+.demo .cc-app .cc-footer {
+  padding: 10px 12px;
+}
+
+.demo .cc-app .cc-footer p {
+  font-size: 0.58rem;
+}
+
+@media (max-width: 560px) {
+  .cc-app .cc-header {
+    align-items: flex-start;
+  }
+
+  .cc-app .cc-course {
+    align-items: flex-start;
+  }
+
+  .cc-app .cc-facts {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cc-app .cc-page {
+    animation: none;
+  }
+}
