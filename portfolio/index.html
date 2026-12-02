@@ -88,9 +88,25 @@
     .contact-box { border: 1px solid var(--line); background: var(--surface); border-radius: var(--radius); padding: clamp(24px, 4vw, 40px); display: grid; gap: 18px; }
     .contact-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
     .contact-row a { color: var(--gold) !important; font-weight: 600; }
+    .contact-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 24px; align-items: start; }
+    .contact-form { display: grid; gap: 14px; padding: clamp(22px, 3vw, 32px); border: 1px solid var(--line); border-radius: var(--radius); background: linear-gradient(155deg, rgba(58, 44, 32, 0.55), rgba(26, 21, 17, 0.94)); }
+    .contact-form h3 { margin: 0; color: var(--gold) !important; font-family: var(--display); font-size: 1.35rem; letter-spacing: 0.04em; }
+    .contact-form .form-intro { margin: 0; color: var(--muted) !important; font-size: 0.85rem; line-height: 1.6; }
+    .form-field { display: grid; gap: 6px; }
+    .form-label { color: var(--spice-bright) !important; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; }
+    .form-input { width: 100%; font-size: 0.9rem; }
+    textarea.form-input { min-height: 110px; resize: vertical; }
+    .form-error { margin: 0; color: var(--spice-bright) !important; font-size: 0.78rem; line-height: 1.4; }
+    .form-counter { margin: 0; color: var(--muted) !important; font-size: 0.7rem; letter-spacing: 0.06em; text-align: right; }
+    .form-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 4px; }
+    .contact-form .btn { justify-self: start; }
+    .contact-success { border-left: 3px solid var(--gold); }
+    .contact-success p { color: var(--beige) !important; font-size: 0.9rem; line-height: 1.6; }
+    .form-note { color: var(--muted) !important; font-size: 0.85rem; line-height: 1.6; }
     .portfolio-footer { text-align: center; padding: 40px 20px; border-top: 1px solid var(--line); color: var(--muted) !important; font-size: 0.8rem; letter-spacing: 0.1em; }
     @media (max-width: 760px) {
       .two-col { grid-template-columns: 1fr; }
+      .contact-layout { grid-template-columns: 1fr; }
       .hero-stats { grid-template-columns: 1fr; }
       .hero-stats div { border-right: 0; border-bottom: 1px solid var(--line); }
       .hero-stats div:last-child { border-bottom: 0; }
@@ -123,9 +139,9 @@
         <a class="btn btn-ghost" href="https://github.com/absalyut" target="_blank" rel="noopener">GitHub profile</a>
       </div>
       <div class="hero-stats">
-        <div><strong>69+</strong><span>course tasks</span></div>
+        <div><strong>70+</strong><span>course tasks</span></div>
         <div><strong>100</strong><span>Lighthouse score</span></div>
-        <div><strong>12</strong><span>weeks of practice</span></div>
+        <div><strong>13</strong><span>weeks of practice</span></div>
       </div>
     </div>
   </header>
@@ -298,6 +314,7 @@
           <li><span class="when">Week 10</span><h3>Git and deployment</h3><p>Branches, merges, commits and publishing with GitHub Pages.</p></li>
           <li><span class="when">Week 11</span><h3>React</h3><p>Components, props, lists, conditional rendering and a filterable gallery.</p></li>
           <li><span class="when">Week 12</span><h3>React State &amp; Effects</h3><p>The useState and useEffect hooks, immutable updates, Open-Meteo API data fetching and cleanup functions.</p></li>
+          <li><span class="when">Week 13</span><h3>React Forms</h3><p>Controlled inputs, one handler for every field, validation with an errors object and accessible form feedback — used by the contact form above.</p></li>
         </ul>
       </div>
     </section>
@@ -306,30 +323,38 @@
       <div class="container">
         <p class="eyebrow">Get in touch</p>
         <h2>Contact</h2>
-        <div class="contact-box">
-          <div class="contact-row">
-            <span style="color:var(--muted)">Name</span>
-            <strong style="color:var(--beige)">Xasanov Elbek</strong>
+        <div class="contact-layout">
+          <div class="contact-box">
+            <div class="contact-row">
+              <span style="color:var(--muted)">Name</span>
+              <strong style="color:var(--beige)">Xasanov Elbek</strong>
+            </div>
+            <div class="contact-row">
+              <span style="color:var(--muted)">Student ID</span>
+              <strong style="color:var(--beige)">202537363</strong>
+            </div>
+            <div class="contact-row">
+              <span style="color:var(--muted)">University</span>
+              <strong style="color:var(--beige)">Gachon University · K0126002</strong>
+            </div>
+            <div class="contact-row">
+              <span style="color:var(--muted)">GitHub</span>
+              <a href="https://github.com/absalyut" target="_blank" rel="noopener">github.com/absalyut</a>
+            </div>
+            <div class="contact-row">
+              <span style="color:var(--muted)">Course page</span>
+              <a href="https://absalyut.github.io/web_programming/" target="_blank" rel="noopener">absalyut.github.io/web_programming</a>
+            </div>
+            <div class="contact-row">
+              <span style="color:var(--muted)">Email</span>
+              <a href="mailto:xasanove879@gmail.com">xasanove879@gmail.com</a>
+            </div>
           </div>
-          <div class="contact-row">
-            <span style="color:var(--muted)">Student ID</span>
-            <strong style="color:var(--beige)">202537363</strong>
-          </div>
-          <div class="contact-row">
-            <span style="color:var(--muted)">University</span>
-            <strong style="color:var(--beige)">Gachon University · K0126002</strong>
-          </div>
-          <div class="contact-row">
-            <span style="color:var(--muted)">GitHub</span>
-            <a href="https://github.com/absalyut" target="_blank" rel="noopener">github.com/absalyut</a>
-          </div>
-          <div class="contact-row">
-            <span style="color:var(--muted)">Course page</span>
-            <a href="https://absalyut.github.io/web_programming/" target="_blank" rel="noopener">absalyut.github.io/web_programming</a>
-          </div>
-          <div class="contact-row">
-            <span style="color:var(--muted)">Email</span>
-            <a href="mailto:xasanove879@gmail.com">xasanove879@gmail.com</a>
+
+          <div id="portfolio-contact-form">
+            <noscript>
+              <p class="form-note">This contact form needs JavaScript. You can email me directly at <a href="mailto:xasanove879@gmail.com">xasanove879@gmail.com</a>.</p>
+            </noscript>
           </div>
         </div>
       </div>
@@ -342,6 +367,9 @@
   </footer>
 
   <button id="back-to-top" aria-label="Back to top" style="position:fixed;bottom:24px;right:24px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--gold);font-size:1.2rem;cursor:pointer;opacity:0;pointer-events:none;transition:opacity 0.3s,transform 0.3s;z-index:50">↑</button>
+  <script defer src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js" crossorigin></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js" crossorigin></script>
+  <script defer src="contact-form.js"></script>
   <script src="../dune.js" data-root="../" data-week="Portfolio" data-no-topbar defer></script>
   <script src="../reveal.js"></script>
   <script>
