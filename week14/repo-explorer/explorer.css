@@ -1,0 +1,520 @@
+/* GitHub Repository Explorer — Dune-themed styles.
+   Core widget styles are scoped under .re-app so the same component can sit
+   inside the Week 14 lesson page without leaking into the rest of the page. */
+
+body.re-standalone {
+  width: 100% !important;
+  max-width: none !important;
+  min-height: 100vh;
+  margin: 0 !important;
+  padding: 0 !important;
+  background-color: var(--dune-black) !important;
+  background-image:
+    radial-gradient(900px 480px at 84% -6%, rgba(200, 117, 50, 0.15), transparent 68%),
+    radial-gradient(760px 420px at -8% 18%, rgba(201, 163, 106, 0.08), transparent 70%),
+    linear-gradient(180deg, #15120f 0%, #1a1511 46%, #15120f 100%) !important;
+  background-attachment: fixed !important;
+}
+
+body.re-standalone:has(main) main.re-main {
+  width: min(100% - 40px, 980px);
+  max-width: 980px;
+  margin: 0 auto;
+  padding: clamp(28px, 5vw, 56px) 0 clamp(48px, 8vw, 76px);
+}
+
+.re-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.re-shell *,
+.re-shell *::before,
+.re-shell *::after {
+  box-sizing: border-box;
+}
+
+/* ---------------------------------------------------------------- header */
+.re-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  border-bottom: 1px solid var(--line) !important;
+  background: rgba(15, 13, 11, 0.88) !important;
+  backdrop-filter: blur(16px) saturate(120%);
+  -webkit-backdrop-filter: blur(16px) saturate(120%);
+}
+
+.re-header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 22px;
+  width: min(100% - 40px, 980px);
+  margin: 0 auto;
+  padding: 13px 0;
+}
+
+.re-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none !important;
+}
+
+.re-brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, rgba(224, 146, 74, 0.4), rgba(21, 18, 15, 0.95));
+  color: var(--beige) !important;
+  font-family: var(--display);
+  font-size: 0.74rem;
+  letter-spacing: 0.06em;
+  box-shadow: 0 0 24px rgba(200, 117, 50, 0.25);
+}
+
+.re-brand-text {
+  display: grid;
+  gap: 1px;
+  line-height: 1.2;
+}
+
+.re-brand-text strong {
+  color: var(--beige) !important;
+  font-family: var(--display);
+  font-size: 0.98rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.re-brand-text span {
+  color: var(--muted) !important;
+  font-size: 0.56rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.re-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+}
+
+.re-nav a {
+  padding: 0.42em 0.9em;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  color: var(--muted) !important;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-decoration: none !important;
+  text-transform: uppercase;
+}
+
+.re-nav a:hover {
+  border-color: var(--line);
+  color: var(--gold) !important;
+}
+
+/* ------------------------------------------------------------------ main */
+.re-main {
+  flex: 1;
+}
+
+.re-kicker {
+  margin: 0 0 0.7em !important;
+  color: var(--spice-bright) !important;
+  font-size: 0.64rem !important;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+.re-main h1 {
+  margin: 0 0 0.5em !important;
+  color: var(--beige) !important;
+  font-size: clamp(2rem, 5.6vw, 3.4rem) !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.01em;
+  line-height: 1.05;
+}
+
+.re-lead {
+  max-width: 720px;
+  margin: 0 0 1.8em !important;
+  color: var(--sand) !important;
+  font-size: clamp(0.92rem, 1.6vw, 1rem);
+  line-height: 1.8;
+}
+
+/* ------------------------------------------------------------ the widget */
+.re-app {
+  display: grid;
+  gap: 12px;
+  padding: clamp(18px, 3vw, 28px) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: var(--radius-lg) !important;
+  background:
+    radial-gradient(ellipse 70% 90% at 92% 0%, rgba(200, 117, 50, 0.12), transparent 70%),
+    linear-gradient(150deg, rgba(58, 44, 32, 0.62), rgba(26, 21, 17, 0.95)) !important;
+}
+
+.re-form {
+  display: grid;
+  gap: 6px;
+}
+
+.re-label {
+  color: var(--spice-bright) !important;
+  font-size: 0.6rem !important;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.re-form-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.re-input {
+  flex: 1 1 240px;
+  min-width: 0;
+  min-height: 44px;
+  font-size: 0.92rem !important;
+}
+
+.re-btn {
+  flex: none;
+  min-height: 44px;
+  padding: 0.65em 1.4em !important;
+  border: 1px solid rgba(200, 117, 50, 0.78) !important;
+  border-radius: var(--radius) !important;
+  background: linear-gradient(135deg, #a95c26, var(--spice)) !important;
+  color: #fff8e9 !important;
+  font-family: var(--body) !important;
+  font-size: 0.68rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.re-btn:hover {
+  background: linear-gradient(135deg, #b9662a, var(--spice-bright)) !important;
+  color: #fff !important;
+}
+
+.re-hint {
+  margin: 0 !important;
+  color: var(--muted) !important;
+  font-size: 0.72rem;
+  line-height: 1.6;
+}
+
+.re-hint-btn {
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  color: var(--gold) !important;
+  font-family: var(--mono) !important;
+  font-size: 0.72rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0 !important;
+  text-decoration: underline !important;
+  text-underline-offset: 2px;
+  text-transform: none !important;
+  cursor: pointer;
+}
+
+.re-hint-btn:hover {
+  background: transparent !important;
+  color: var(--spice-bright) !important;
+  transform: none;
+}
+
+.re-live:empty {
+  display: none;
+}
+
+.re-loading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 4px 0 0 !important;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  color: var(--sand) !important;
+  font-size: 0.82rem;
+}
+
+.re-spinner {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  flex: none;
+  border: 2px solid rgba(201, 163, 106, 0.28);
+  border-top-color: var(--spice-bright);
+  border-radius: 50%;
+  animation: re-spin 0.8s linear infinite;
+}
+
+@keyframes re-spin {
+  to { transform: rotate(360deg); }
+}
+
+.re-error {
+  margin: 4px 0 0 !important;
+  padding: 12px 14px;
+  border: 1px solid rgba(200, 117, 50, 0.42);
+  border-left: 3px solid var(--spice);
+  border-radius: var(--radius);
+  background: rgba(200, 117, 50, 0.09);
+  color: var(--sand) !important;
+  font-size: 0.84rem;
+  line-height: 1.6;
+}
+
+.re-empty {
+  margin: 4px 0 0 !important;
+  color: var(--muted) !important;
+  font-size: 0.84rem;
+}
+
+.re-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 18px;
+  margin-top: 4px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.re-count {
+  margin: 0 !important;
+  color: var(--gold) !important;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.03em;
+}
+
+.re-filter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.re-filter label {
+  color: var(--muted) !important;
+  font-size: 0.58rem !important;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.re-filter select {
+  width: auto;
+  min-width: 140px;
+  min-height: 34px;
+  padding: 0.3em 2em 0.3em 0.7em;
+  font-size: 0.76rem !important;
+}
+
+.re-showing {
+  margin: 0 !important;
+  color: var(--muted) !important;
+  font-size: 0.66rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.re-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+  gap: 12px;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.re-card {
+  display: grid;
+  gap: 7px;
+  height: 100%;
+  padding: 16px 18px !important;
+  border: 1px solid var(--line) !important;
+  border-left: 2px solid var(--spice) !important;
+  border-radius: var(--radius) !important;
+  background: rgba(21, 18, 15, 0.78) !important;
+  text-decoration: none !important;
+  transition: border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+}
+
+.re-grid li:nth-child(even) .re-card {
+  border-left-color: var(--gold) !important;
+}
+
+.re-card:hover {
+  border-color: var(--line-strong) !important;
+  transform: translateY(-3px);
+  box-shadow: var(--shadow), var(--glow);
+}
+
+.re-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.re-lang {
+  padding: 0.2em 0.66em;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(200, 117, 50, 0.12);
+  color: var(--gold) !important;
+  font-size: 0.56rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.re-stars {
+  color: var(--sand) !important;
+  font-family: var(--mono);
+  font-size: 0.7rem;
+}
+
+.re-card h3 {
+  margin: 0 !important;
+  color: var(--beige) !important;
+  font-family: var(--display);
+  font-size: 1.12rem !important;
+  font-weight: 500;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.re-card:hover h3 {
+  color: var(--gold) !important;
+}
+
+.re-desc {
+  margin: 0 !important;
+  color: var(--sand) !important;
+  font-size: 0.82rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.re-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 10px;
+  margin: 2px 0 0 !important;
+  color: var(--muted) !important;
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.02em;
+}
+
+.re-open {
+  color: var(--spice-bright) !important;
+  font-family: var(--body);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* ---------------------------------------------------------------- footer */
+.re-footer {
+  padding: 24px 20px 30px;
+  border-top: 1px solid var(--line);
+  background: rgba(11, 9, 7, 0.6);
+  text-align: center;
+}
+
+.re-footer p {
+  margin: 0 !important;
+  color: var(--muted) !important;
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.re-footer p + p {
+  margin-top: 5px !important;
+  color: var(--sand) !important;
+  letter-spacing: 0.05em;
+  text-transform: none;
+}
+
+.re-footer a {
+  color: var(--gold) !important;
+  text-decoration: none !important;
+}
+
+.re-footer a:hover {
+  color: var(--spice-bright) !important;
+}
+
+/* ------------------------------------------------------------ responsive */
+@media (max-width: 640px) {
+  .re-header-inner {
+    width: min(100% - 28px, 980px);
+    padding: 10px 0;
+  }
+
+  .re-brand-mark {
+    width: 34px;
+    height: 34px;
+  }
+
+  .re-brand-text strong {
+    font-size: 0.84rem;
+  }
+
+  body.re-standalone:has(main) main.re-main {
+    width: min(100% - 28px, 980px);
+  }
+
+  .re-btn {
+    flex: 1 1 100%;
+  }
+
+  .re-toolbar {
+    align-items: flex-start;
+  }
+
+  .re-card {
+    padding: 14px 15px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .re-spinner {
+    animation-duration: 2.4s;
+  }
+
+  .re-card {
+    transition: none;
+  }
+}

@@ -1,0 +1,508 @@
+/* Week 14 lesson page — page chrome, deliverable cards and exercise demos.
+   The embedded Repository Explorer keeps its own styles in explorer.css. */
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0.5rem;
+  z-index: 9999;
+  padding: 0.55rem 1rem;
+  border: 1px solid var(--spice);
+  border-radius: var(--radius);
+  background: var(--surface-solid);
+  color: var(--gold);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.skip-link:focus {
+  left: 0.5rem;
+}
+
+/* ------------------------------------------------------------------ hero */
+.week14-hero {
+  padding-top: clamp(96px, 14vw, 150px) !important;
+  padding-bottom: clamp(40px, 6vw, 64px) !important;
+}
+
+body:has(.banner) main {
+  padding-top: 34px !important;
+}
+
+.week14-hero .hero-kicker {
+  margin: 0 0 1em;
+  color: var(--spice) !important;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+.week14-hero h1 {
+  margin: 0 !important;
+  color: var(--beige) !important;
+  font-size: clamp(2.2rem, 6.6vw, 4.3rem) !important;
+  letter-spacing: 0.03em;
+  line-height: 1.02;
+  text-transform: none;
+}
+
+.week14-hero .subtitle {
+  max-width: 700px;
+  margin: 1.2em auto 0 !important;
+  color: var(--beige) !important;
+  font-size: clamp(0.92rem, 1.6vw, 1.02rem);
+  line-height: 1.8;
+}
+
+.week14-hero .student {
+  display: inline-block;
+  margin-top: 1.6em;
+  padding: 0.7em 1.1em;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--spice);
+  border-radius: var(--radius);
+  background: rgba(11, 9, 7, 0.55);
+  text-align: left;
+}
+
+.week14-hero .student-name {
+  margin: 0;
+  color: var(--gold) !important;
+  font-family: var(--display);
+  font-size: 1.15rem;
+  letter-spacing: 0.06em;
+}
+
+.week14-hero .student-id {
+  margin: 0.15em 0 0;
+  color: var(--muted) !important;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.week14-hero .student-id strong {
+  color: var(--spice-bright) !important;
+  letter-spacing: 0.18em;
+}
+
+.week14-topics {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 1.8em 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.week14-topics li {
+  padding: 0.3em 0.8em;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(200, 117, 50, 0.1);
+  color: var(--sand) !important;
+  font-size: 0.64rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* --------------------------------------------------------------- headings */
+.section-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 2.6rem 0 1.1rem;
+  padding-bottom: 0.7rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.section-heading h2 {
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  font-size: clamp(1.45rem, 3vw, 2rem) !important;
+}
+
+.section-heading p {
+  margin: 0 !important;
+  color: var(--muted) !important;
+  font-size: 0.74rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.section-heading-spaced {
+  margin-top: 3.4rem;
+}
+
+.note {
+  margin: 0 0 1.4rem !important;
+  padding: 0.85em 1.1em !important;
+  font-size: 0.88rem;
+  line-height: 1.7;
+}
+
+.note a {
+  white-space: nowrap;
+}
+
+/* ----------------------------------------------------------------- cards */
+.deliverable-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 18px;
+  align-items: stretch;
+}
+
+.deliverable {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: 0 !important;
+  padding: 18px 20px !important;
+  border-left: 2px solid var(--spice) !important;
+}
+
+.deliverable--wide {
+  grid-column: 1 / -1;
+}
+
+.deliverable-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 0.4em;
+}
+
+.deliverable-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 42px;
+  padding: 0.2em 0.55em;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: rgba(200, 117, 50, 0.16);
+  color: var(--spice-bright) !important;
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.deliverable-head h3 {
+  margin: 0 !important;
+  color: var(--beige) !important;
+  font-size: 1.1rem !important;
+  letter-spacing: 0.01em;
+}
+
+.deliverable-desc {
+  margin: 0 0 0.9em !important;
+  color: var(--muted) !important;
+  font-size: 0.84rem;
+  line-height: 1.65;
+}
+
+.deliverable-desc strong {
+  color: var(--sand) !important;
+}
+
+.check-list {
+  display: grid;
+  gap: 5px;
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+}
+
+.check-list li {
+  color: var(--beige) !important;
+  font-size: 0.86rem;
+  line-height: 1.55;
+}
+
+.check-list li::before {
+  margin-right: 0.55em;
+  color: var(--spice);
+  content: "◆";
+  font-size: 0.6em;
+  vertical-align: 0.2em;
+}
+
+.check-list code,
+.note code,
+.answer code,
+.deliverable code {
+  padding: 0.06em 0.34em;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--surface-2);
+  color: var(--gold) !important;
+  font-family: var(--mono);
+  font-size: 0.84em;
+  overflow-wrap: anywhere;
+}
+
+/* --------------------------------------------------------------- buttons */
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px;
+}
+
+.btn-text {
+  padding: 0.2em 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  color: var(--sand) !important;
+  font-size: 0.72rem !important;
+  letter-spacing: 0.04em;
+  text-decoration: underline !important;
+  text-underline-offset: 3px;
+  text-transform: none !important;
+}
+
+.btn-text:hover {
+  background: transparent !important;
+  color: var(--spice-bright) !important;
+}
+
+/* -------------------------------------------------------------- demos */
+.demo {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  margin: 0 0 4px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: rgba(11, 9, 7, 0.55);
+}
+
+.demo-fallback {
+  color: var(--muted) !important;
+  font-size: 0.82rem;
+}
+
+.demo-inner {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+
+.demo-note {
+  margin: 0 !important;
+  color: var(--muted) !important;
+  font-size: 0.76rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.demo-status {
+  margin: 0 !important;
+  color: var(--sand) !important;
+  font-size: 0.82rem;
+  line-height: 1.6;
+}
+
+.demo-status strong {
+  color: var(--gold) !important;
+}
+
+.demo-error {
+  margin: 0 !important;
+  padding: 8px 10px;
+  border: 1px solid rgba(200, 117, 50, 0.42);
+  border-left: 3px solid var(--spice);
+  border-radius: var(--radius);
+  background: rgba(200, 117, 50, 0.09);
+  color: var(--sand) !important;
+  font-size: 0.8rem;
+}
+
+.demo-post-title {
+  margin: 0 !important;
+  color: var(--gold) !important;
+  font-size: 1rem !important;
+  line-height: 1.4;
+}
+
+.demo-log {
+  min-height: 3.4em;
+  margin: 0 !important;
+  padding: 9px 11px !important;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #0b0907;
+  color: var(--sand);
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* ------------------------------------------------------- exercises grid */
+.exercise-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 18px;
+  align-items: stretch;
+  margin-bottom: 0.5rem;
+}
+
+.exercise-grid--pair {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.exercise-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: 0 !important;
+  padding: 18px 20px !important;
+  border-left: 2px solid var(--spice) !important;
+}
+
+.exercise-card:nth-child(even) {
+  border-left-color: var(--gold) !important;
+}
+
+.exercise-card--wide {
+  grid-column: 1 / -1;
+}
+
+.exercise-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 0.4em;
+}
+
+.exercise-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 38px;
+  padding: 0.2em 0.5em;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: rgba(200, 117, 50, 0.16);
+  color: var(--spice-bright) !important;
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.exercise-head h3 {
+  margin: 0 !important;
+  color: var(--beige) !important;
+  font-size: 1.06rem !important;
+  letter-spacing: 0.01em;
+}
+
+.exercise-desc {
+  margin: 0 0 0.9em !important;
+  color: var(--muted) !important;
+  font-size: 0.84rem;
+  line-height: 1.65;
+}
+
+.exercise-desc strong {
+  color: var(--sand) !important;
+}
+
+/* --------------------------------------------------- disclosures / answers */
+.code-disclosure {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px dashed var(--line);
+}
+
+.code-disclosure summary,
+.answer summary {
+  color: var(--sand) !important;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.code-disclosure summary:hover,
+.answer summary:hover {
+  color: var(--spice-bright) !important;
+}
+
+.code-disclosure pre {
+  margin: 10px 0 0 !important;
+}
+
+.answer {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px dashed var(--line);
+}
+
+.answer[open] summary {
+  margin-bottom: 8px;
+}
+
+.answer p {
+  margin: 0 0 8px !important;
+  color: var(--sand) !important;
+  font-size: 0.82rem;
+  line-height: 1.65;
+}
+
+.answer p:last-child {
+  margin-bottom: 0 !important;
+}
+
+.answer pre {
+  margin: 8px 0 0 !important;
+}
+
+/* ------------------------------------------------------------- page nav */
+.page-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 2.6rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--line);
+}
+
+/* ----------------------------------------------------------- responsive */
+@media (max-width: 900px) {
+  .exercise-grid--pair {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  .section-heading {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.35rem;
+  }
+
+  .deliverable-grid,
+  .exercise-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .deliverable,
+  .exercise-card {
+    padding: 16px 15px !important;
+  }
+}
