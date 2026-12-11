@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#15120F">
+  <meta name="description" content="Week 14.2 Node.js challenge by Xasanov Elbek (202537363): a built-in HTTP server, an editable grades calculator, four core Node.js exercises and a personal-page update.">
+  <title>Week 14.2 · Node.js Challenge</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../dune-theme.css">
+  <link rel="stylesheet" href="week14_2.css">
+</head>
+<body class="week14-2-page">
+  <a class="w142-skip" href="#main">Skip to main content</a>
+
+  <header class="hero w142-hero" id="top">
+    <div class="w142-hero-inner">
+      <p class="w142-eyebrow">Week 14.2 <span aria-hidden="true">/</span> Friday lab · Node.js</p>
+      <h1>Grades in.<br><span>Report out.</span></h1>
+      <p class="w142-hero-lead">
+        Four Friday tasks: build an HTTP server with Node's built-in modules, finish
+        the grades challenge, practise the core Node.js exercises, and document the
+        work on the personal course page. Server-side JavaScript — real files, real
+        routes, real JSON.
+      </p>
+
+      <div class="w142-hero-meta">
+        <div class="w142-student">
+          <span class="w142-meta-label">Student</span>
+          <span class="w142-meta-value">Xasanov Elbek</span>
+          <span class="w142-meta-small">Student ID 202537363 · K0126002</span>
+        </div>
+        <div class="w142-steps" aria-label="Workflow">
+          <span class="w142-step"><b>1</b> Enter scores</span>
+          <span class="w142-step"><b>2</b> Calculate</span>
+          <span class="w142-step"><b>3</b> Save report</span>
+        </div>
+      </div>
+
+      <nav class="w142-jump" aria-label="On this page">
+        <a href="#tasks">Four tasks</a>
+        <a href="#server">Node server</a>
+        <a href="#calculator">Grades challenge</a>
+        <a href="#exercises">Exercises 1–4</a>
+        <a href="#personal-node">Personal page</a>
+        <a class="w142-jump-back" href="../index.html#weeks">← All weeks</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="w142-section" id="tasks">
+      <div class="w142-head">
+        <div>
+          <p class="w142-kicker">Required deliverables</p>
+          <h2>Four tasks · 25% each</h2>
+        </div>
+        <p class="w142-head-note">A complete Week 14.2 submission includes server work, the challenge, exercises and the personal-page update.</p>
+      </div>
+
+      <div class="w142-task-grid">
+        <article class="w142-card">
+          <p class="w142-card-num">01 · 25%</p>
+          <h3>Simple Node server</h3>
+          <p>Built-in <code>http</code> server with GET routes, JSON responses, 404 handling and an environment-controlled port.</p>
+          <a class="w142-card-link" href="#server">Open server ↓</a>
+        </article>
+
+        <article class="w142-card">
+          <p class="w142-card-num">02 · 25%</p>
+          <h3>Practice challenge</h3>
+          <p>Input student scores, calculate averages and letter grades, validate the data and export <code>grades.json</code>.</p>
+          <a class="w142-card-link" href="#calculator">Open challenge ↓</a>
+        </article>
+
+        <article class="w142-card">
+          <p class="w142-card-num">03 · 25%</p>
+          <h3>Practice exercises 1–4</h3>
+          <p>File reading, CommonJS modules, directory listing and a <code>.gitignore</code> check.</p>
+          <a class="w142-card-link" href="#exercises">View exercises ↓</a>
+        </article>
+
+        <article class="w142-card">
+          <p class="w142-card-num">04 · 25%</p>
+          <h3>Personal page update</h3>
+          <p>Visible Node.js coursework evidence: server concepts, the live lab and runnable source files.</p>
+          <a class="w142-card-link" href="#personal-node">Review update ↓</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="w142-section" id="server">
+      <div class="w142-head">
+        <div>
+          <p class="w142-kicker">Lab · Simple Node server</p>
+          <h2>Check every route.</h2>
+        </div>
+        <p class="w142-head-note">Start the server locally, then send real requests to <code>http://127.0.0.1:3000</code>.</p>
+      </div>
+
+      <p class="w142-note">
+        The server reads <code>PORT</code> from <code>.env</code> and starts with
+        <code>npm run start</code>. When this page is opened on GitHub Pages the browser
+        cannot reach your computer, so the panel shows a clearly labelled offline preview
+        of each expected response. Run the page from a local server with the Node process
+        running to see the real status code and body.
+      </p>
+
+      <div class="w142-server-grid">
+        <div class="w142-panel">
+          <div class="w142-panel-head">
+            <p class="w142-panel-title">Routes</p>
+            <span class="w142-port">PORT <strong>3000</strong> from <code>.env</code></span>
+          </div>
+          <div class="w142-route-list" id="route-list">
+            <button class="w142-route is-active" data-path="/" data-label="Welcome" type="button">
+              <span class="w142-method">GET</span>
+              <span class="w142-route-path">/</span>
+              <span class="w142-route-desc">Welcome text</span>
+            </button>
+            <button class="w142-route" data-path="/time" data-label="Current ISO time" type="button">
+              <span class="w142-method">GET</span>
+              <span class="w142-route-path">/time</span>
+              <span class="w142-route-desc">Current ISO time</span>
+            </button>
+            <button class="w142-route" data-path="/data" data-label="JSON file" type="button">
+              <span class="w142-method">GET</span>
+              <span class="w142-route-path">/data</span>
+              <span class="w142-route-desc">JSON file (fs)</span>
+            </button>
+            <button class="w142-route" data-path="/other" data-label="404" type="button">
+              <span class="w142-method">GET</span>
+              <span class="w142-route-path">/other</span>
+              <span class="w142-route-desc">404 Not Found</span>
+            </button>
+          </div>
+          <p class="w142-hint">
+            Server: <a href="node-lab/server.js">node-lab/server.js</a> ·
+            Data: <a href="node-lab/data.json">node-lab/data.json</a> ·
+            Env sample: <a href="node-lab/env.example">env.example</a>
+          </p>
+        </div>
+
+        <div class="w142-panel w142-panel--response">
+          <div class="w142-panel-head">
+            <p class="w142-panel-title">Live response</p>
+            <span class="w142-port" id="response-label">GET /</span>
+          </div>
+          <div class="w142-preview">
+            <div class="w142-status-line">
+              <span class="w142-dot" id="status-dot" aria-hidden="true"></span>
+              <span class="w142-status-code" id="status-code">Not run yet</span>
+              <span class="w142-status-text" id="status-text">Choose a route to preview its response.</span>
+            </div>
+            <pre class="w142-response" id="response-box">Click a route to send a real request to the Node server.</pre>
+            <p class="w142-hint w142-server-origin">Server origin: <code id="server-origin-label">http://127.0.0.1:3000</code></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="w142-section" id="calculator">
+      <div class="w142-head">
+        <div>
+          <p class="w142-kicker">01 / students.json</p>
+          <h2>Enter the class.</h2>
+        </div>
+        <p class="w142-head-note">Edit names and three scores per student. Scores must be numbers from 0 to 100; the report recalculates live.</p>
+      </div>
+
+      <div class="w142-toolbar">
+        <button class="btn" id="download-students" type="button">Download students.json</button>
+        <button class="btn" id="download-grades" type="button">Download grades.json</button>
+        <button class="btn btn-ghost" id="reset-sample" type="button">Reset sample data</button>
+      </div>
+
+      <div class="w142-table-wrap">
+        <table class="w142-table w142-students-table">
+          <thead>
+            <tr><th>#</th><th>Name</th><th>Score 1</th><th>Score 2</th><th>Score 3</th></tr>
+          </thead>
+          <tbody id="students-body"></tbody>
+        </table>
+      </div>
+
+      <p class="w142-hint">
+        This mirrors the Node script:
+        <code>node challenge/grades.js challenge/students.json challenge/grades.json</code>.
+      </p>
+
+      <div class="w142-subhead">
+        <p class="w142-kicker">02 / grades.json</p>
+        <h2>Review the results.</h2>
+        <p>The class average and grade counts are recalculated whenever a score changes.</p>
+      </div>
+
+      <div class="w142-stats">
+        <div class="w142-stat">
+          <span class="w142-stat-label">Students</span>
+          <span class="w142-stat-value" id="stat-students">—</span>
+        </div>
+        <div class="w142-stat">
+          <span class="w142-stat-label">Class average</span>
+          <span class="w142-stat-value" id="stat-average">—</span>
+        </div>
+        <div class="w142-stat">
+          <span class="w142-stat-label">Passing</span>
+          <span class="w142-stat-value" id="stat-passing">—</span>
+        </div>
+      </div>
+
+      <div class="w142-table-wrap">
+        <table class="w142-table w142-results-table">
+          <thead>
+            <tr><th>Student</th><th>Average</th><th>Grade</th></tr>
+          </thead>
+          <tbody id="results-body"></tbody>
+        </table>
+      </div>
+
+      <div class="w142-subhead">
+        <p class="w142-kicker">Grading scale</p>
+        <h2>Five grade boundaries.</h2>
+        <p>A score on a boundary receives the higher grade.</p>
+      </div>
+
+      <div class="w142-scale-grid">
+        <div class="w142-scale-card"><div class="w142-scale-grade">A</div><div class="w142-scale-range">90–100</div></div>
+        <div class="w142-scale-card"><div class="w142-scale-grade">B</div><div class="w142-scale-range">80–89</div></div>
+        <div class="w142-scale-card"><div class="w142-scale-grade">C</div><div class="w142-scale-range">70–79</div></div>
+        <div class="w142-scale-card"><div class="w142-scale-grade">D</div><div class="w142-scale-range">60–69</div></div>
+        <div class="w142-scale-card"><div class="w142-scale-grade">F</div><div class="w142-scale-range">Below 60</div></div>
+      </div>
+
+      <div class="w142-code-panel">
+        <p class="w142-kicker">03 / Run the script</p>
+        <h2>Make the JSON report.</h2>
+        <pre><code>cd week14_2
+npm install
+npm run grades
+# or: node challenge/grades.js challenge/students.json challenge/grades.json</code></pre>
+        <div class="w142-file-links">
+          <a href="challenge/students.json">challenge/students.json</a>
+          <a href="challenge/grades.json">challenge/grades.json (generated)</a>
+          <a href="challenge/grades.js">challenge/grades.js</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="w142-section" id="exercises">
+      <div class="w142-head">
+        <div>
+          <p class="w142-kicker">Practice · Exercises 1–4</p>
+          <h2>Run the Node.js labs.</h2>
+        </div>
+        <p class="w142-head-note">Run each exercise from the <code>week14_2</code> folder. Every source file is linked.</p>
+      </div>
+
+      <div class="w142-table-wrap">
+        <table class="w142-table w142-ex-table">
+          <thead>
+            <tr><th>Exercise</th><th>Run command</th><th>Source</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>01 · File read</strong></td>
+              <td><code>npm run exercise:read-file</code></td>
+              <td><a href="exercises/e1-read-file.js">Read JSON synchronously and asynchronously</a></td>
+            </tr>
+            <tr>
+              <td><strong>02 · Modules</strong></td>
+              <td><code>npm run exercise:modules</code></td>
+              <td><a href="exercises/e2-modules/main.js">Use CommonJS exports and imports</a></td>
+            </tr>
+            <tr>
+              <td><strong>03 · List files</strong></td>
+              <td><code>npm run exercise:list-files</code></td>
+              <td><a href="exercises/e3-list-files.js">List and measure directory contents</a></td>
+            </tr>
+            <tr>
+              <td><strong>04 · Gitignore</strong></td>
+              <td><code>npm run exercise:gitignore</code></td>
+              <td><a href="exercises/e4-gitignore.js">Verify node_modules/ is ignored</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="w142-section" id="personal-node">
+      <div class="w142-head">
+        <div>
+          <p class="w142-kicker">Personal page update</p>
+          <h2>Node.js belongs in the portfolio.</h2>
+        </div>
+        <p class="w142-head-note">This page documents the server, challenge, exercises and coursework evidence for Week 14.2.</p>
+      </div>
+
+      <div class="w142-personal-grid">
+        <article class="w142-card">
+          <p class="w142-card-num">Server-side JavaScript</p>
+          <h3>Runtime, not browser</h3>
+          <p>The server uses Node's built-in <code>http</code>, <code>fs/promises</code>, <code>path</code> and <code>dotenv</code> modules — no DOM, but real file and network access.</p>
+        </article>
+
+        <article class="w142-card">
+          <p class="w142-card-num">Runnable coursework</p>
+          <h3>Live local evidence</h3>
+          <p>The Node server runs locally on port 3000 and this page can fetch its real responses. The grades script and all four exercises run from the command line.</p>
+        </article>
+
+        <article class="w142-card">
+          <p class="w142-card-num">Submitted evidence</p>
+          <h3>Source + output</h3>
+          <p>Source files, CLI commands, the editable grade calculator, sample JSON and the generated <code>grades.json</code> are all visible.</p>
+        </article>
+      </div>
+
+      <div class="w142-file-links w142-links-end">
+        <a href="../index.html#weeks">← All weeks</a>
+        <a href="../week14/task1.html">Week 14.1 · API portfolio</a>
+        <a href="../week14/portfolio/index.html">GitHub portfolio SPA</a>
+        <a href="https://github.com/absalyut">GitHub profile ↗</a>
+        <a href="https://github.com/absalyut/web_programming/tree/main/week14_2">Source folder ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <script defer src="app.js?v=1"></script>
+  <script src="../dune.js" data-root="../" data-week="Week 14.2" defer></script>
+</body>
+</html>

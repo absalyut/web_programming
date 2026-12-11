@@ -33,7 +33,7 @@ window.PORTFOLIO_DATA = {
   },
 
   stats: [
-    { label: "Course tasks", value: "76+", note: "built week by week" },
+    { label: "Course tasks", value: "80+", note: "built week by week" },
     { label: "Lighthouse", value: "100", note: "accessibility and performance" },
     { label: "Weeks", value: "14", note: "of web programming" }
   ],
@@ -48,7 +48,8 @@ window.PORTFOLIO_DATA = {
     { when: "Week 12", title: "State and effects", text: "useState and useEffect, immutable updates and cleaned-up API requests." },
     { when: "Week 13", title: "React forms", text: "Controlled inputs, one handler for every field, validation and accessible errors." },
     { when: "Week 13.2", title: "React Router", text: "One shared layout, five routes, URL parameters and a 404 catch-all." },
-    { when: "Week 14", title: "API integration", text: "A custom useFetch hook, loading and error states, AbortController and real GitHub data." }
+    { when: "Week 14", title: "API integration", text: "A custom useFetch hook, loading and error states, AbortController and real GitHub data." },
+    { when: "Week 14.2", title: "Node.js", text: "An HTTP server, fs and path modules, CommonJS, a grades script and JSON reports." }
   ],
 
   /* Shown on the home page and in the “Course builds” section of Projects. */
@@ -92,6 +93,12 @@ window.PORTFOLIO_DATA = {
      live inside the course repository rather than in their own repo. */
   courseBuilds: [
     {
+      title: "Node Grades Lab",
+      tech: ["Node.js", "http", "JSON"],
+      summary: "An HTTP server, an editable grades calculator and four command-line exercises.",
+      href: "../../week14_2/task1.html"
+    },
+    {
       title: "Course Catalog",
       tech: ["React", "Router"],
       summary: "Five courses, detail routes, an active navbar and a 404.",
@@ -129,7 +136,7 @@ window.PORTFOLIO_DATA = {
   repoNotes: {
     web_programming: {
       description:
-        "The full course site: every week from 2 to 14, with tasks, live demos and the Week 14 GitHub-powered portfolio.",
+        "The full course site: every week from 2 to 14.2, with tasks, live demos, the Week 14 GitHub-powered portfolio and the Week 14.2 Node.js lab.",
       topics: ["HTML", "CSS", "JavaScript", "React", "API"],
       homepage: "../../index.html"
     },

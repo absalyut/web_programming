@@ -1,0 +1,37 @@
+{
+  "students": [
+    {
+      "name": "Xasanov Elbek",
+      "average": 91.67,
+      "grade": "A"
+    },
+    {
+      "name": "Student 02",
+      "average": 80.67,
+      "grade": "B"
+    },
+    {
+      "name": "Student 03",
+      "average": 91.33,
+      "grade": "A"
+    },
+    {
+      "name": "Student 04",
+      "average": 68.33,
+      "grade": "D"
+    },
+    {
+      "name": "Student 05",
+      "average": 58,
+      "grade": "F"
+    }
+  ],
+  "classAverage": 78,
+  "gradeCounts": {
+    "A": 2,
+    "B": 1,
+    "C": 0,
+    "D": 1,
+    "F": 1
+  }
+}
