@@ -4,186 +4,371 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#15120F">
-  <meta name="description" content="Web Programming course task by Xasanov Elbek (202537363), Gachon University.">
-  <title>Random Joke Fetcher</title>
+  <meta name="description" content="Week 6 Random Joke Fetcher by Xasanov Elbek (202537363): fetch a joke from JokeAPI, handle loading and errors, and save favourites with localStorage.">
+  <title>Random Joke Fetcher · Week 6 · Web Programming</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <script>(function(){var t=localStorage.getItem("site-theme")||"dark";document.documentElement.setAttribute("data-theme",t);document.documentElement.classList.add("js");})();</script>
+  <link rel="stylesheet" href="../theme.css">
+  <link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="banner page-hero">
+    <p class="eyebrow">Week 6 · APIs &amp; Async JavaScript</p>
+    <h1>Random Joke Fetcher</h1>
+    <p class="lede">
+      Ask a public API for a two-part joke, show a loading state, handle failures gracefully,
+      then keep the good ones in <code>localStorage</code>.
+    </p>
+    <ul class="hero-tags">
+      <li>fetch()</li>
+      <li>async / await</li>
+      <li>loading state</li>
+      <li>localStorage</li>
+    </ul>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <nav class="task-nav" aria-label="Week 6 tasks">
+      <a class="active" href="./task1-random-joke-fetcher.html">Task 1 · Joke Fetcher</a>
+      <a href="./task2-jsonplaceholder.html">Task 2 · JSONPlaceholder</a>
+      <a href="./task3-open-meteo-weather.html">Task 3 · Open-Meteo</a>
+      <a href="./task4-random-user.html">Task 4 · Random User</a>
+      <a href="./task5-pokeapi.html">Task 5 · PokéAPI</a>
+      <a href="./task6-rest-countries.html">Task 6 · REST Countries</a>
+    </nav>
+
+    <div class="split">
+      <section aria-labelledby="joke-title">
+        <h2 id="joke-title">Load a joke</h2>
+        <div class="toolbar">
+          <label class="field-label" for="jokeCategory" style="margin:0">Category</label>
+          <select id="jokeCategory">
+            <option value="Any">Any category</option>
+            <option value="Programming">Programming</option>
+            <option value="Misc">Misc</option>
+            <option value="Pun">Pun</option>
+            <option value="Spooky">Spooky</option>
+            <option value="Christmas">Christmas</option>
+          </select>
+          <button type="button" id="loadButton">Load Joke</button>
+        </div>
+
+        <p class="status" id="status" role="status" aria-live="polite">Pick a category, then load a joke.</p>
+
+        <div class="joke" id="jokeCard">
+          <p class="joke-setup" id="jokeSetup">No joke loaded yet.</p>
+          <p class="joke-punch" id="jokePunch" hidden></p>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" id="saveButton" disabled>Save favourite</button>
+          <button type="button" class="btn-ghost" id="clearJoke" disabled>Clear</button>
+        </div>
+      </section>
+
+      <aside aria-labelledby="how-title">
+        <h2 id="how-title">How it works</h2>
+        <ol class="how-list">
+          <li>The button starts a <code>fetch()</code> request and disables itself.</li>
+          <li>A spinner and a status line show that work is happening.</li>
+          <li>On success the setup and punchline are written with <code>textContent</code>.</li>
+          <li>On failure a friendly message replaces the joke — no silent failure.</li>
+          <li>Saved jokes are stored as JSON so they survive a reload.</li>
+        </ol>
+        <p class="note info">
+          API: <a href="https://jokeapi.dev/" target="_blank" rel="noopener">JokeAPI</a>.
+          Requests use <code>safe-mode</code>, so the content stays course-friendly.
+        </p>
+      </aside>
+    </div>
+
+    <section aria-labelledby="fav-title" style="margin-top:24px">
+      <div class="section-head">
+        <h2 id="fav-title">Favourite jokes <span class="count-pill" id="favCount">0</span></h2>
+        <button type="button" class="btn-ghost" id="clearFavourites" disabled>Clear all</button>
+      </div>
+      <div id="favourites" class="fav-list" aria-live="polite"></div>
+    </section>
+  </main>
 
   <style>
-    body {
-      font-family: Arial, sans-serif;
-      background-color: #f5f5f5;
-      color: #1e293b;
-      max-width: 700px;
-      margin: auto;
-      padding: 30px;
+    .joke {
+      margin-top: 18px;
+      padding: 18px 20px;
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--gold);
+      border-radius: var(--radius);
+      background: var(--surface-2);
+      min-height: 120px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 10px;
     }
 
-    section {
-      background-color: white;
-      padding: 20px;
-      margin-bottom: 20px;
-      border: 1px solid #ddd;
-      border-radius: 8px;
+    .joke-setup {
+      margin: 0;
+      font-family: var(--display);
+      font-size: 1.18rem;
+      line-height: 1.55;
+      color: var(--beige) !important;
     }
 
-    h1, h2 {
-      color: #0f766e;
+    .joke-punch {
+      margin: 0;
+      color: var(--gold) !important;
+      font-weight: 700;
     }
 
-    button {
-      padding: 8px 12px;
-      margin: 5px 5px 5px 0;
-      cursor: pointer;
+    .joke-punch::before {
+      content: "→ ";
+      color: var(--spice-bright);
     }
 
-    button:disabled {
-      cursor: not-allowed;
+    .how-list {
+      margin: 10px 0 16px;
+      padding-left: 20px;
+      font-size: 0.9rem;
+      line-height: 1.75;
     }
 
-    .spinner {
-      display: none;
-      width: 20px;
-      height: 20px;
-      border: 3px solid #ddd;
-      border-top: 3px solid #0f766e;
-      border-radius: 50%;
-      animation: spin 1s linear infinite;
-      vertical-align: middle;
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
     }
 
-    @keyframes spin {
-      to {
-        transform: rotate(360deg);
+    .section-head h2 {
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .count-pill {
+      display: inline-block;
+      padding: 2px 10px;
+      border: 1px solid var(--line-strong);
+      border-radius: 999px;
+      background: rgba(200, 117, 50, 0.14);
+      color: var(--gold);
+      font-family: var(--body);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+
+    .fav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .fav-item {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 12px 16px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface-2);
+    }
+
+    .fav-item p {
+      margin: 0;
+      font-size: 0.9rem;
+      line-height: 1.55;
+    }
+
+    .fav-item .fav-punch {
+      color: var(--gold) !important;
+      margin-top: 4px;
+    }
+
+    .fav-item button {
+      flex: 0 0 auto;
+      font-size: 0.66rem !important;
+      padding: 0.5em 0.8em !important;
+    }
+  </style>
+
+  <script>
+    const JOKE_API = 'https://v2.jokeapi.dev/joke/';
+    const FAV_KEY = 'week6FavouriteJokes';
+    const OLD_FAV_KEY = 'favoriteJokes';
+
+    const loadButton = document.getElementById('loadButton');
+    const saveButton = document.getElementById('saveButton');
+    const clearJokeButton = document.getElementById('clearJoke');
+    const clearFavouritesButton = document.getElementById('clearFavourites');
+    const categorySelect = document.getElementById('jokeCategory');
+    const statusEl = document.getElementById('status');
+    const setupEl = document.getElementById('jokeSetup');
+    const punchEl = document.getElementById('jokePunch');
+    const favouritesEl = document.getElementById('favourites');
+    const favCountEl = document.getElementById('favCount');
+
+    let currentJoke = null;
+
+    function setStatus(message, kind) {
+      statusEl.textContent = message;
+      statusEl.className = 'status' + (kind ? ' is-' + kind : '');
+    }
+
+    function readFavourites() {
+      try {
+        const raw = localStorage.getItem(FAV_KEY) || localStorage.getItem(OLD_FAV_KEY) || '[]';
+        const list = JSON.parse(raw);
+        return Array.isArray(list) ? list : [];
+      } catch (error) {
+        return [];
       }
     }
 
-    #error {
-      color: #dc2626;
+    function writeFavourites(list) {
+      try {
+        localStorage.setItem(FAV_KEY, JSON.stringify(list));
+      } catch (error) {
+        setStatus('Your browser blocked local storage, so this joke is only kept for now.', 'error');
+      }
     }
-  </style>
-  <link rel="stylesheet" href="../theme.css">
-</head>
 
-<body>
+    function renderFavourites() {
+      const favourites = readFavourites();
+      favouritesEl.textContent = '';
+      favCountEl.textContent = favourites.length;
+      clearFavouritesButton.disabled = favourites.length === 0;
 
-  <h1>Random Joke Fetcher</h1>
+      if (favourites.length === 0) {
+        const empty = document.createElement('p');
+        empty.className = 'empty';
+        empty.textContent = 'No favourite jokes yet. Load a joke and press “Save favourite”.';
+        favouritesEl.appendChild(empty);
+        return;
+      }
 
-  <section>
-    <button id="loadButton" onclick="loadJoke()">Load Joke</button>
-    <span id="spinner" class="spinner"></span>
+      favourites.forEach(function (joke, index) {
+        const item = document.createElement('article');
+        item.className = 'fav-item';
 
-    <p id="status"></p>
-    <p id="error"></p>
+        const text = document.createElement('div');
+        const setup = document.createElement('p');
+        setup.textContent = joke.setup;
+        const punch = document.createElement('p');
+        punch.className = 'fav-punch';
+        punch.textContent = joke.punchline;
+        text.appendChild(setup);
+        text.appendChild(punch);
 
-    <h2>Setup</h2>
-    <p id="jokeSetup">Click Load Joke to get a joke.</p>
+        const remove = document.createElement('button');
+        remove.type = 'button';
+        remove.className = 'btn-ghost';
+        remove.textContent = 'Remove';
+        remove.setAttribute('aria-label', 'Remove favourite joke ' + (index + 1));
+        remove.addEventListener('click', function () {
+          const next = readFavourites().filter(function (_, i) { return i !== index; });
+          writeFavourites(next);
+          renderFavourites();
+          setStatus('Favourite removed.');
+        });
 
-    <h2>Punchline</h2>
-    <p id="jokePunch"></p>
-
-    <button id="saveButton" onclick="saveFavourite()" disabled>
-      Save Favourite
-    </button>
-  </section>
-
-  <section>
-    <h2>Favourite Jokes</h2>
-    <div id="favourites"></div>
-  </section>
-
-  <script>
-    let currentJoke = null;
+        item.appendChild(text);
+        item.appendChild(remove);
+        favouritesEl.appendChild(item);
+      });
+    }
 
     async function loadJoke() {
-      let button = document.getElementById('loadButton');
-      let spinner = document.getElementById('spinner');
-
-      button.disabled = true;
-      document.getElementById('saveButton').disabled = true;
-      spinner.style.display = 'inline-block';
-      document.getElementById('status').textContent = 'Loading…';
-      document.getElementById('error').textContent = '';
-      document.getElementById('jokeSetup').textContent = '';
-      document.getElementById('jokePunch').textContent = '';
+      loadButton.disabled = true;
+      saveButton.disabled = true;
+      clearJokeButton.disabled = true;
+      loadButton.innerHTML = '<span class="spinner"></span>Loading';
+      setStatus('Loading a joke from JokeAPI…');
+      setupEl.textContent = 'Working on it…';
+      punchEl.hidden = true;
+      punchEl.textContent = '';
       currentJoke = null;
 
       try {
-        const res = await fetch(
-          'https://v2.jokeapi.dev/joke/Any?type=twopart'
-        );
+        const category = encodeURIComponent(categorySelect.value);
+        const response = await fetch(JOKE_API + category + '?type=twopart&safe-mode');
 
-        if (!res.ok) {
-          throw new Error('Request failed');
+        if (!response.ok) {
+          throw new Error('HTTP ' + response.status);
         }
 
-        const data = await res.json();
+        const data = await response.json();
 
-        currentJoke = {
-          setup: data.setup,
-          punchline: data.delivery
-        };
+        if (data.error) {
+          throw new Error(data.message || 'The API returned an error.');
+        }
 
-        document.getElementById('jokeSetup').textContent = data.setup;
-        document.getElementById('jokePunch').textContent = data.delivery;
-        document.getElementById('status').textContent = 'Joke loaded!';
-        document.getElementById('saveButton').disabled = false;
+        if (!data.setup || !data.delivery) {
+          throw new Error('This joke arrived without a punchline.');
+        }
 
-      } catch (err) {
-        document.getElementById('status').textContent = '';
-        document.getElementById('error').textContent =
-          'Sorry, the joke could not be loaded. Please try again.';
+        currentJoke = { setup: data.setup, punchline: data.delivery };
+        setupEl.textContent = data.setup;
+        punchEl.textContent = data.delivery;
+        punchEl.hidden = false;
+        saveButton.disabled = false;
+        clearJokeButton.disabled = false;
+        setStatus('Joke loaded. Save it if it made you laugh.', 'ok');
+      } catch (error) {
+        setupEl.textContent = 'The joke could not be loaded.';
+        setStatus('Something went wrong: ' + error.message + '. Check your connection and try again.', 'error');
       } finally {
-        button.disabled = false;
-        spinner.style.display = 'none';
+        loadButton.disabled = false;
+        loadButton.textContent = 'Load Joke';
       }
     }
 
     function saveFavourite() {
-      if (currentJoke === null) {
+      if (!currentJoke) return;
+
+      const favourites = readFavourites();
+      const duplicate = favourites.some(function (joke) {
+        return joke.setup === currentJoke.setup && joke.punchline === currentJoke.punchline;
+      });
+
+      if (duplicate) {
+        setStatus('That joke is already in your favourites.', 'ok');
         return;
       }
 
-      let favourites = JSON.parse(
-        localStorage.getItem('favoriteJokes') || '[]'
-      );
-
       favourites.push(currentJoke);
-
-      localStorage.setItem('favoriteJokes', JSON.stringify(favourites));
-
-      showFavourites();
-      document.getElementById('status').textContent = 'Favourite saved!';
+      writeFavourites(favourites);
+      renderFavourites();
+      setStatus('Saved. It will still be here after a reload.', 'ok');
     }
 
-    function showFavourites() {
-      let favourites = JSON.parse(
-        localStorage.getItem('favoriteJokes') || '[]'
-      );
-
-      let list = document.getElementById('favourites');
-      list.textContent = '';
-
-      if (favourites.length === 0) {
-        list.textContent = 'No favourite jokes saved yet.';
-      }
-
-      for (let joke of favourites) {
-        let item = document.createElement('div');
-        let setup = document.createElement('p');
-        let punchline = document.createElement('p');
-
-        setup.textContent = joke.setup;
-        punchline.textContent = joke.punchline;
-
-        item.appendChild(setup);
-        item.appendChild(punchline);
-        item.style.borderBottom = '1px solid #ddd';
-        item.style.padding = '10px 0';
-
-        list.appendChild(item);
-      }
+    function clearJoke() {
+      currentJoke = null;
+      setupEl.textContent = 'No joke loaded yet.';
+      punchEl.textContent = '';
+      punchEl.hidden = true;
+      saveButton.disabled = true;
+      clearJokeButton.disabled = true;
+      setStatus('Cleared. Load another joke whenever you like.');
     }
 
-    showFavourites();
+    loadButton.addEventListener('click', loadJoke);
+    saveButton.addEventListener('click', saveFavourite);
+    clearJokeButton.addEventListener('click', clearJoke);
+
+    clearFavouritesButton.addEventListener('click', function () {
+      writeFavourites([]);
+      renderFavourites();
+      setStatus('All favourite jokes were removed.');
+    });
+
+    renderFavourites();
   </script>
 
   <script src="../dune.js" data-root="../" data-week="Week 6" defer></script>

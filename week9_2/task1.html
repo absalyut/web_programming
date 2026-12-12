@@ -4,57 +4,212 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#15120F">
-  <meta name="description" content="campus photo gallery used for the web performance homework">
-  <title>performance homework</title>
+  <meta name="description" content="Week 9.2 performance homework by Xasanov Elbek (202537363): a campus photo gallery optimised with WebP, dimensions, lazy loading, minified CSS and JS.">
+  <title>Performance Homework · Week 9.2 · Web Programming</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <script>(function(){var t=localStorage.getItem("site-theme")||"dark";document.documentElement.setAttribute("data-theme",t);document.documentElement.classList.add("js");})();</script>
+
+  <!-- Optimised assets kept from the exercise: preload, minified CSS, deferred JS -->
   <link rel="preload" href="images/hero.webp" as="image" type="image/webp">
   <link rel="stylesheet" href="style.min.css">
-  <script src="app.min.js" defer></script>
   <link rel="stylesheet" href="../theme.css">
+  <link rel="stylesheet" href="../assets/lesson.css">
+  <script src="app.min.js" defer></script>
 </head>
 <body>
-  <div id="notice" class="notice"></div>
+  <a class="skip-link" href="#main">Skip to main content</a>
 
-  <header>
-    <span class="logo">campus gallery</span>
-    <nav aria-label="main navigation">
-      <a href="#photos">photos</a>
-      <a href="#about">about</a>
-    </nav>
+  <header class="banner page-hero">
+    <p class="eyebrow">Week 9.2 · Web Performance</p>
+    <h1>Campus Photo Gallery</h1>
+    <p class="lede">
+      A deliberately heavy photo page, rebuilt with WebP images, explicit dimensions, lazy
+      loading and deferred scripts until Lighthouse reports a perfect score.
+    </p>
+    <ul class="hero-tags">
+      <li>WebP</li>
+      <li>lazy loading</li>
+      <li>fetchpriority</li>
+      <li>minified assets</li>
+    </ul>
   </header>
 
-  <main>
-    <h1>campus photo gallery</h1>
-    <p>a simple page with a few large pictures. it is used to practice the web performance checklist.</p>
+  <main id="main" tabindex="-1">
+    <nav class="task-nav" aria-label="Week 9 tasks">
+      <a href="../week9/task1.html">Task 1 · Course Enrolment</a>
+      <a href="../week9_1/task1.html">Week 9.1 · Accessibility</a>
+      <a class="active" href="./task1.html">Week 9.2 · Performance</a>
+    </nav>
 
-    <img class="hero" src="images/hero.webp" width="1000" height="556" fetchpriority="high" alt="colourful abstract campus banner">
+    <div id="notice" class="notice" role="status" aria-live="polite">loading gallery updates…</div>
 
-    <h2 id="photos">latest photos</h2>
-    <div class="gallery">
-      <img src="images/photo1.webp" width="480" height="309" loading="lazy" alt="green and yellow abstract picture of the library">
-      <img src="images/photo2.webp" width="480" height="309" loading="lazy" alt="purple and orange abstract picture of the sports hall">
-      <img src="images/photo3.webp" width="480" height="309" loading="lazy" alt="dark green and sky blue abstract picture of the park">
-    </div>
+    <section aria-labelledby="photos-title">
+      <h2 id="photos-title">Latest photos</h2>
+      <p class="hint">Every image is a small WebP file with fixed width and height, so the layout never jumps.</p>
 
-    <h2 id="about">about this page</h2>
-    <p>the pictures are small webp files, the css and javascript are minified, and the script is loaded with defer so it does not block the page.</p>
+      <img class="hero-shot" src="images/hero.webp" width="1000" height="556" fetchpriority="high"
+           alt="Colourful abstract campus banner with layered dunes">
 
-    <h2 id="results">lighthouse results</h2>
-    <figure class="shot">
-      <img src="ss1.webp" width="2000" height="1108" loading="lazy" alt="lighthouse report before the fixes: performance score 39">
-      <figcaption>before: performance score 39 (fcp 1.6 s, lcp 5.4 s, tbt 1,350 ms)</figcaption>
-    </figure>
-    <figure class="shot">
-      <img src="ss2.webp" width="2000" height="1109" loading="lazy" alt="lighthouse report after the fixes: performance score 100">
-      <figcaption>after: performance score 100 (fcp 0.2 s, lcp 0.2 s, tbt 0 ms, cls 0.002)</figcaption>
-    </figure>
+      <div class="photo-grid">
+        <figure class="photo">
+          <img src="images/photo1.webp" width="480" height="309" loading="lazy"
+               alt="Green and yellow abstract picture of the library">
+          <figcaption>Library · green and yellow</figcaption>
+        </figure>
+        <figure class="photo">
+          <img src="images/photo2.webp" width="480" height="309" loading="lazy"
+               alt="Purple and orange abstract picture of the sports hall">
+          <figcaption>Sports hall · purple and orange</figcaption>
+        </figure>
+        <figure class="photo">
+          <img src="images/photo3.webp" width="480" height="309" loading="lazy"
+               alt="Dark green and sky blue abstract picture of the park">
+          <figcaption>Park · green and blue</figcaption>
+        </figure>
+      </div>
+    </section>
 
-    <h2 id="changes">what i changed</h2>
-    <p>i replaced the large png images with resized webp files, added width and height to every image, lazy loaded the gallery photos and preloaded the hero image. i also minified the css and javascript, loaded the script with defer and removed the blocking code.</p>
+    <section aria-labelledby="about-title" style="margin-top:22px">
+      <h2 id="about-title">About this page</h2>
+      <p>
+        The pictures are small WebP files, the CSS and JavaScript are minified, and the script is
+        loaded with <code>defer</code> so it never blocks the first paint. The hero image is
+        preloaded and marked with <code>fetchpriority="high"</code> because it is the largest
+        element above the fold.
+      </p>
+    </section>
+
+    <section aria-labelledby="results-title" style="margin-top:22px">
+      <h2 id="results-title">Lighthouse results</h2>
+
+      <div class="grid-2">
+        <figure class="shot">
+          <img src="ss1.webp" width="2000" height="1108" loading="lazy"
+               alt="Lighthouse report before the fixes: performance score 39">
+          <figcaption>
+            <strong>Before — 39</strong><br>
+            FCP 1.6 s · LCP 5.4 s · TBT 1,350 ms
+          </figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="ss2.webp" width="2000" height="1109" loading="lazy"
+               alt="Lighthouse report after the fixes: performance score 100">
+          <figcaption>
+            <strong>After — 100</strong><br>
+            FCP 0.2 s · LCP 0.2 s · TBT 0 ms · CLS 0.002
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section aria-labelledby="changes-title" style="margin-top:22px">
+      <h2 id="changes-title">What I changed</h2>
+
+      <div class="grid-2">
+        <article>
+          <h3>Images</h3>
+          <p>Replaced the large PNG files with resized WebP versions, added width and height to every image, lazy-loaded the gallery photos and preloaded the hero image.</p>
+        </article>
+        <article>
+          <h3>Code</h3>
+          <p>Minified the CSS and JavaScript, loaded the script with <code>defer</code>, and removed the blocking inline code that delayed the first paint.</p>
+        </article>
+      </div>
+
+      <table class="metric-table">
+        <caption>Measured improvement</caption>
+        <thead>
+          <tr><th scope="col">Metric</th><th scope="col">Before</th><th scope="col">After</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Performance score</td><td>39</td><td><strong>100</strong></td></tr>
+          <tr><td>Largest Contentful Paint</td><td>5.4 s</td><td>0.2 s</td></tr>
+          <tr><td>Total Blocking Time</td><td>1,350 ms</td><td>0 ms</td></tr>
+          <tr><td>Layout shift (CLS)</td><td>high</td><td>0.002</td></tr>
+        </tbody>
+      </table>
+    </section>
   </main>
 
-  <footer>
-    <p>&copy; 2026 Elbek · web programming course</p>
-  </footer>
+  <style>
+    /* The minified stylesheet loads first for the performance demo; these rules
+       restore the Dune layout on top of it. */
+    header.banner,
+    header.page-hero {
+      display: block !important;
+    }
+
+    .hero-shot {
+      display: block;
+      width: 100%;
+      height: auto;
+      margin: 16px 0;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+    }
+
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .photo {
+      margin: 0;
+      padding: 10px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface-2);
+    }
+
+    .photo img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: var(--radius);
+    }
+
+    .photo figcaption,
+    .shot figcaption {
+      margin-top: 8px;
+      color: var(--muted) !important;
+      font-size: 0.8rem;
+    }
+
+    .photo figcaption {
+      color: var(--gold) !important;
+    }
+
+    .shot {
+      margin: 0;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface-2);
+    }
+
+    .shot img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+    }
+
+    .shot figcaption strong {
+      color: var(--gold);
+    }
+
+    .metric-table {
+      margin-top: 18px;
+    }
+
+    h3 {
+      color: var(--beige);
+      font-size: 1rem;
+    }
+  </style>
+
   <script src="../dune.js" data-root="../" data-week="Week 9.2" defer></script>
 </body>
 </html>

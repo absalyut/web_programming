@@ -4,203 +4,236 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#15120F">
-  <meta name="description" content="Web Programming course task by Xasanov Elbek (202537363), Gachon University.">
-  <title>REST Countries</title>
+  <meta name="description" content="Week 6 REST Countries exercise by Xasanov Elbek (202537363): search a country and display its flag, capital, region, population and area.">
+  <title>REST Countries · Week 6 · Web Programming</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <script>(function(){var t=localStorage.getItem("site-theme")||"dark";document.documentElement.setAttribute("data-theme",t);document.documentElement.classList.add("js");})();</script>
+  <link rel="stylesheet" href="../theme.css">
+  <link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="banner page-hero">
+    <p class="eyebrow">Week 6 · APIs &amp; Async JavaScript</p>
+    <h1>REST Countries</h1>
+    <p class="lede">
+      Search a country and render its flag, capital, region, population and area.
+      One query can return several matches — the page shows every result.
+    </p>
+    <ul class="hero-tags">
+      <li>REST Countries</li>
+      <li>search by name</li>
+      <li>flag images</li>
+      <li>number formatting</li>
+    </ul>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <nav class="task-nav" aria-label="Week 6 tasks">
+      <a href="./task1-random-joke-fetcher.html">Task 1 · Joke Fetcher</a>
+      <a href="./task2-jsonplaceholder.html">Task 2 · JSONPlaceholder</a>
+      <a href="./task3-open-meteo-weather.html">Task 3 · Open-Meteo</a>
+      <a href="./task4-random-user.html">Task 4 · Random User</a>
+      <a href="./task5-pokeapi.html">Task 5 · PokéAPI</a>
+      <a class="active" href="./task6-rest-countries.html">Task 6 · REST Countries</a>
+    </nav>
+
+    <section aria-labelledby="search-title">
+      <h2 id="search-title">Search a country</h2>
+      <form id="searchForm" novalidate>
+        <div class="toolbar">
+          <label class="field-label" for="countryInput" style="margin:0">Country name</label>
+          <input type="text" id="countryInput" value="Mongolia" placeholder="Enter a country name" autocomplete="off">
+          <button type="submit">Search</button>
+        </div>
+      </form>
+
+      <div class="examples" aria-label="Example searches">
+        <span class="examples-label">Try:</span>
+        <button type="button" class="filter-pill" data-country="Mongolia">Mongolia</button>
+        <button type="button" class="filter-pill" data-country="South Korea">South Korea</button>
+        <button type="button" class="filter-pill" data-country="France">France</button>
+        <button type="button" class="filter-pill" data-country="Brazil">Brazil</button>
+        <button type="button" class="filter-pill" data-country="Egypt">Egypt</button>
+      </div>
+
+      <p class="status" id="status" role="status" aria-live="polite">Loading Mongolia…</p>
+      <div id="results" class="country-grid"></div>
+    </section>
+
+    <section aria-labelledby="how-title" style="margin-top:20px">
+      <h2 id="how-title">What to notice</h2>
+      <div class="grid-3">
+        <article>
+          <h3>Several matches</h3>
+          <p>A search for “Korea” returns more than one country, so the code loops over an array instead of assuming one object.</p>
+        </article>
+        <article>
+          <h3>Optional fields</h3>
+          <p>Capital and area are sometimes missing. The page shows “Not available” instead of printing <code>undefined</code>.</p>
+        </article>
+        <article>
+          <h3>Safe DOM writing</h3>
+          <p>Every value is added with <code>textContent</code>, so an unusual country name cannot inject markup.</p>
+        </article>
+      </div>
+    </section>
+  </main>
 
   <style>
-    body {
-      font-family: Arial, sans-serif;
-      background: #f5f5f5;
-      color: #1e293b;
-      max-width: 700px;
-      margin: auto;
-      padding: 25px;
+    .examples {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 6px;
     }
 
-    section {
-      background: white;
-      padding: 20px;
-      margin-bottom: 18px;
-      border: 1px solid #ddd;
-      border-radius: 8px;
+    .examples-label {
+      color: var(--muted);
+      font-size: 0.74rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
     }
 
-    h1, h2 {
-      color: #0f766e;
+    .filter-pill {
+      padding: 0.45em 0.9em !important;
+      font-size: 0.7rem !important;
+      letter-spacing: 0.06em;
     }
 
-    input, button {
-      padding: 9px;
-      margin: 4px 0;
+    .country-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
     }
 
-    input {
-      width: 65%;
-      max-width: 350px;
+    .country-card {
+      padding: 18px 20px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      background: var(--surface-2);
     }
 
-    button {
-      cursor: pointer;
+    .country-card h3 {
+      margin: 0 0 10px;
+      color: var(--gold);
+      font-family: var(--display);
+      font-size: 1.35rem;
+      overflow-wrap: anywhere;
     }
 
-    .flag {
-      max-width: 180px;
-      max-height: 120px;
+    .country-flag {
+      display: block;
+      width: 100%;
+      max-width: 220px;
+      height: 120px;
+      margin-bottom: 12px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      object-fit: cover;
+      background: var(--surface-3);
     }
 
-    .detail {
-      border-bottom: 1px solid #eee;
-      padding: 8px 0;
-    }
-
-    a {
-      color: #0f766e;
+    .country-card .detail-list {
+      margin-top: 0;
     }
   </style>
-  <link rel="stylesheet" href="../theme.css">
-</head>
-
-<body>
-
-  <h1>REST Countries</h1>
-  <p>Search for a country to explore its flag, capital and population.</p>
-
-  <section>
-    <input
-      type="text"
-      id="countryInput"
-      value="Mongolia"
-      placeholder="Enter a country name"
-    >
-    <button onclick="searchCountry()">Search</button>
-
-    <p id="status">Loading country...</p>
-    <div id="results"></div>
-  </section>
-
-  <p><a href="../index.html">Back to Course Index</a></p>
 
   <script>
-    async function searchCountry() {
-      let name = document.getElementById('countryInput').value.trim();
-      let status = document.getElementById('status');
-      let output = document.getElementById('results');
+    const API = 'https://countries.dev/name/';
+    const input = document.getElementById('countryInput');
+    const statusEl = document.getElementById('status');
+    const resultsEl = document.getElementById('results');
 
-      output.textContent = '';
+    function setStatus(message, kind) {
+      statusEl.textContent = message;
+      statusEl.className = 'status' + (kind ? ' is-' + kind : '');
+    }
+
+    function makeRow(label, value) {
+      const dt = document.createElement('dt');
+      dt.textContent = label;
+      const dd = document.createElement('dd');
+      dd.textContent = value;
+      return [dt, dd];
+    }
+
+    async function searchCountry(event) {
+      if (event) event.preventDefault();
+
+      const name = input.value.trim();
+      resultsEl.textContent = '';
 
       if (name === '') {
-        status.textContent = 'Please enter a country name.';
+        setStatus('Please enter a country name.', 'error');
+        input.focus();
         return;
       }
 
-      status.textContent = 'Searching...';
+      setStatus('Searching for “' + name + '”…');
+
+      let query = name;
+      const lower = name.toLowerCase();
+      if (lower === 'south korea' || lower === 'north korea') query = 'Korea';
 
       try {
-        let query = name;
+        const response = await fetch(API + encodeURIComponent(query));
+        if (!response.ok) throw new Error('not found');
 
-        if (name.toLowerCase() === 'south korea') {
-          query = 'Korea';
-        }
+        let data = await response.json();
+        if (!Array.isArray(data)) throw new Error('unexpected response');
 
-        if (name.toLowerCase() === 'north korea') {
-          query = 'Korea';
-        }
+        if (lower === 'south korea') data = data.filter(function (c) { return c.alpha2Code === 'KR'; });
+        if (lower === 'north korea') data = data.filter(function (c) { return c.alpha2Code === 'KP'; });
+        if (data.length === 0) throw new Error('not found');
 
-        const res = await fetch(
-          'https://countries.dev/name/' + encodeURIComponent(query)
-        );
+        data.forEach(function (country) {
+          const card = document.createElement('article');
+          card.className = 'country-card';
 
-        if (!res.ok) {
-          throw new Error('Country not found');
-        }
-
-        let data = await res.json();
-
-        if (!Array.isArray(data)) {
-          throw new Error('Invalid response');
-        }
-
-        if (name.toLowerCase() === 'south korea') {
-          data = data.filter(country => country.alpha2Code === 'KR');
-        }
-
-        if (name.toLowerCase() === 'north korea') {
-          data = data.filter(country => country.alpha2Code === 'KP');
-        }
-
-        if (data.length === 0) {
-          throw new Error('Country not found');
-        }
-
-        status.textContent = data.length + ' result(s) found.';
-
-        for (let country of data) {
-          let card = document.createElement('section');
-
-          let title = document.createElement('h2');
+          const title = document.createElement('h3');
           title.textContent = country.name;
 
-          let flag = document.createElement('img');
-          flag.className = 'flag';
-          flag.alt = country.name + ' flag';
+          const flag = document.createElement('img');
+          flag.className = 'country-flag';
+          flag.loading = 'lazy';
+          flag.alt = 'Flag of ' + country.name;
+          flag.src = (country.flags && (country.flags.png || country.flags.svg))
+            || ('https://countries.dev/flags/' + String(country.alpha2Code || '').toLowerCase() + '.svg');
 
-          if (country.flags && country.flags.png) {
-            flag.src = country.flags.png;
-          } else if (country.flags && country.flags.svg) {
-            flag.src = country.flags.svg;
-          } else {
-            flag.src = 'https://countries.dev/flags/' +
-              country.alpha2Code.toLowerCase() + '.svg';
-          }
+          const list = document.createElement('dl');
+          list.className = 'detail-list';
 
-          let capital = document.createElement('p');
-          capital.className = 'detail';
-          capital.textContent = 'Capital: ' +
-            (country.capital || 'Not available');
-
-          let population = document.createElement('p');
-          population.className = 'detail';
-          population.textContent = 'Population: ' +
-            (country.population != null
-              ? country.population.toLocaleString()
-              : 'Not available');
-
-          let region = document.createElement('p');
-          region.className = 'detail';
-          region.textContent = 'Region: ' +
-            (country.region || 'Not available');
-
-          let area = document.createElement('p');
-          area.className = 'detail';
-          area.textContent = 'Area: ' +
-            (country.area != null
-              ? country.area.toLocaleString() + ' km²'
-              : 'Not available');
+          makeRow('Capital', country.capital || 'Not available').forEach(function (node) { list.appendChild(node); });
+          makeRow('Region', country.region || 'Not available').forEach(function (node) { list.appendChild(node); });
+          makeRow('Population', country.population != null ? country.population.toLocaleString() : 'Not available')
+            .forEach(function (node) { list.appendChild(node); });
+          makeRow('Area', country.area != null ? country.area.toLocaleString() + ' km²' : 'Not available')
+            .forEach(function (node) { list.appendChild(node); });
 
           card.appendChild(title);
           card.appendChild(flag);
-          card.appendChild(capital);
-          card.appendChild(population);
-          card.appendChild(region);
-          card.appendChild(area);
+          card.appendChild(list);
+          resultsEl.appendChild(card);
+        });
 
-          output.appendChild(card);
-        }
-
+        setStatus(data.length + ' country result' + (data.length === 1 ? '' : 's') + ' found.', 'ok');
       } catch (error) {
-        status.textContent =
-          'Country not found or the service is unavailable. Please try another name.';
+        setStatus('No country matched “' + name + '”. Check the spelling or try another name.', 'error');
       }
     }
 
-    document.getElementById('countryInput').addEventListener(
-      'keydown',
-      function(event) {
-        if (event.key === 'Enter') {
-          searchCountry();
-        }
-      }
-    );
+    document.getElementById('searchForm').addEventListener('submit', searchCountry);
+
+    document.querySelectorAll('[data-country]').forEach(function (button) {
+      button.addEventListener('click', function () {
+        input.value = button.getAttribute('data-country');
+        searchCountry();
+      });
+    });
 
     searchCountry();
   </script>

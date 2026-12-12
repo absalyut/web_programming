@@ -4,52 +4,158 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#15120F">
-  <meta name="description" content="Web Programming course task by Xasanov Elbek (202537363), Gachon University.">
-  <title>e1 - div to button</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background-color: #f8fafc; color: #1e293b; line-height: 1.6; padding: 24px 16px; }
-    main { max-width: 520px; margin: 0 auto; }
-    h1 { font-size: 1.5rem; margin-bottom: 6px; }
-    h2 { font-size: 1.1rem; margin: 22px 0 8px; }
-    p { margin-bottom: 10px; }
-    .note { color: #475569; font-size: 0.9rem; }
-    a { color: #1a56db; }
-    button:focus-visible, input:focus-visible, a:focus-visible { outline: 3px solid #f59e0b; outline-offset: 3px; }
-    ul { margin: 8px 0 0 20px; }
-    .btn { display: inline-block; background: #1a7f5a; color: #ffffff; padding: 10px 24px; border: none; border-radius: 8px; font-size: 15px; font-weight: 600; cursor: pointer; }
-    .btn:focus-visible { outline: 3px solid #1a7f5a; outline-offset: 3px; }
-    .close { margin-left: 16px; background: #dc2626; color: #ffffff; border: none; border-radius: 50%; width: 36px; height: 36px; font-size: 18px; cursor: pointer; }
-    .close:focus-visible { outline: 3px solid #dc2626; outline-offset: 3px; }
-    #result { margin-top: 16px; font-size: 14px; color: #475569; }
-  </style>
+  <meta name="description" content="Week 9.1 accessibility fix by Xasanov Elbek (202537363): replacing a clickable div with a real button, adding a focus ring and labelling an icon-only close button.">
+  <title>Div → Button · Week 9.1 · Web Programming</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <script>(function(){var t=localStorage.getItem("site-theme")||"dark";document.documentElement.setAttribute("data-theme",t);document.documentElement.classList.add("js");})();</script>
   <link rel="stylesheet" href="../theme.css">
+  <link rel="stylesheet" href="../assets/lesson.css">
 </head>
 <body>
-  <main>
-    <h1>e1: fix a div-button</h1>
-    <p class="note">press tab to reach the buttons, then enter or space to activate them.</p>
+  <a class="skip-link" href="#main">Skip to main content</a>
 
-    <button class="btn" type="button" id="submitBtn">Submit form</button>
-    <button class="close" type="button" id="closeBtn" aria-label="Close">&#10005;</button>
-    <p id="result" role="status"></p>
-
-    <h2>what i fixed</h2>
-    <ul>
-      <li>the clickable div became a real button, so it gets keyboard focus and works with enter and space.</li>
-      <li>a visible focus ring was added with :focus-visible.</li>
-      <li>the close button (only an x symbol) now has aria-label="Close".</li>
+  <header class="banner page-hero">
+    <p class="eyebrow">Week 9.1 · Accessible Interfaces</p>
+    <h1>From Div to Button</h1>
+    <p class="lede">
+      A <code>div</code> can look like a button, but it cannot be focused, activated with the
+      keyboard or announced as a control. This page shows the fix.
+    </p>
+    <ul class="hero-tags">
+      <li>semantic HTML</li>
+      <li>focus-visible</li>
+      <li>aria-label</li>
+      <li>keyboard first</li>
     </ul>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <nav class="task-nav" aria-label="Week 9.1 tasks">
+      <a href="./task1.html">Task 1 · Campus Events</a>
+      <a class="active" href="./task2.html">Task 2 · Div → Button</a>
+      <a href="./task3.html">Task 3 · Alt Text</a>
+      <a href="./task4.html">Task 4 · Lighthouse Fix</a>
+    </nav>
+
+    <div class="split">
+      <section aria-labelledby="demo-title">
+        <h2 id="demo-title">Try it with the keyboard</h2>
+        <p class="hint">Press <kbd>Tab</kbd> to reach each control, then <kbd>Enter</kbd> or <kbd>Space</kbd> to activate it.</p>
+
+        <div class="demo">
+          <button type="button" class="demo-submit" id="submitBtn">Submit form</button>
+          <button type="button" class="demo-close" id="closeBtn" aria-label="Close dialog">✕</button>
+        </div>
+
+        <p class="note info" id="result" role="status" aria-live="polite">Nothing activated yet.</p>
+      </section>
+
+      <aside aria-labelledby="fix-title">
+        <h2 id="fix-title">What was fixed</h2>
+        <ul class="fix-points">
+          <li>
+            <strong>The clickable div became a button.</strong>
+            It now receives focus, works with Enter and Space, and is announced correctly.
+          </li>
+          <li>
+            <strong>A visible focus ring was added.</strong>
+            <code>:focus-visible</code> draws a clear outline only for keyboard users.
+          </li>
+          <li>
+            <strong>The icon-only close button got a label.</strong>
+            <code>aria-label="Close dialog"</code> replaces an unreadable “✕”.
+          </li>
+        </ul>
+      </aside>
+    </div>
+
+    <section aria-labelledby="code-title" style="margin-top:20px">
+      <h2 id="code-title">Before and after</h2>
+      <div class="grid-2">
+        <article>
+          <h3>Before</h3>
+          <pre><code>&lt;div class="btn" onclick="submitForm()"&gt;
+  Submit form
+&lt;/div&gt;
+
+&lt;span class="close" onclick="close()"&gt;✕&lt;/span&gt;</code></pre>
+          <p>Not focusable, no keyboard activation, no accessible name.</p>
+        </article>
+        <article>
+          <h3>After</h3>
+          <pre><code>&lt;button type="button"
+        class="btn"
+        onclick="submitForm()"&gt;
+  Submit form
+&lt;/button&gt;
+
+&lt;button type="button"
+        aria-label="Close dialog"&gt;✕&lt;/button&gt;</code></pre>
+          <p>Focusable, keyboard operable and announced with a meaningful name.</p>
+        </article>
+      </div>
+    </section>
   </main>
+
+  <style>
+    .demo {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 18px 0;
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface-2);
+    }
+
+    .demo-submit {
+      background: linear-gradient(135deg, #a95c26, var(--spice)) !important;
+    }
+
+    .demo-close {
+      width: 42px;
+      height: 42px;
+      padding: 0 !important;
+      border-radius: 50% !important;
+      background: #7a2f1c !important;
+      border-color: #a95c26 !important;
+      font-size: 1rem !important;
+    }
+
+    .fix-points {
+      margin: 10px 0 0;
+      padding-left: 20px;
+      font-size: 0.9rem;
+      line-height: 1.8;
+    }
+
+    .fix-points li {
+      margin-bottom: 10px;
+    }
+
+    .fix-points strong {
+      color: var(--gold);
+    }
+
+    h3 {
+      color: var(--beige);
+      font-size: 1rem;
+    }
+  </style>
+
   <script>
     const result = document.getElementById('result');
-    document.getElementById('submitBtn').addEventListener('click', () => {
-      result.textContent = 'Activated! (works by keyboard and mouse)';
+
+    document.getElementById('submitBtn').addEventListener('click', function () {
+      result.textContent = 'Form submitted — activated with a mouse, Enter or Space.';
     });
-    document.getElementById('closeBtn').addEventListener('click', () => {
-      result.textContent = 'Closed (works by keyboard and mouse)';
+
+    document.getElementById('closeBtn').addEventListener('click', function () {
+      result.textContent = 'Dialog closed — the button has an accessible name and keyboard focus.';
     });
   </script>
+
   <script src="../dune.js" data-root="../" data-week="Week 9.1" defer></script>
 </body>
 </html>

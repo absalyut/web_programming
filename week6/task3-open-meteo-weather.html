@@ -4,144 +4,362 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#15120F">
-  <meta name="description" content="Web Programming course task by Xasanov Elbek (202537363), Gachon University.">
-  <title>Seoul Weather</title>
+  <meta name="description" content="Week 6 Open-Meteo weather exercise by Xasanov Elbek (202537363): current conditions and a three-day forecast for Seoul and other cities.">
+  <title>Open-Meteo Weather · Week 6 · Web Programming</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <script>(function(){var t=localStorage.getItem("site-theme")||"dark";document.documentElement.setAttribute("data-theme",t);document.documentElement.classList.add("js");})();</script>
+  <link rel="stylesheet" href="../theme.css">
+  <link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="banner page-hero">
+    <p class="eyebrow">Week 6 · APIs &amp; Async JavaScript</p>
+    <h1>Live Weather with Open-Meteo</h1>
+    <p class="lede">
+      Read real weather data for Seoul — or another city — and turn a JSON response into a
+      readable forecast with no API key required.
+    </p>
+    <ul class="hero-tags">
+      <li>Open-Meteo</li>
+      <li>JSON parsing</li>
+      <li>number formatting</li>
+      <li>three-day forecast</li>
+    </ul>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <nav class="task-nav" aria-label="Week 6 tasks">
+      <a href="./task1-random-joke-fetcher.html">Task 1 · Joke Fetcher</a>
+      <a href="./task2-jsonplaceholder.html">Task 2 · JSONPlaceholder</a>
+      <a class="active" href="./task3-open-meteo-weather.html">Task 3 · Open-Meteo</a>
+      <a href="./task4-random-user.html">Task 4 · Random User</a>
+      <a href="./task5-pokeapi.html">Task 5 · PokéAPI</a>
+      <a href="./task6-rest-countries.html">Task 6 · REST Countries</a>
+    </nav>
+
+    <section aria-labelledby="weather-title">
+      <div class="section-head">
+        <h2 id="weather-title">Current conditions</h2>
+        <div class="toolbar" style="margin:0">
+          <label class="field-label" for="citySelect" style="margin:0">City</label>
+          <select id="citySelect">
+            <option value="37.5665,126.9780,Seoul" selected>Seoul</option>
+            <option value="41.2995,69.2401,Tashkent">Tashkent</option>
+            <option value="39.6542,66.9597,Samarkand">Samarkand</option>
+            <option value="35.1796,129.0756,Busan">Busan</option>
+            <option value="51.5074,-0.1278,London">London</option>
+          </select>
+          <button type="button" id="refreshBtn">Refresh</button>
+        </div>
+      </div>
+
+      <p class="status" id="status" role="status" aria-live="polite">Loading weather…</p>
+
+      <div class="weather-grid">
+        <div class="weather-now">
+          <p class="weather-place" id="placeName">Seoul, South Korea</p>
+          <div class="weather-main">
+            <span class="weather-icon" id="weatherIcon" aria-hidden="true">🌤</span>
+            <div>
+              <p class="weather-temp" id="temperature">--°</p>
+              <p class="weather-condition" id="condition">Waiting for data</p>
+            </div>
+          </div>
+          <dl class="detail-list" id="details">
+            <dt>Feels like</dt><dd id="feels">--</dd>
+            <dt>Humidity</dt><dd id="humidity">--</dd>
+            <dt>Wind</dt><dd id="wind">--</dd>
+            <dt>Rain now</dt><dd id="rain">--</dd>
+            <dt>Data time</dt><dd id="dataTime">--</dd>
+          </dl>
+          <p class="weather-updated" id="updated"></p>
+        </div>
+
+        <div class="forecast">
+          <h3>Next three days</h3>
+          <div id="forecastList" class="forecast-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="note-title" style="margin-top:20px">
+      <h2 id="note-title">What the code does</h2>
+      <div class="grid-3">
+        <article>
+          <h3>1 · Build the URL</h3>
+          <p>Latitude, longitude, the fields you need and the timezone are passed as query parameters.</p>
+        </article>
+        <article>
+          <h3>2 · Parse the JSON</h3>
+          <p>The response contains <code>current</code> and <code>daily</code> objects. Read only the fields you display.</p>
+        </article>
+        <article>
+          <h3>3 · Format the output</h3>
+          <p>Weather codes become words and emoji, numbers get units, and dates become weekday names.</p>
+        </article>
+      </div>
+    </section>
+  </main>
 
   <style>
-    body {
-      font-family: Arial, sans-serif;
-      background: #f5f5f5;
-      color: #1e293b;
-      max-width: 700px;
-      margin: auto;
-      padding: 25px;
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
     }
 
-    section {
-      background: white;
-      padding: 20px;
-      margin-bottom: 18px;
-      border: 1px solid #ddd;
-      border-radius: 8px;
+    .section-head h2 {
+      margin: 0;
     }
 
-    h1, h2 {
-      color: #0f766e;
+    .weather-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 18px;
+      margin-top: 14px;
     }
 
-    #temperature {
-      font-size: 38px;
-      font-weight: bold;
-      margin: 10px 0;
+    .weather-now {
+      padding: 22px 24px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      background: linear-gradient(160deg, rgba(58, 44, 32, 0.75), rgba(34, 26, 20, 0.94));
+      box-shadow: var(--shadow);
     }
 
-    button {
-      padding: 9px 14px;
-      cursor: pointer;
+    .weather-place {
+      margin: 0;
+      color: var(--muted) !important;
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
     }
 
-    .detail {
-      border-bottom: 1px solid #eee;
-      padding: 10px 0;
+    .weather-main {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin: 12px 0 18px;
     }
 
-    a {
-      color: #0f766e;
+    .weather-icon {
+      font-size: 3.2rem;
+      line-height: 1;
+    }
+
+    .weather-temp {
+      margin: 0;
+      color: var(--gold) !important;
+      font-family: var(--display);
+      font-size: clamp(2.6rem, 8vw, 3.6rem);
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .weather-condition {
+      margin: 4px 0 0;
+      color: var(--beige) !important;
+      font-size: 1rem;
+    }
+
+    .weather-updated {
+      margin: 14px 0 0;
+      color: var(--muted) !important;
+      font-size: 0.78rem;
+    }
+
+    .forecast {
+      padding: 20px 22px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      background: var(--surface-2);
+    }
+
+    .forecast h3 {
+      margin: 0 0 12px;
+      color: var(--gold);
+      font-family: var(--display);
+      font-size: 1.1rem;
+      letter-spacing: 0.04em;
+    }
+
+    .forecast-grid {
+      display: grid;
+      gap: 10px;
+    }
+
+    .forecast-day {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 4px 12px;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(11, 9, 7, 0.35);
+    }
+
+    .forecast-day h4 {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--beige);
+    }
+
+    .forecast-day .forecast-icon {
+      grid-row: span 2;
+      font-size: 1.7rem;
+    }
+
+    .forecast-day p {
+      margin: 0;
+      color: var(--muted) !important;
+      font-size: 0.8rem;
+    }
+
+    .forecast-day strong {
+      color: var(--gold) !important;
+    }
+
+    @media (max-width: 760px) {
+      .weather-grid {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
-  <link rel="stylesheet" href="../theme.css">
-</head>
-
-<body>
-
-  <h1>Seoul Weather</h1>
-  <p>Current weather in Seoul, South Korea.</p>
-
-  <section>
-    <button onclick="loadWeather()">Refresh Weather</button>
-    <p id="status">Loading weather...</p>
-
-    <h2 id="condition">--</h2>
-    <p id="temperature">-- °C</p>
-
-    <div id="details"></div>
-    <p id="updated"></p>
-  </section>
-
-  <p><a href="../index.html">Back to Course Index</a></p>
 
   <script>
-    function getCondition(code) {
-      if (code === 0) return 'Clear sky';
-      if (code === 1) return 'Mainly clear';
-      if (code === 2) return 'Partly cloudy';
-      if (code === 3) return 'Overcast';
-      if (code === 45 || code === 48) return 'Fog';
-      if (code >= 51 && code <= 57) return 'Drizzle';
-      if (code >= 61 && code <= 67) return 'Rain';
-      if (code >= 71 && code <= 77) return 'Snow';
-      if (code >= 80 && code <= 82) return 'Rain showers';
-      if (code === 85 || code === 86) return 'Snow showers';
-      if (code >= 95) return 'Thunderstorm';
-      return 'Weather conditions unavailable';
+    const API = 'https://api.open-meteo.com/v1/forecast';
+    const statusEl = document.getElementById('status');
+    const refreshBtn = document.getElementById('refreshBtn');
+    const citySelect = document.getElementById('citySelect');
+
+    const WEATHER = {
+      0: { label: 'Clear sky', icon: '☀️' },
+      1: { label: 'Mainly clear', icon: '🌤' },
+      2: { label: 'Partly cloudy', icon: '⛅' },
+      3: { label: 'Overcast', icon: '☁️' },
+      45: { label: 'Fog', icon: '🌫' },
+      48: { label: 'Freezing fog', icon: '🌫' },
+      51: { label: 'Light drizzle', icon: '🌦' },
+      53: { label: 'Drizzle', icon: '🌦' },
+      55: { label: 'Heavy drizzle', icon: '🌧' },
+      56: { label: 'Freezing drizzle', icon: '🌧' },
+      57: { label: 'Freezing drizzle', icon: '🌧' },
+      61: { label: 'Light rain', icon: '🌦' },
+      63: { label: 'Rain', icon: '🌧' },
+      65: { label: 'Heavy rain', icon: '🌧' },
+      66: { label: 'Freezing rain', icon: '🌧' },
+      67: { label: 'Freezing rain', icon: '🌧' },
+      71: { label: 'Light snow', icon: '🌨' },
+      73: { label: 'Snow', icon: '🌨' },
+      75: { label: 'Heavy snow', icon: '❄️' },
+      77: { label: 'Snow grains', icon: '🌨' },
+      80: { label: 'Rain showers', icon: '🌦' },
+      81: { label: 'Rain showers', icon: '🌧' },
+      82: { label: 'Violent showers', icon: '⛈' },
+      85: { label: 'Snow showers', icon: '🌨' },
+      86: { label: 'Heavy snow showers', icon: '❄️' },
+      95: { label: 'Thunderstorm', icon: '⛈' },
+      96: { label: 'Thunderstorm with hail', icon: '⛈' },
+      99: { label: 'Thunderstorm with hail', icon: '⛈' }
+    };
+
+    function describe(code) {
+      return WEATHER[code] || { label: 'Unknown conditions', icon: '🌡' };
+    }
+
+    function setStatus(message, kind) {
+      statusEl.textContent = message;
+      statusEl.className = 'status' + (kind ? ' is-' + kind : '');
+    }
+
+    function dayName(isoDate, index) {
+      if (index === 0) return 'Today';
+      if (index === 1) return 'Tomorrow';
+      const date = new Date(isoDate + 'T12:00:00');
+      return date.toLocaleDateString('en-GB', { weekday: 'long' });
     }
 
     async function loadWeather() {
-      document.getElementById('status').textContent = 'Loading latest weather...';
-      document.getElementById('details').textContent = '';
+      const parts = citySelect.value.split(',');
+      const latitude = parts[0];
+      const longitude = parts[1];
+      const city = parts[2];
+
+      refreshBtn.disabled = true;
+      setStatus('Loading the latest weather for ' + city + '…');
+
+      const url = API +
+        '?latitude=' + latitude +
+        '&longitude=' + longitude +
+        '&current=temperature_2m,relative_humidity_2m,apparent_temperature,wind_speed_10m,weather_code,precipitation' +
+        '&daily=weather_code,temperature_2m_max,temperature_2m_min' +
+        '&forecast_days=3&timezone=auto';
 
       try {
-        const res = await fetch(
-          'https://api.open-meteo.com/v1/forecast?latitude=37.5665&longitude=126.9780&current=temperature_2m,relative_humidity_2m,apparent_temperature,wind_speed_10m,weather_code&timezone=Asia%2FSeoul'
-        );
+        const response = await fetch(url);
+        if (!response.ok) throw new Error('HTTP ' + response.status);
 
-        if (!res.ok) {
-          throw new Error('Weather request failed');
-        }
+        const data = await response.json();
+        const now = data.current;
+        const daily = data.daily;
+        const info = describe(now.weather_code);
 
-        const data = await res.json();
-        const weather = data.current;
+        document.getElementById('placeName').textContent = city;
+        document.getElementById('weatherIcon').textContent = info.icon;
+        document.getElementById('temperature').textContent = Math.round(now.temperature_2m) + '°';
+        document.getElementById('condition').textContent = info.label;
+        document.getElementById('feels').textContent = now.apparent_temperature + ' °C';
+        document.getElementById('humidity').textContent = now.relative_humidity_2m + '%';
+        document.getElementById('wind').textContent = now.wind_speed_10m + ' km/h';
+        document.getElementById('rain').textContent = now.precipitation + ' mm';
+        document.getElementById('dataTime').textContent = now.time.replace('T', ' ') + ' local time';
+        document.getElementById('updated').textContent = 'Fetched at ' + new Date().toLocaleTimeString();
 
-        document.getElementById('condition').textContent =
-          getCondition(weather.weather_code);
+        const list = document.getElementById('forecastList');
+        list.textContent = '';
 
-        document.getElementById('temperature').textContent =
-          weather.temperature_2m + ' °C';
+        daily.time.forEach(function (date, index) {
+          const day = describe(daily.weather_code[index]);
+          const card = document.createElement('div');
+          card.className = 'forecast-day';
 
-        let details = [
-          ['Feels like', weather.apparent_temperature + ' °C'],
-          ['Humidity', weather.relative_humidity_2m + '%'],
-          ['Wind speed', weather.wind_speed_10m + ' km/h'],
-          ['Weather data time', weather.time.replace('T', ' ') + ' (Seoul time)']
-        ];
+          const title = document.createElement('h4');
+          title.textContent = dayName(date, index);
 
-        let output = document.getElementById('details');
+          const icon = document.createElement('span');
+          icon.className = 'forecast-icon';
+          icon.textContent = day.icon;
+          icon.setAttribute('aria-hidden', 'true');
 
-        for (let item of details) {
-          let row = document.createElement('p');
-          row.className = 'detail';
-          row.textContent = item[0] + ': ' + item[1];
-          output.appendChild(row);
-        }
+          const detail = document.createElement('p');
+          detail.innerHTML = '';
+          detail.append(day.label + ' · ');
+          const high = document.createElement('strong');
+          high.textContent = Math.round(daily.temperature_2m_max[index]) + '°';
+          detail.append(high, ' / ' + Math.round(daily.temperature_2m_min[index]) + '°');
 
-        let updated = new Date().toLocaleTimeString('en-GB', {
-          timeZone: 'Asia/Seoul',
-          hour: '2-digit',
-          minute: '2-digit',
-          second: '2-digit'
+          card.appendChild(title);
+          card.appendChild(icon);
+          card.appendChild(detail);
+          list.appendChild(card);
         });
 
-        document.getElementById('updated').textContent =
-          'Checked at ' + updated + ' Korea time.';
-
-        document.getElementById('status').textContent =
-          'Latest weather data loaded.';
+        setStatus('Weather loaded. Data refreshes when you press Refresh.', 'ok');
       } catch (error) {
-        document.getElementById('status').textContent =
-          'Could not load weather. Please try refreshing.';
+        setStatus('Could not load weather (' + error.message + '). Check your connection and try again.', 'error');
+      } finally {
+        refreshBtn.disabled = false;
       }
     }
 
+    refreshBtn.addEventListener('click', loadWeather);
+    citySelect.addEventListener('change', loadWeather);
     loadWeather();
   </script>
 

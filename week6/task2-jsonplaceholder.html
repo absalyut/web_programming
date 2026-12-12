@@ -4,255 +4,466 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#15120F">
-  <meta name="description" content="Web Programming course task by Xasanov Elbek (202537363), Gachon University.">
-  <title>JSONPlaceholder</title>
+  <meta name="description" content="Week 6 JSONPlaceholder exercise by Xasanov Elbek (202537363): load an author, edit a post with a live preview, and manage a persistent todo list.">
+  <title>JSONPlaceholder · Week 6 · Web Programming</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <script>(function(){var t=localStorage.getItem("site-theme")||"dark";document.documentElement.setAttribute("data-theme",t);document.documentElement.classList.add("js");})();</script>
+  <link rel="stylesheet" href="../theme.css">
+  <link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="banner page-hero">
+    <p class="eyebrow">Week 6 · APIs &amp; Async JavaScript</p>
+    <h1>JSONPlaceholder Workshop</h1>
+    <p class="lede">
+      Three small apps in one page: load a random author, edit a blog post with a live preview,
+      and keep a todo list that remembers its state.
+    </p>
+    <ul class="hero-tags">
+      <li>GET requests</li>
+      <li>DOM updates</li>
+      <li>live preview</li>
+      <li>persistence</li>
+    </ul>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <nav class="task-nav" aria-label="Week 6 tasks">
+      <a href="./task1-random-joke-fetcher.html">Task 1 · Joke Fetcher</a>
+      <a class="active" href="./task2-jsonplaceholder.html">Task 2 · JSONPlaceholder</a>
+      <a href="./task3-open-meteo-weather.html">Task 3 · Open-Meteo</a>
+      <a href="./task4-random-user.html">Task 4 · Random User</a>
+      <a href="./task5-pokeapi.html">Task 5 · PokéAPI</a>
+      <a href="./task6-rest-countries.html">Task 6 · REST Countries</a>
+    </nav>
+
+    <div class="split">
+      <section aria-labelledby="author-title">
+        <div class="section-head">
+          <h2 id="author-title">Post author</h2>
+          <button type="button" class="btn-ghost" id="randomUserBtn">Random author</button>
+        </div>
+
+        <p class="status" id="userStatus" role="status" aria-live="polite">Loading user…</p>
+
+        <div class="author-card" id="user">
+          <div class="author-avatar" id="authorAvatar" aria-hidden="true">?</div>
+          <div class="author-body">
+            <h3 id="authorName">Loading…</h3>
+            <p class="author-handle" id="authorHandle"></p>
+            <dl class="detail-list">
+              <dt>Email</dt><dd id="authorEmail">—</dd>
+              <dt>City</dt><dd id="authorCity">—</dd>
+              <dt>Company</dt><dd id="authorCompany">—</dd>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="editor-title">
+        <h2 id="editor-title">Edit the post</h2>
+        <form id="postForm" novalidate>
+          <div class="field">
+            <label for="postTitle">Title</label>
+            <input type="text" id="postTitle" maxlength="90">
+            <p class="hint" id="titleCount">0 / 90</p>
+          </div>
+
+          <div class="field">
+            <label for="postBody">Content</label>
+            <textarea id="postBody" rows="4" maxlength="600"></textarea>
+            <p class="hint" id="bodyCount">0 / 600</p>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit">Save post</button>
+            <button type="button" class="btn-ghost" id="resetPost">Reset draft</button>
+          </div>
+        </form>
+        <p class="status" id="postStatus" role="status" aria-live="polite"></p>
+      </section>
+    </div>
+
+    <section aria-labelledby="preview-title" style="margin-top:20px">
+      <h2 id="preview-title">Live preview</h2>
+      <article class="preview-card">
+        <p class="preview-kicker" id="previewAuthor">Author loading…</p>
+        <h3 id="previewTitle">Your title appears here</h3>
+        <p id="previewBody">Your text appears here as you type.</p>
+      </article>
+    </section>
+
+    <section aria-labelledby="todos-title" style="margin-top:20px">
+      <div class="section-head">
+        <h2 id="todos-title">My todos</h2>
+        <span class="count-pill" id="todoCounter">0 / 0 done</span>
+      </div>
+      <p class="hint">Check a task, rename it inline, or remove it. Everything is saved in this browser.</p>
+
+      <div class="bar" style="margin:12px 0 18px" aria-hidden="true">
+        <span id="todoFill" style="width:0%"></span>
+      </div>
+
+      <form id="todoForm" novalidate>
+        <div class="toolbar" style="margin-top:0">
+          <label class="field-label" for="newTodo" style="margin:0">New task</label>
+          <input type="text" id="newTodo" placeholder="Enter a new task" maxlength="120" autocomplete="off">
+          <button type="submit">Add todo</button>
+        </div>
+      </form>
+
+      <div id="todos" class="todo-list"></div>
+      <p class="status" id="todoStatus" role="status" aria-live="polite"></p>
+
+      <div class="form-actions">
+        <button type="button" class="btn-ghost" id="clearDone">Clear completed</button>
+      </div>
+    </section>
+  </main>
 
   <style>
-    body {
-      font-family: Arial, sans-serif;
-      background: #f5f5f5;
-      color: #1e293b;
-      max-width: 800px;
-      margin: auto;
-      padding: 25px;
-    }
-
-    section {
-      background: white;
-      padding: 18px;
-      margin-bottom: 18px;
-      border: 1px solid #ddd;
-      border-radius: 8px;
-    }
-
-    h1, h2 {
-      color: #0f766e;
-    }
-
-    input, textarea, button {
-      padding: 9px;
-      margin: 4px 0;
-      font: inherit;
-    }
-
-    input, textarea {
-      box-sizing: border-box;
-      width: 100%;
-    }
-
-    textarea {
-      min-height: 100px;
-      resize: vertical;
-    }
-
-    button {
-      cursor: pointer;
-    }
-
-    .todo {
+    .section-head {
       display: flex;
       align-items: center;
-      gap: 8px;
-      border-bottom: 1px solid #eee;
-      padding: 8px 0;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
     }
 
-    .todo input[type="checkbox"] {
-      width: auto;
+    .section-head h2 {
+      margin: 0;
     }
 
-    .todo input[type="text"] {
-      flex: 1;
+    .author-card {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      margin-top: 14px;
+      padding: 16px 18px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface-2);
+    }
+
+    .author-avatar {
+      display: grid;
+      place-items: center;
+      flex: 0 0 58px;
+      width: 58px;
+      height: 58px;
+      border: 1px solid var(--line-strong);
+      border-radius: 50%;
+      background: rgba(200, 117, 50, 0.16);
+      color: var(--gold);
+      font-family: var(--display);
+      font-size: 1.4rem;
+      text-transform: uppercase;
+    }
+
+    .author-body {
       min-width: 0;
     }
 
-    .completed {
+    .author-body h3 {
+      margin: 0;
+      color: var(--gold);
+      font-size: 1.15rem;
+    }
+
+    .author-handle {
+      margin: 2px 0 0;
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 0.8rem;
+    }
+
+    .author-body .detail-list {
+      margin-top: 10px;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 108px;
+      resize: vertical;
+    }
+
+    .count-pill {
+      display: inline-block;
+      padding: 3px 11px;
+      border: 1px solid var(--line-strong);
+      border-radius: 999px;
+      background: rgba(200, 117, 50, 0.14);
+      color: var(--gold);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+    }
+
+    .preview-card {
+      margin-top: 12px;
+      padding: 20px 22px;
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--spice);
+      border-radius: var(--radius);
+      background: var(--surface-2);
+    }
+
+    .preview-kicker {
+      margin: 0 0 8px;
+      color: var(--spice-bright) !important;
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .preview-card h3 {
+      margin: 0 0 8px;
+      color: var(--gold);
+      font-family: var(--display);
+      font-size: 1.4rem;
+      overflow-wrap: anywhere;
+    }
+
+    .preview-card p:last-child {
+      margin: 0;
+      color: var(--beige) !important;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .todo-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .todo-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface-2);
+    }
+
+    .todo-row input[type="checkbox"] {
+      flex: 0 0 auto;
+      width: 17px;
+      height: 17px;
+    }
+
+    .todo-row input[type="text"] {
+      flex: 1 1 auto;
+      min-width: 0;
+      padding: 0.35em 0.5em !important;
+      border-color: transparent !important;
+      background: transparent !important;
+    }
+
+    .todo-row input[type="text"]:focus {
+      border-color: var(--line-strong) !important;
+      background: var(--dune-brown-soft) !important;
+    }
+
+    .todo-row.is-done input[type="text"] {
+      color: var(--muted) !important;
       text-decoration: line-through;
-      color: #64748b;
     }
 
-    .status {
-      color: #0f766e;
-    }
-
-    a {
-      color: #0f766e;
+    .todo-row .row-delete {
+      flex: 0 0 auto;
+      padding: 0.4em 0.7em !important;
+      font-size: 0.62rem !important;
     }
   </style>
-  <link rel="stylesheet" href="../theme.css">
-</head>
-
-<body>
-
-  <h1>JSONPlaceholder</h1>
-
-  <section>
-    <h2>Post Author</h2>
-    <p id="userStatus">Loading user...</p>
-    <div id="user"></div>
-    <button onclick="loadUser(true)">Random User</button>
-  </section>
-
-  <section>
-    <h2>Edit Blog Post</h2>
-
-    <label for="postTitle">Post Title</label>
-    <input type="text" id="postTitle">
-
-    <label for="postBody">Post Content</label>
-    <textarea id="postBody"></textarea>
-
-    <button onclick="savePost()">Save Post</button>
-    <p id="postStatus" class="status"></p>
-
-    <h2>Post Preview</h2>
-    <h3 id="previewTitle"></h3>
-    <p id="previewAuthor"></p>
-    <p id="previewBody"></p>
-  </section>
-
-  <section>
-    <h2>My Todos</h2>
-    <p>Check off tasks, edit their names, or remove them.</p>
-
-    <input type="text" id="newTodo" placeholder="Enter a new task">
-    <button onclick="addTodo()">Add Todo</button>
-
-    <div id="todos"></div>
-    <p id="todoStatus" class="status"></p>
-  </section>
-
-  <p><a href="../index.html">Back to Course Index</a></p>
 
   <script>
-    let currentUser = null;
+    const DEFAULT_POST = {
+      title: 'My Week 6 Learning Journey',
+      body: 'Today I practised JavaScript and learned how to fetch data from an API. I also learned how to work with users, edit content, and manage a todo list.'
+    };
 
-    let todos = JSON.parse(localStorage.getItem('week6Todos') || 'null') || [
+    const DEFAULT_TODOS = [
       { text: 'Practice JavaScript fetch()', completed: false },
       { text: 'Learn async and await', completed: false },
       { text: 'Finish my web programming assignment', completed: false }
     ];
 
-    document.getElementById('postTitle').value =
-      localStorage.getItem('week6PostTitle') || 'My Week 6 Learning Journey';
+    const userStatus = document.getElementById('userStatus');
+    const postStatus = document.getElementById('postStatus');
+    const todoStatus = document.getElementById('todoStatus');
+    const todosEl = document.getElementById('todos');
+    const counterEl = document.getElementById('todoCounter');
+    const fillEl = document.getElementById('todoFill');
+    const titleInput = document.getElementById('postTitle');
+    const bodyInput = document.getElementById('postBody');
+    const newTodoInput = document.getElementById('newTodo');
 
-    document.getElementById('postBody').value =
-      localStorage.getItem('week6PostBody') ||
-      'Today I practiced JavaScript and learned how to fetch data from an API. I also learned how to work with users, edit content, and manage a todo list.';
+    let currentUser = null;
 
-    function updatePreview() {
-      document.getElementById('previewTitle').textContent =
-        document.getElementById('postTitle').value;
-
-      document.getElementById('previewBody').textContent =
-        document.getElementById('postBody').value;
-
-      document.getElementById('previewAuthor').textContent =
-        currentUser ? 'Written by ' + currentUser.name : 'Loading author...';
-    }
-
-    async function loadUser(randomize) {
-      let id = randomize
-        ? Math.floor(Math.random() * 10) + 1
-        : Number(localStorage.getItem('week6UserId')) || 1;
-
-      document.getElementById('userStatus').textContent = 'Loading user...';
-
+    let todos = (function () {
       try {
-        const res = await fetch(
-          'https://jsonplaceholder.typicode.com/users/' + id
-        );
-
-        if (!res.ok) {
-          throw new Error('User request failed');
-        }
-
-        currentUser = await res.json();
-
-        localStorage.setItem('week6UserId', currentUser.id);
-
-        document.getElementById('user').textContent = '';
-
-        let name = document.createElement('p');
-        name.textContent = 'Name: ' + currentUser.name;
-
-        let username = document.createElement('p');
-        username.textContent = 'Username: ' + currentUser.username;
-
-        let email = document.createElement('p');
-        email.textContent = 'Email: ' + currentUser.email;
-
-        document.getElementById('user').appendChild(name);
-        document.getElementById('user').appendChild(username);
-        document.getElementById('user').appendChild(email);
-
-        document.getElementById('userStatus').textContent =
-          'User profile loaded from JSONPlaceholder.';
-
-        updatePreview();
+        const stored = JSON.parse(localStorage.getItem('week6Todos') || 'null');
+        return Array.isArray(stored) ? stored : DEFAULT_TODOS.slice();
       } catch (error) {
-        document.getElementById('userStatus').textContent =
-          'Could not load a user. Please try again.';
+        return DEFAULT_TODOS.slice();
+      }
+    })();
+
+    function read(key, fallback) {
+      try {
+        const value = localStorage.getItem(key);
+        return value === null ? fallback : value;
+      } catch (error) {
+        return fallback;
       }
     }
 
-    function savePost() {
-      localStorage.setItem(
-        'week6PostTitle',
-        document.getElementById('postTitle').value
-      );
+    function write(key, value) {
+      try {
+        localStorage.setItem(key, value);
+      } catch (error) {
+        /* Storage can be blocked; the page still works for this visit. */
+      }
+    }
 
-      localStorage.setItem(
-        'week6PostBody',
-        document.getElementById('postBody').value
-      );
+    titleInput.value = read('week6PostTitle', DEFAULT_POST.title);
+    bodyInput.value = read('week6PostBody', DEFAULT_POST.body);
 
+    function setStatus(element, message, kind) {
+      element.textContent = message;
+      element.className = 'status' + (kind ? ' is-' + kind : '');
+    }
+
+    function updateCounters() {
+      document.getElementById('titleCount').textContent = titleInput.value.length + ' / 90';
+      document.getElementById('bodyCount').textContent = bodyInput.value.length + ' / 600';
+    }
+
+    function updatePreview() {
+      document.getElementById('previewTitle').textContent =
+        titleInput.value.trim() || 'Untitled draft';
+      document.getElementById('previewBody').textContent =
+        bodyInput.value.trim() || 'Your text appears here as you type.';
+      updateCounters();
+    }
+
+    function updateAuthorLine() {
+      document.getElementById('previewAuthor').textContent =
+        currentUser ? 'By ' + currentUser.name : 'Author loading…';
+    }
+
+    async function loadUser(randomize) {
+      const id = randomize
+        ? Math.floor(Math.random() * 10) + 1
+        : Number(read('week6UserId', '1')) || 1;
+
+      setStatus(userStatus, 'Loading user…');
+      document.getElementById('randomUserBtn').disabled = true;
+
+      try {
+        const response = await fetch('https://jsonplaceholder.typicode.com/users/' + id);
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+
+        currentUser = await response.json();
+        write('week6UserId', String(currentUser.id));
+
+        const initials = currentUser.name
+          .split(' ')
+          .map(function (part) { return part.charAt(0); })
+          .join('')
+          .slice(0, 2);
+
+        document.getElementById('authorAvatar').textContent = initials;
+        document.getElementById('authorName').textContent = currentUser.name;
+        document.getElementById('authorHandle').textContent = '@' + currentUser.username;
+        document.getElementById('authorEmail').textContent = currentUser.email;
+        document.getElementById('authorCity').textContent = currentUser.address.city;
+        document.getElementById('authorCompany').textContent = currentUser.company.name;
+
+        updateAuthorLine();
+        setStatus(userStatus, 'Author loaded from JSONPlaceholder.', 'ok');
+      } catch (error) {
+        setStatus(userStatus, 'Could not load an author (' + error.message + '). Try again.', 'error');
+      } finally {
+        document.getElementById('randomUserBtn').disabled = false;
+      }
+    }
+
+    function savePost(event) {
+      event.preventDefault();
+      write('week6PostTitle', titleInput.value);
+      write('week6PostBody', bodyInput.value);
       updatePreview();
+      setStatus(postStatus, 'Draft saved in this browser.', 'ok');
+    }
 
-      document.getElementById('postStatus').textContent =
-        'Post saved in this browser.';
+    function resetPost() {
+      titleInput.value = DEFAULT_POST.title;
+      bodyInput.value = DEFAULT_POST.body;
+      write('week6PostTitle', DEFAULT_POST.title);
+      write('week6PostBody', DEFAULT_POST.body);
+      updatePreview();
+      setStatus(postStatus, 'Draft reset to the starting example.', 'ok');
     }
 
     function saveTodos() {
-      localStorage.setItem('week6Todos', JSON.stringify(todos));
+      write('week6Todos', JSON.stringify(todos));
     }
 
     function showTodos() {
-      let output = document.getElementById('todos');
-      output.textContent = '';
+      todosEl.textContent = '';
 
-      for (let todo of todos) {
-        let row = document.createElement('div');
-        row.className = 'todo';
+      if (todos.length === 0) {
+        const empty = document.createElement('p');
+        empty.className = 'empty';
+        empty.textContent = 'No tasks left. Add one above to start again.';
+        todosEl.appendChild(empty);
+      }
 
-        let checkbox = document.createElement('input');
+      todos.forEach(function (todo, index) {
+        const row = document.createElement('div');
+        row.className = 'todo-row' + (todo.completed ? ' is-done' : '');
+
+        const checkbox = document.createElement('input');
         checkbox.type = 'checkbox';
         checkbox.checked = todo.completed;
-
-        let text = document.createElement('input');
-        text.type = 'text';
-        text.value = todo.text;
-
-        if (todo.completed) {
-          text.className = 'completed';
-        }
-
-        let remove = document.createElement('button');
-        remove.textContent = 'Delete';
-
+        checkbox.setAttribute('aria-label', (todo.completed ? 'Mark as not done: ' : 'Mark as done: ') + todo.text);
         checkbox.addEventListener('change', function () {
           todo.completed = checkbox.checked;
           saveTodos();
           showTodos();
         });
 
+        const text = document.createElement('input');
+        text.type = 'text';
+        text.value = todo.text;
+        text.maxLength = 120;
+        text.setAttribute('aria-label', 'Task text');
         text.addEventListener('change', function () {
-          todo.text = text.value;
+          const value = text.value.trim();
+          if (value === '') {
+            text.value = todo.text;
+            return;
+          }
+          todo.text = value;
           saveTodos();
+          showTodos();
         });
 
+        const remove = document.createElement('button');
+        remove.type = 'button';
+        remove.className = 'btn-ghost row-delete';
+        remove.textContent = 'Delete';
+        remove.setAttribute('aria-label', 'Delete task: ' + todo.text);
         remove.addEventListener('click', function () {
-          todos = todos.filter(item => item !== todo);
+          todos.splice(index, 1);
           saveTodos();
           showTodos();
         });
@@ -260,41 +471,48 @@
         row.appendChild(checkbox);
         row.appendChild(text);
         row.appendChild(remove);
-        output.appendChild(row);
-      }
+        todosEl.appendChild(row);
+      });
 
-      let completed = todos.filter(todo => todo.completed).length;
-
-      document.getElementById('todoStatus').textContent =
-        completed + ' of ' + todos.length + ' tasks completed.';
+      const done = todos.filter(function (todo) { return todo.completed; }).length;
+      counterEl.textContent = done + ' / ' + todos.length + ' done';
+      fillEl.style.width = (todos.length ? (done / todos.length) * 100 : 0) + '%';
+      setStatus(todoStatus, todos.length + ' task' + (todos.length === 1 ? '' : 's') + ' in the list.');
     }
 
-    function addTodo() {
-      let input = document.getElementById('newTodo');
-      let text = input.value.trim();
-
+    function addTodo(event) {
+      event.preventDefault();
+      const text = newTodoInput.value.trim();
       if (text === '') {
+        setStatus(todoStatus, 'Type a task first.', 'error');
+        newTodoInput.focus();
         return;
       }
 
       todos.push({ text: text, completed: false });
-      input.value = '';
-
+      newTodoInput.value = '';
       saveTodos();
       showTodos();
+      setStatus(todoStatus, 'Task added.', 'ok');
     }
 
-    document.getElementById('postTitle').addEventListener('input', updatePreview);
-    document.getElementById('postBody').addEventListener('input', updatePreview);
-
-    document.getElementById('newTodo').addEventListener('keydown', function (event) {
-      if (event.key === 'Enter') {
-        addTodo();
-      }
+    document.getElementById('randomUserBtn').addEventListener('click', function () { loadUser(true); });
+    document.getElementById('postForm').addEventListener('submit', savePost);
+    document.getElementById('resetPost').addEventListener('click', resetPost);
+    document.getElementById('todoForm').addEventListener('submit', addTodo);
+    document.getElementById('clearDone').addEventListener('click', function () {
+      const before = todos.length;
+      todos = todos.filter(function (todo) { return !todo.completed; });
+      saveTodos();
+      showTodos();
+      setStatus(todoStatus, before === todos.length ? 'Nothing was completed yet.' : 'Completed tasks removed.', 'ok');
     });
 
-    showTodos();
+    titleInput.addEventListener('input', updatePreview);
+    bodyInput.addEventListener('input', updatePreview);
+
     updatePreview();
+    showTodos();
     loadUser(false);
   </script>
 

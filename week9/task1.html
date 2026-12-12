@@ -4,181 +4,227 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#15120F">
-  <meta name="description" content="Web Programming course task by Xasanov Elbek (202537363), Gachon University.">
-  <title>JavaScript Form Validation – Course Enrolment</title>
+  <meta name="description" content="Week 9 Course Enrolment by Xasanov Elbek (202537363): live JavaScript validation, password strength, a matching-password check and a disabled submit button.">
+  <title>Course Enrolment · Week 9 · Web Programming</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <script>(function(){var t=localStorage.getItem("site-theme")||"dark";document.documentElement.setAttribute("data-theme",t);document.documentElement.classList.add("js");})();</script>
+  <link rel="stylesheet" href="../theme.css">
+  <link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="banner page-hero">
+    <p class="eyebrow">Week 9 · JavaScript Form Validation</p>
+    <h1>Course Enrolment</h1>
+    <p class="lede">
+      Every rule here is enforced with JavaScript while you type: format, length, password
+      strength, matching passwords and the terms checkbox.
+    </p>
+    <ul class="hero-tags">
+      <li>Constraint Validation API</li>
+      <li>setCustomValidity</li>
+      <li>password strength</li>
+      <li>live feedback</li>
+    </ul>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <nav class="task-nav" aria-label="Week 9 tasks">
+      <a class="active" href="./task1.html">Task 1 · Course Enrolment</a>
+      <a href="../week9_1/task1.html">Next · Accessibility</a>
+      <a href="../week9_2/task1.html">Next · Performance</a>
+    </nav>
+
+    <div class="split">
+      <section aria-labelledby="enrol-title">
+        <h2 id="enrol-title">Enrol in a track</h2>
+
+        <form id="enrolForm" novalidate>
+          <div class="field">
+            <label for="sid">Student ID</label>
+            <input type="text" id="sid" name="sid" inputmode="numeric" placeholder="9 digits, e.g. 202612345"
+                   required pattern="[0-9]{9}" aria-describedby="sid-err" autocomplete="off">
+            <p class="error" id="sid-err" role="alert"></p>
+          </div>
+
+          <div class="field">
+            <label for="fullname">Full name</label>
+            <input type="text" id="fullname" name="fullname" placeholder="Your full name"
+                   required minlength="3" aria-describedby="fullname-err" autocomplete="name">
+            <p class="error" id="fullname-err" role="alert"></p>
+          </div>
+
+          <div class="field">
+            <label for="mail">Email</label>
+            <input type="email" id="mail" name="mail" placeholder="name@example.com"
+                   required aria-describedby="mail-err" autocomplete="email">
+            <p class="error" id="mail-err" role="alert"></p>
+          </div>
+
+          <div class="field">
+            <label for="track">Track</label>
+            <select id="track" name="track" required aria-describedby="track-err">
+              <option value="">Select a track</option>
+              <option>Front-end</option>
+              <option>Back-end</option>
+              <option>UI / UX design</option>
+              <option>Data and AI</option>
+            </select>
+            <p class="error" id="track-err" role="alert"></p>
+          </div>
+
+          <div class="field">
+            <label for="pass">Password</label>
+            <input type="password" id="pass" name="pass" placeholder="Minimum 8 characters"
+                   required minlength="8" aria-describedby="pass-err pass-meter" autocomplete="new-password">
+            <div class="strength" id="strength" data-level="0" aria-hidden="true">
+              <span></span><span></span><span></span><span></span>
+            </div>
+            <p class="strength-text" id="pass-meter">Strength: —</p>
+            <p class="error" id="pass-err" role="alert"></p>
+          </div>
+
+          <div class="field">
+            <label for="pass2">Repeat password</label>
+            <input type="password" id="pass2" name="pass2" placeholder="Type the same password"
+                   required aria-describedby="pass2-err" autocomplete="new-password">
+            <p class="error" id="pass2-err" role="alert"></p>
+          </div>
+
+          <label class="show-pass">
+            <input type="checkbox" id="showPass">
+            <span>Show passwords while I type</span>
+          </label>
+
+          <div class="terms">
+            <input type="checkbox" id="agree" name="agree" required aria-describedby="agree-err">
+            <label for="agree">I accept the course rules and the academic honesty policy.</label>
+          </div>
+          <p class="error" id="agree-err" role="alert"></p>
+
+          <button type="submit" id="submitBtn" disabled>Enrol now</button>
+          <p class="hint" style="text-align:center;margin-top:8px">The button unlocks when every field is valid.</p>
+        </form>
+
+        <p class="note success" id="success" role="status" aria-live="polite" hidden></p>
+      </section>
+
+      <aside aria-labelledby="rules-title">
+        <h2 id="rules-title">Validation rules</h2>
+        <ul class="rules">
+          <li><strong>Student ID:</strong> exactly nine digits.</li>
+          <li><strong>Name:</strong> at least three characters.</li>
+          <li><strong>Email:</strong> must contain a name, an @ and a domain.</li>
+          <li><strong>Track:</strong> one option must be chosen.</li>
+          <li><strong>Password:</strong> eight or more characters, mixed for a stronger score.</li>
+          <li><strong>Repeat password:</strong> must match exactly.</li>
+          <li><strong>Terms:</strong> must be accepted.</li>
+        </ul>
+        <p class="note info">
+          Messages are specific: each field says what is wrong instead of only turning red.
+        </p>
+        <p class="hint">Try submitting with one field empty to see how the page jumps to the first problem.</p>
+      </aside>
+    </div>
+  </main>
+
   <style>
-    :root {
-      --paper: #fbf6ec;
-      --ink: #1f2a44;
-      --muted: #6b6a63;
-      --lapis: #1d4e89;
-      --turquoise: #2a9d8f;
-      --saffron: #e9a23b;
-      --brick: #b83a2e;
-      --line: #e4d9c3;
+    .error {
+      min-height: 1.1em;
+      margin: 4px 0 0;
+      color: var(--spice-bright) !important;
+      font-size: 0.78rem;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: "Segoe UI", system-ui, sans-serif;
-      background: var(--paper);
-      color: var(--ink);
-      padding: 28px 16px 48px;
-      line-height: 1.5;
+
+    [aria-invalid="true"] {
+      border-color: var(--spice) !important;
+      background: rgba(200, 117, 50, 0.12) !important;
     }
-    .page { max-width: 540px; margin: 0 auto; }
-    .band {
-      height: 10px;
-      border-radius: 10px 10px 0 0;
-      background: repeating-linear-gradient(45deg, var(--lapis) 0 10px, var(--turquoise) 10px 20px, var(--saffron) 20px 30px);
+
+    [aria-invalid="false"] {
+      border-color: rgba(201, 163, 106, 0.72) !important;
+      background: rgba(201, 163, 106, 0.08) !important;
     }
-    .sheet {
-      background: #fff;
+
+    .strength {
+      display: flex;
+      gap: 4px;
+      margin-top: 8px;
+    }
+
+    .strength span {
+      flex: 1;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(201, 163, 106, 0.16);
+      transition: background 0.2s;
+    }
+
+    .strength[data-level="1"] span:nth-child(-n+1) { background: var(--spice); }
+    .strength[data-level="2"] span:nth-child(-n+2) { background: #b98a45; }
+    .strength[data-level="3"] span:nth-child(-n+3) { background: var(--sand); }
+    .strength[data-level="4"] span:nth-child(-n+4) { background: var(--gold); }
+
+    .strength-text {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 0.76rem;
+    }
+
+    .show-pass {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 2px 0 14px;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .show-pass input {
+      width: 16px;
+      height: 16px;
+    }
+
+    .terms {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 14px;
       border: 1px solid var(--line);
-      border-top: 0;
-      border-radius: 0 0 16px 16px;
-      padding: 26px 28px 30px;
-      box-shadow: 0 14px 34px rgba(31, 42, 68, .1);
+      border-radius: var(--radius);
+      background: var(--surface-2);
     }
-    h1 { font-family: Georgia, serif; font-size: 1.6rem; }
-    .lead { color: var(--muted); font-size: .9rem; margin: 4px 0 20px; }
 
-    .field { margin-bottom: 16px; }
-    label { display: block; font-size: .83rem; font-weight: 600; margin-bottom: 5px; }
-    input:not([type="checkbox"]), select {
-      width: 100%;
-      font: inherit;
-      font-size: .93rem;
-      padding: 10px 12px;
-      border: 2px solid var(--line);
-      border-radius: 9px;
-      background: #fffdf8;
-      transition: border-color .2s, background .2s;
+    .terms input {
+      flex: 0 0 auto;
+      width: 17px;
+      height: 17px;
+      margin-top: 3px;
     }
-    input:focus-visible, select:focus-visible {
-      outline: 3px solid rgba(29, 78, 137, .22);
-      outline-offset: 1px;
-      border-color: var(--lapis);
+
+    .terms label {
+      margin: 0;
+      color: var(--beige) !important;
+      font-size: 0.86rem;
     }
-    [aria-invalid="true"] { border-color: var(--brick) !important; background: #fdf3f1 !important; }
-    [aria-invalid="false"] { border-color: var(--turquoise) !important; background: #f1faf7 !important; }
-    .error { min-height: 1.1em; margin-top: 4px; font-size: .78rem; color: var(--brick); }
-
-    .strength { display: flex; gap: 4px; margin-top: 6px; }
-    .strength span { flex: 1; height: 5px; border-radius: 4px; background: #efe7d5; transition: background .2s; }
-    .strength[data-level="1"] span:nth-child(-n+1) { background: var(--brick); }
-    .strength[data-level="2"] span:nth-child(-n+2) { background: var(--saffron); }
-    .strength[data-level="3"] span:nth-child(-n+3) { background: #8fbf5a; }
-    .strength[data-level="4"] span:nth-child(-n+4) { background: var(--turquoise); }
-    .strength-text { font-size: .75rem; color: var(--muted); margin-top: 3px; }
-
-    .terms { display: flex; gap: 10px; align-items: flex-start; font-size: .87rem; }
-    .terms input { margin-top: 3px; width: 17px; height: 17px; accent-color: var(--lapis); }
 
     #submitBtn {
       width: 100%;
-      margin-top: 8px;
-      padding: 12px;
-      font: inherit;
-      font-weight: 700;
-      border: 0;
-      border-radius: 9px;
-      color: #fff;
-      cursor: pointer;
-      transition: background .2s;
+      margin-top: 14px;
     }
-    #submitBtn:enabled { background: var(--lapis); }
-    #submitBtn:enabled:hover { background: #163e6e; }
-    #submitBtn:disabled { background: #aab4c4; cursor: not-allowed; opacity: .8; }
-    .note { font-size: .76rem; color: var(--muted); text-align: center; margin-top: 8px; }
 
-    #success {
-      display: none;
-      margin-top: 18px;
-      padding: 14px 16px;
-      border-radius: 10px;
-      background: #e5f5ef;
-      border: 1px solid #a8dcc9;
-      color: #1b6b52;
-      font-size: .9rem;
+    .rules {
+      margin: 10px 0 16px;
+      padding-left: 20px;
+      font-size: 0.88rem;
+      line-height: 1.8;
     }
-    #success.show { display: block; }
+
+    .rules strong {
+      color: var(--gold);
+    }
   </style>
-  <link rel="stylesheet" href="../theme.css">
-</head>
-<body>
-  <div class="page">
-    <div class="band"></div>
-    <div class="sheet">
-      <h1>Course Enrolment</h1>
-      <p class="lead">Every field is checked live with JavaScript while you type.</p>
-
-      <form id="enrolForm" novalidate>
-        <div class="field">
-          <label for="sid">Student ID</label>
-          <input type="text" id="sid" name="sid" inputmode="numeric" placeholder="9 digits, e.g. 202612345"
-                 required pattern="[0-9]{9}" aria-describedby="sid-err" autocomplete="off">
-          <div class="error" id="sid-err" role="alert"></div>
-        </div>
-
-        <div class="field">
-          <label for="fullname">Full name</label>
-          <input type="text" id="fullname" name="fullname" placeholder="Your full name"
-                 required minlength="3" aria-describedby="fullname-err">
-          <div class="error" id="fullname-err" role="alert"></div>
-        </div>
-
-        <div class="field">
-          <label for="mail">Email</label>
-          <input type="email" id="mail" name="mail" placeholder="name@example.com"
-                 required aria-describedby="mail-err">
-          <div class="error" id="mail-err" role="alert"></div>
-        </div>
-
-        <div class="field">
-          <label for="track">Track</label>
-          <select id="track" name="track" required aria-describedby="track-err">
-            <option value="">Select a track</option>
-            <option>Front-end</option>
-            <option>Back-end</option>
-            <option>UI / UX design</option>
-            <option>Data and AI</option>
-          </select>
-          <div class="error" id="track-err" role="alert"></div>
-        </div>
-
-        <div class="field">
-          <label for="pass">Password</label>
-          <input type="password" id="pass" name="pass" placeholder="Minimum 8 characters"
-                 required minlength="8" aria-describedby="pass-err pass-meter">
-          <div class="strength" id="strength" data-level="0" aria-hidden="true">
-            <span></span><span></span><span></span><span></span>
-          </div>
-          <div class="strength-text" id="pass-meter">Strength: –</div>
-          <div class="error" id="pass-err" role="alert"></div>
-        </div>
-
-        <div class="field">
-          <label for="pass2">Repeat password</label>
-          <input type="password" id="pass2" name="pass2" placeholder="Type the same password"
-                 required aria-describedby="pass2-err">
-          <div class="error" id="pass2-err" role="alert"></div>
-        </div>
-
-        <div class="field">
-          <div class="terms">
-            <input type="checkbox" id="agree" name="agree" required aria-describedby="agree-err">
-            <label for="agree" style="font-weight:400;margin:0">I accept the course rules and the academic honesty policy.</label>
-          </div>
-          <div class="error" id="agree-err" role="alert"></div>
-        </div>
-
-        <button type="submit" id="submitBtn" disabled>Enrol now</button>
-        <p class="note">The button unlocks when every field is valid.</p>
-      </form>
-
-      <div id="success" role="status" aria-live="polite"></div>
-    </div>
-  </div>
 
   <script>
     const form = document.getElementById('enrolForm');
@@ -186,44 +232,44 @@
     const success = document.getElementById('success');
     const pass = document.getElementById('pass');
     const pass2 = document.getElementById('pass2');
-    const controls = [...form.elements].filter(el => el.name);
+    const showPass = document.getElementById('showPass');
+    const controls = Array.from(form.elements).filter(function (el) { return el.name; });
 
-    // friendly message for the first broken constraint of a field
-    const messages = {
-      sid:      { valueMissing: 'Please enter your student ID.', patternMismatch: 'The ID must be exactly 9 digits.' },
+    const MESSAGES = {
+      sid: { valueMissing: 'Please enter your student ID.', patternMismatch: 'The ID must be exactly 9 digits.' },
       fullname: { valueMissing: 'Please enter your name.', tooShort: 'Name needs at least 3 characters.' },
-      mail:     { valueMissing: 'Please enter your email.', typeMismatch: 'That does not look like an email address.' },
-      track:    { valueMissing: 'Pick one of the tracks.' },
-      pass:     { valueMissing: 'Please choose a password.', tooShort: 'Use at least 8 characters.' },
-      pass2:    { valueMissing: 'Please repeat the password.' },
-      agree:    { valueMissing: 'You need to accept the rules to continue.' }
+      mail: { valueMissing: 'Please enter your email.', typeMismatch: 'That does not look like an email address.' },
+      track: { valueMissing: 'Pick one of the tracks.' },
+      pass: { valueMissing: 'Please choose a password.', tooShort: 'Use at least 8 characters.' },
+      pass2: { valueMissing: 'Please repeat the password.' },
+      agree: { valueMissing: 'You need to accept the rules to continue.' }
     };
 
-    function describe(el) {
-      if (el.validity.customError) return el.validationMessage;
-      const table = messages[el.name] || {};
-      const key = Object.keys(table).find(k => el.validity[k]);
+    function describe(field) {
+      if (field.validity.customError) return field.validationMessage;
+      const table = MESSAGES[field.name] || {};
+      const key = Object.keys(table).find(function (name) { return field.validity[name]; });
       return key ? table[key] : '';
     }
 
-    function paint(el) {
-      const box = document.getElementById(el.id + '-err');
-      const problem = el.validity.valid ? '' : describe(el);
-      box.textContent = problem;
-      el.setAttribute('aria-invalid', String(!el.validity.valid));
+    function paint(field) {
+      const box = document.getElementById(field.id + '-err');
+      const problem = field.validity.valid ? '' : describe(field);
+      if (box) box.textContent = problem;
+      field.setAttribute('aria-invalid', String(!field.validity.valid));
     }
 
-    // password confirmation uses setCustomValidity(); an empty string means "valid again"
     function syncConfirm() {
-      pass2.setCustomValidity(pass2.value && pass2.value !== pass.value ? 'The two passwords do not match.' : '');
+      const mismatch = pass2.value !== '' && pass2.value !== pass.value;
+      pass2.setCustomValidity(mismatch ? 'The two passwords do not match.' : '');
     }
 
     function strengthOf(value) {
       let score = 0;
-      if (value.length >= 8) score++;
-      if (/[a-z]/.test(value) && /[A-Z]/.test(value)) score++;
-      if (/\d/.test(value)) score++;
-      if (/[^A-Za-z0-9]/.test(value)) score++;
+      if (value.length >= 8) score += 1;
+      if (/[a-z]/.test(value) && /[A-Z]/.test(value)) score += 1;
+      if (/\d/.test(value)) score += 1;
+      if (/[^A-Za-z0-9]/.test(value)) score += 1;
       return value ? Math.max(score, 1) : 0;
     }
 
@@ -231,42 +277,59 @@
       const level = strengthOf(pass.value);
       document.getElementById('strength').dataset.level = level;
       document.getElementById('pass-meter').textContent =
-        'Strength: ' + ['–', 'weak', 'fair', 'good', 'strong'][level];
+        'Strength: ' + ['—', 'weak', 'fair', 'good', 'strong'][level];
     }
 
     function refreshButton() {
       submitBtn.disabled = !form.checkValidity();
     }
 
-    controls.forEach(el => {
-      const evt = (el.tagName === 'SELECT' || el.type === 'checkbox') ? 'change' : 'input';
-      el.addEventListener(evt, () => {
-        if (el === pass) { updateStrength(); syncConfirm(); if (pass2.value) paint(pass2); }
-        if (el === pass2) syncConfirm();
-        paint(el);
+    controls.forEach(function (field) {
+      const eventName = field.tagName === 'SELECT' || field.type === 'checkbox' ? 'change' : 'input';
+      field.addEventListener(eventName, function () {
+        if (field === pass) {
+          updateStrength();
+          syncConfirm();
+          if (pass2.value) paint(pass2);
+        }
+        if (field === pass2) syncConfirm();
+        paint(field);
         refreshButton();
       });
     });
 
-    form.addEventListener('submit', (event) => {
+    showPass.addEventListener('change', function () {
+      const type = showPass.checked ? 'text' : 'password';
+      pass.type = type;
+      pass2.type = type;
+    });
+
+    form.addEventListener('submit', function (event) {
       event.preventDefault();
       syncConfirm();
       controls.forEach(paint);
       refreshButton();
+
       if (!form.checkValidity()) {
-        form.querySelector('[aria-invalid="true"]').focus();   // jump to the first problem
+        const firstBad = form.querySelector('[aria-invalid="true"]');
+        if (firstBad) firstBad.focus();
         return;
       }
+
+      success.hidden = false;
       success.textContent = 'Welcome, ' + form.fullname.value.trim() + '! Enrolment in the “' +
         form.track.value + '” track is confirmed. A message was sent to ' + form.mail.value.trim() + '.';
-      success.classList.add('show');
+
       form.reset();
-      controls.forEach(el => el.removeAttribute('aria-invalid'));
-      document.querySelectorAll('.error').forEach(e => { e.textContent = ''; });
+      controls.forEach(function (field) { field.removeAttribute('aria-invalid'); });
+      form.querySelectorAll('.error').forEach(function (box) { box.textContent = ''; });
       updateStrength();
       refreshButton();
     });
+
+    refreshButton();
   </script>
+
   <script src="../dune.js" data-root="../" data-week="Week 9" defer></script>
 </body>
 </html>

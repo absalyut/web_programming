@@ -4,49 +4,159 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#15120F">
-  <meta name="description" content="Web Programming course task by Xasanov Elbek (202537363), Gachon University.">
-  <title>e2 - alt text</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background-color: #f8fafc; color: #1e293b; line-height: 1.6; padding: 24px 16px; }
-    main { max-width: 520px; margin: 0 auto; }
-    h1 { font-size: 1.5rem; margin-bottom: 6px; }
-    h2 { font-size: 1.1rem; margin: 22px 0 8px; }
-    p { margin-bottom: 10px; }
-    .note { color: #475569; font-size: 0.9rem; }
-    a { color: #1a56db; }
-    button:focus-visible, input:focus-visible, a:focus-visible { outline: 3px solid #f59e0b; outline-offset: 3px; }
-    ul { margin: 8px 0 0 20px; }
-    figure { margin-bottom: 18px; }
-    img { display: block; max-width: 100%; height: auto; border-radius: 8px; }
-    figcaption { font-size: 0.85rem; color: #475569; margin-top: 4px; }
-    .logo-link { display: inline-block; margin-bottom: 4px; }
-  </style>
+  <meta name="description" content="Week 9.1 alt text exercise by Xasanov Elbek (202537363): four images showing descriptive, empty, linked and data-driven alt text.">
+  <title>Alt Text · Week 9.1 · Web Programming</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <script>(function(){var t=localStorage.getItem("site-theme")||"dark";document.documentElement.setAttribute("data-theme",t);document.documentElement.classList.add("js");})();</script>
   <link rel="stylesheet" href="../theme.css">
+  <link rel="stylesheet" href="../assets/lesson.css">
 </head>
 <body>
-  <main>
-    <h1>e2: proper alt text</h1>
-    <p class="note">four images, four different kinds of alt text.</p>
+  <a class="skip-link" href="#main">Skip to main content</a>
 
-    <figure>
-      <img loading="lazy" src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 500 120'%3E%3Crect width='500' height='120' fill='%23e0eaff'/%3E%3Crect x='150' y='30' width='200' height='80' fill='%231a56db'/%3E%3Crect x='230' y='60' width='40' height='50' fill='%23ffffff'/%3E%3Ccircle cx='80' cy='85' r='25' fill='%2316a34a'/%3E%3Ccircle cx='420' cy='85' r='25' fill='%2316a34a'/%3E%3C/svg%3E" width="500" height="120" alt="Gachon University main building, a modern structure surrounded by trees">
-      <figcaption>image 1: informational photo gets a descriptive alt.</figcaption>
-    </figure>
+  <header class="banner page-hero">
+    <p class="eyebrow">Week 9.1 · Accessible Interfaces</p>
+    <h1>Alt Text in Four Situations</h1>
+    <p class="lede">
+      There is no single correct alt text. It depends on what the image is for: information,
+      decoration, a link target or a chart.
+    </p>
+    <ul class="hero-tags">
+      <li>descriptive alt</li>
+      <li>alt=""</li>
+      <li>link context</li>
+      <li>data equivalents</li>
+    </ul>
+  </header>
 
-    <figure>
-      <img loading="lazy" src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 500 60'%3E%3Crect width='500' height='60' fill='%23f0fdf4'/%3E%3Cpath d='M0 30 Q 31 0 62 30 T 125 30 T 187 30 T 250 30 T 312 30 T 375 30 T 437 30 T 500 30' fill='none' stroke='%2316a34a' stroke-width='5'/%3E%3C/svg%3E" width="500" height="60" alt="">
-      <figcaption>image 2: decorative divider gets an empty alt so screen readers skip it.</figcaption>
-    </figure>
+  <main id="main" tabindex="-1">
+    <nav class="task-nav" aria-label="Week 9.1 tasks">
+      <a href="./task1.html">Task 1 · Campus Events</a>
+      <a href="./task2.html">Task 2 · Div → Button</a>
+      <a class="active" href="./task3.html">Task 3 · Alt Text</a>
+      <a href="./task4.html">Task 4 · Lighthouse Fix</a>
+    </nav>
 
-    <a class="logo-link" href="#top"><img loading="lazy" src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 80'%3E%3Crect width='220' height='80' fill='%23fef3c7'/%3E%3Ccircle cx='40' cy='40' r='26' fill='%231a56db'/%3E%3Ctext x='80' y='50' font-size='24' fill='%231e293b' font-family='Arial'%3EGachon%3C/text%3E%3C/svg%3E" width="220" height="80" alt="Gachon University - go to homepage"></a>
-    <p class="note">image 3: a logo inside a link describes where the link goes.</p>
+    <section aria-labelledby="examples-title">
+      <h2 id="examples-title">Four images, four decisions</h2>
 
-    <figure>
-      <img loading="lazy" src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 500 170'%3E%3Crect width='500' height='170' fill='%23ffffff'/%3E%3Crect x='80' y='80' width='60' height='80' fill='%231a56db'/%3E%3Crect x='220' y='50' width='60' height='110' fill='%231a56db'/%3E%3Crect x='360' y='30' width='60' height='130' fill='%231a56db'/%3E%3C/svg%3E" width="500" height="170" alt="Bar chart showing student enrollment: 2024 has 1,200 students, 2025 has 1,400 students and 2026 has 1,476 students">
-      <figcaption>image 4: a chart states its key data in the alt text.</figcaption>
-    </figure>
+      <div class="figure-grid">
+        <figure class="figure-card">
+          <img loading="lazy" width="500" height="140"
+               alt="Campus courtyard at sunset with a sandstone building, two trees and a walking path"
+               src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 500 140'%3E%3Crect width='500' height='140' fill='%232e241b'/%3E%3Crect x='0' y='96' width='500' height='44' fill='%23201812'/%3E%3Crect x='150' y='38' width='200' height='62' rx='3' fill='%233a2c20' stroke='%23c9a36a' stroke-width='2'/%3E%3Crect x='230' y='66' width='40' height='34' fill='%2315120f'/%3E%3Ccircle cx='80' cy='88' r='18' fill='%23c87532'/%3E%3Crect x='76' y='100' width='8' height='22' fill='%236b4a2f'/%3E%3Ccircle cx='420' cy='88' r='18' fill='%23c9a36a'/%3E%3Crect x='416' y='100' width='8' height='22' fill='%236b4a2f'/%3E%3Cpath d='M0 120 Q 125 100 250 120 T 500 120' fill='none' stroke='%23a69b89' stroke-width='3' opacity='.6'/%3E%3Ccircle cx='455' cy='30' r='16' fill='%23d9b477' opacity='.8'/%3E%3C/svg%3E">
+          <figcaption>
+            <strong>1 · Informational photo.</strong>
+            Describe what matters: the setting, the building and the trees.
+          </figcaption>
+        </figure>
+
+        <figure class="figure-card">
+          <img loading="lazy" width="500" height="46" alt=""
+               src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 500 46'%3E%3Cpath d='M0 23 Q 31 2 62 23 T 125 23 T 187 23 T 250 23 T 312 23 T 375 23 T 437 23 T 500 23' fill='none' stroke='%23c9a36a' stroke-width='3'/%3E%3C/svg%3E">
+          <figcaption>
+            <strong>2 · Decorative divider.</strong>
+            <code>alt=""</code> tells the screen reader to skip it. It adds mood, not meaning.
+          </figcaption>
+        </figure>
+
+        <figure class="figure-card">
+          <a href="#examples-title" class="logo-link">
+            <img loading="lazy" width="220" height="80"
+                 alt="Gachon University — go to the top of this page"
+                 src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 80'%3E%3Crect width='220' height='80' rx='8' fill='%23221a14' stroke='%23c9a36a' stroke-width='2'/%3E%3Ccircle cx='42' cy='40' r='24' fill='%23c87532'/%3E%3Ctext x='80' y='49' font-size='22' fill='%23d9b477' font-family='Georgia, serif'%3EGACHON%3C/text%3E%3C/svg%3E">
+          </a>
+          <figcaption>
+            <strong>3 · Logo inside a link.</strong>
+            The alt describes the destination, not the artwork: “Gachon University — go to the top”.
+          </figcaption>
+        </figure>
+
+        <figure class="figure-card">
+          <img loading="lazy" width="500" height="170"
+               alt="Bar chart of student enrolment: 2024 had 1,200 students, 2025 had 1,400 and 2026 had 1,476"
+               src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 500 170'%3E%3Crect width='500' height='170' fill='%23221a14'/%3E%3Cline x1='60' y1='140' x2='460' y2='140' stroke='%23a69b89' stroke-width='2'/%3E%3Crect x='110' y='80' width='60' height='60' fill='%23c9a36a'/%3E%3Crect x='240' y='55' width='60' height='85' fill='%23c87532'/%3E%3Crect x='370' y='46' width='60' height='94' fill='%23d9b477'/%3E%3Ctext x='124' y='168' font-size='14' fill='%23e8d8b8' font-family='Arial'%3E2024%3C/text%3E%3Ctext x='254' y='168' font-size='14' fill='%23e8d8b8' font-family='Arial'%3E2025%3C/text%3E%3Ctext x='384' y='168' font-size='14' fill='%23e8d8b8' font-family='Arial'%3E2026%3C/text%3E%3C/svg%3E">
+          <figcaption>
+            <strong>4 · Chart.</strong>
+            The alt carries the key numbers, because a screen reader cannot see the bars.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section aria-labelledby="rules-title" style="margin-top:20px">
+      <h2 id="rules-title">A short decision guide</h2>
+      <div class="grid-2">
+        <article>
+          <h3>Write alt when the image carries information</h3>
+          <p>Keep it short and specific. Mention only details that help the reader understand the page.</p>
+        </article>
+        <article>
+          <h3>Use <code>alt=""</code> when the image is decoration</h3>
+          <p>An empty alt is not “missing alt”. It explicitly removes the image from the reading order.</p>
+        </article>
+        <article>
+          <h3>Describe the destination inside a link</h3>
+          <p>“Learn about our team” is useful. “Click here” and “logo” are not.</p>
+        </article>
+        <article>
+          <h3>For charts, repeat the data</h3>
+          <p>Give the figures in text, or link to a table that contains the same information.</p>
+        </article>
+      </div>
+    </section>
   </main>
+
+  <style>
+    .figure-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .figure-card {
+      margin: 0;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface-2);
+    }
+
+    .figure-card img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .figure-card figcaption {
+      margin-top: 10px;
+      font-size: 0.84rem;
+      line-height: 1.6;
+    }
+
+    .figure-card figcaption strong {
+      display: block;
+      margin-bottom: 3px;
+      color: var(--gold);
+      font-size: 0.86rem;
+    }
+
+    .logo-link {
+      display: inline-block;
+    }
+
+    .logo-link img {
+      width: min(100%, 220px);
+      height: auto;
+    }
+
+    h3 {
+      color: var(--beige);
+      font-size: 1rem;
+    }
+  </style>
+
   <script src="../dune.js" data-root="../" data-week="Week 9.1" defer></script>
 </body>
 </html>

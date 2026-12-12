@@ -4,54 +4,230 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#15120F">
-  <meta name="description" content="Web Programming course task by Xasanov Elbek (202537363), Gachon University.">
-  <title>e3 - lighthouse and fix</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background-color: #f8fafc; color: #1e293b; line-height: 1.6; padding: 24px 16px; }
-    main { max-width: 520px; margin: 0 auto; }
-    h1 { font-size: 1.5rem; margin-bottom: 6px; }
-    h2 { font-size: 1.1rem; margin: 22px 0 8px; }
-    p { margin-bottom: 10px; }
-    .note { color: #475569; font-size: 0.9rem; }
-    a { color: #1a56db; }
-    button:focus-visible, input:focus-visible, a:focus-visible { outline: 3px solid #f59e0b; outline-offset: 3px; }
-    ul { margin: 8px 0 0 20px; }
-    label { display: block; font-weight: 600; margin-bottom: 4px; }
-    input { width: 100%; padding: 8px; border: 2px solid #64748b; border-radius: 6px; font-size: 15px; margin-bottom: 4px; }
-    .error { color: #b91c1c; font-size: 13px; margin-bottom: 8px; }
-    button { padding: 8px 16px; border: none; border-radius: 6px; cursor: pointer; }
-    .icon-btn { background: #1a7f5a; color: #ffffff; width: 36px; height: 36px; font-size: 18px; border-radius: 50%; margin-bottom: 14px; }
-    .submit-btn { background: #1a56db; color: #ffffff; padding: 10px 24px; font-size: 15px; width: 100%; margin-top: 8px; }
-    .team-link { display: inline-block; margin-top: 16px; }
-    .team-link img { display: block; border-radius: 4px; }
-  </style>
+  <meta name="description" content="Week 9.1 Lighthouse fixes by Xasanov Elbek (202537363): labelled fields, icon-button names, accessible error text and descriptive link alt text.">
+  <title>Lighthouse Fix · Week 9.1 · Web Programming</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <script>(function(){var t=localStorage.getItem("site-theme")||"dark";document.documentElement.setAttribute("data-theme",t);document.documentElement.classList.add("js");})();</script>
   <link rel="stylesheet" href="../theme.css">
+  <link rel="stylesheet" href="../assets/lesson.css">
 </head>
 <body>
-  <main>
-    <h1>e3: sign up (fixed)</h1>
-    <button class="icon-btn" type="button" aria-label="Search">&#128269;</button>
+  <a class="skip-link" href="#main">Skip to main content</a>
 
-    <form onsubmit="return false">
-      <label for="email-field">Email address</label>
-      <input type="email" id="email-field" placeholder="you@example.com" aria-describedby="emailError">
-      <div class="error" id="emailError" role="alert">&#9888; Error: Please enter a valid email address.</div>
-
-      <div class="error" role="alert">&#9888; Error: Password too short. Must be 8+ characters.</div>
-      <button class="submit-btn" type="submit">Create account</button>
-    </form>
-
-    <a class="team-link" href="#top"><img loading="lazy" width="80" height="40" alt="Learn about our team" src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 40'%3E%3Crect width='80' height='40' fill='%23e0eaff'/%3E%3C/svg%3E"></a>
-
-    <h2>what i fixed</h2>
-    <ul>
-      <li>icon-only button: added aria-label="Search".</li>
-      <li>email input: added a real label connected with for and id.</li>
-      <li>errors: added the text "Error:" and a warning symbol, so colour is not the only signal, and a darker red for contrast.</li>
-      <li>linked image: replaced "click here" with the alt "Learn about our team".</li>
+  <header class="banner page-hero">
+    <p class="eyebrow">Week 9.1 · Accessible Interfaces</p>
+    <h1>Lighthouse Fix</h1>
+    <p class="lede">
+      Five small repairs that move a sign-up form from “fails accessibility” to a clean
+      Lighthouse score — without changing how it looks.
+    </p>
+    <ul class="hero-tags">
+      <li>aria-label</li>
+      <li>real labels</li>
+      <li>error text</li>
+      <li>link alt text</li>
     </ul>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <nav class="task-nav" aria-label="Week 9.1 tasks">
+      <a href="./task1.html">Task 1 · Campus Events</a>
+      <a href="./task2.html">Task 2 · Div → Button</a>
+      <a href="./task3.html">Task 3 · Alt Text</a>
+      <a class="active" href="./task4.html">Task 4 · Lighthouse Fix</a>
+    </nav>
+
+    <div class="split">
+      <section aria-labelledby="form-title">
+        <h2 id="form-title">Create an account</h2>
+        <p class="hint">This demo does not contact a server. It only shows the fixed form.</p>
+
+        <form id="signupForm" novalidate>
+          <div class="field">
+            <label for="email-field">Email address</label>
+            <input type="email" id="email-field" name="email" placeholder="you@example.com"
+                   autocomplete="email" aria-describedby="emailError" required>
+            <p class="error" id="emailError" role="alert" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="password-field">Password</label>
+            <input type="password" id="password-field" name="password" placeholder="At least 8 characters"
+                   autocomplete="new-password" aria-describedby="passwordError" minlength="8" required>
+            <p class="error" id="passwordError" role="alert" hidden></p>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit">Create account</button>
+            <button type="button" class="icon-btn" id="searchBtn" aria-label="Search">🔍</button>
+          </div>
+        </form>
+
+        <p class="note success" id="status" role="status" aria-live="polite" hidden></p>
+
+        <a class="team-link" href="#main">
+          <img loading="lazy" width="160" height="80"
+               alt="Learn about our team — go to the top of this page"
+               src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 80'%3E%3Crect width='160' height='80' rx='8' fill='%23221a14' stroke='%23c9a36a' stroke-width='2'/%3E%3Ccircle cx='44' cy='40' r='22' fill='%23c87532'/%3E%3Ctext x='78' y='47' font-size='15' fill='%23d9b477' font-family='Georgia, serif'%3ETEAM%3C/text%3E%3C/svg%3E">
+        </a>
+      </section>
+
+      <aside aria-labelledby="fixed-title">
+        <h2 id="fixed-title">What I fixed</h2>
+        <ol class="fix-list">
+          <li><strong>Icon-only button.</strong> Added <code>aria-label="Search"</code> so the magnifier is announced.</li>
+          <li><strong>Email input.</strong> Added a real label connected with <code>for</code> and <code>id</code>.</li>
+          <li><strong>Errors.</strong> Each message starts with “Error:” and a warning symbol, so colour is not the only signal.</li>
+          <li><strong>Contrast.</strong> Dark red text on a pale panel passes 4.5:1 instead of the faint red on white.</li>
+          <li><strong>Linked image.</strong> Replaced “click here” with “Learn about our team — go to the top of this page”.</li>
+        </ol>
+        <p class="note info">
+          Run Lighthouse yourself: open DevTools → Lighthouse → Accessibility, then compare before and after.
+        </p>
+      </aside>
+    </div>
+
+    <section aria-labelledby="compare-title" style="margin-top:20px">
+      <h2 id="compare-title">Before and after</h2>
+      <div class="grid-2">
+        <article>
+          <h3>Before</h3>
+          <pre><code>&lt;button&gt;🔍&lt;/button&gt;
+&lt;input type="email" placeholder="you@example.com"&gt;
+&lt;div style="color:#fca5a5"&gt;Error&lt;/div&gt;
+&lt;img alt="click here" src="team.svg"&gt;</code></pre>
+          <p>No accessible name, no label, colour-only error and a meaningless link.</p>
+        </article>
+        <article>
+          <h3>After</h3>
+          <pre><code>&lt;button aria-label="Search"&gt;🔍&lt;/button&gt;
+&lt;label for="email-field"&gt;Email address&lt;/label&gt;
+&lt;input id="email-field" type="email"
+       aria-describedby="emailError"&gt;
+&lt;p id="emailError" role="alert"&gt;Error: …&lt;/p&gt;
+&lt;img alt="Learn about our team" src="team.svg"&gt;</code></pre>
+          <p>Announced, labelled, readable without colour and clearly described.</p>
+        </article>
+      </div>
+    </section>
   </main>
+
+  <style>
+    .icon-btn {
+      flex: 0 0 auto;
+      width: 46px;
+      height: 46px;
+      padding: 0 !important;
+      border-radius: 50% !important;
+      font-size: 1.1rem !important;
+      line-height: 1;
+    }
+
+    .error {
+      margin: 4px 0 0;
+      color: var(--spice-bright) !important;
+      font-size: 0.8rem;
+    }
+
+    .fix-list {
+      margin: 10px 0 16px;
+      padding-left: 20px;
+      font-size: 0.9rem;
+      line-height: 1.8;
+    }
+
+    .fix-list strong {
+      color: var(--gold);
+    }
+
+    .team-link {
+      display: inline-block;
+      margin-top: 18px;
+      border-radius: var(--radius);
+    }
+
+    .team-link img {
+      display: block;
+      width: min(100%, 160px);
+      height: auto;
+    }
+
+    h3 {
+      color: var(--beige);
+      font-size: 1rem;
+    }
+  </style>
+
+  <script>
+    const form = document.getElementById('signupForm');
+    const email = document.getElementById('email-field');
+    const password = document.getElementById('password-field');
+    const emailError = document.getElementById('emailError');
+    const passwordError = document.getElementById('passwordError');
+    const status = document.getElementById('status');
+
+    function checkEmail() {
+      const value = email.value.trim();
+      let message = '';
+
+      if (value === '') {
+        message = 'Error: please enter your email address.';
+      } else if (!email.validity.valid || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+        message = 'Error: that does not look like a valid email address.';
+      }
+
+      emailError.textContent = message;
+      emailError.hidden = message === '';
+      email.setAttribute('aria-invalid', String(message !== ''));
+      return message === '';
+    }
+
+    function checkPassword() {
+      const message = password.value.length >= 8
+        ? ''
+        : 'Error: password is too short. Use at least 8 characters.';
+
+      passwordError.textContent = message;
+      passwordError.hidden = message === '';
+      password.setAttribute('aria-invalid', String(message !== ''));
+      return message === '';
+    }
+
+    email.addEventListener('blur', checkEmail);
+    password.addEventListener('blur', checkPassword);
+    email.addEventListener('input', function () {
+      if (!emailError.hidden) checkEmail();
+    });
+    password.addEventListener('input', function () {
+      if (!passwordError.hidden) checkPassword();
+    });
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      const emailOk = checkEmail();
+      const passwordOk = checkPassword();
+
+      if (!emailOk) {
+        email.focus();
+        status.hidden = true;
+        return;
+      }
+      if (!passwordOk) {
+        password.focus();
+        status.hidden = true;
+        return;
+      }
+
+      status.hidden = false;
+      status.textContent = 'Account created for ' + email.value.trim() + '. This demo does not send data anywhere.';
+    });
+
+    document.getElementById('searchBtn').addEventListener('click', function () {
+      status.hidden = false;
+      status.textContent = 'Search button activated — it is announced as “Search” to screen readers.';
+    });
+  </script>
+
   <script src="../dune.js" data-root="../" data-week="Week 9.1" defer></script>
 </body>
 </html>

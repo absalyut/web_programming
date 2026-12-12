@@ -4,345 +4,312 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#15120F">
-  <meta name="description" content="accessible campus events page with a skip link, labelled form and keyboard friendly controls">
-  <title>accessible campus events page</title>
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-    body {
-      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-      background-color: #f8fafc;
-      color: #1e293b;
-      line-height: 1.6;
-    }
-    .skip-link {
-      position: absolute;
-      left: 12px;
-      top: -60px;
-      background: #1a56db;
-      color: #ffffff;
-      padding: 10px 16px;
-      border-radius: 0 0 8px 8px;
-      font-weight: 600;
-      z-index: 10;
-    }
-    .skip-link:focus {
-      top: 0;
-    }
-    a {
-      color: #1a56db;
-    }
-    a:focus-visible,
-    button:focus-visible,
-    input:focus-visible,
-    select:focus-visible,
-    textarea:focus-visible {
-      outline: 3px solid #f59e0b;
-      outline-offset: 2px;
-    }
-    header {
-      background-color: #1e293b;
-      color: #ffffff;
-      padding: 14px 20px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-    header .logo {
-      font-weight: 700;
-      font-size: 1.1rem;
-    }
-    nav ul {
-      list-style: none;
-      display: flex;
-      gap: 18px;
-    }
-    nav a {
-      color: #ffffff;
-      text-decoration: none;
-      padding: 6px 4px;
-    }
-    nav a:hover,
-    nav a:focus-visible {
-      text-decoration: underline;
-    }
-    main {
-      max-width: 760px;
-      margin: 0 auto;
-      padding: 28px 18px 48px;
-    }
-    main:focus {
-      outline: none;
-    }
-    h1 {
-      font-size: 1.7rem;
-      margin-bottom: 8px;
-    }
-    h2 {
-      font-size: 1.25rem;
-      margin: 32px 0 12px;
-    }
-    h3 {
-      font-size: 1.05rem;
-      margin-bottom: 4px;
-    }
-    .intro img {
-      display: block;
-      width: 100%;
-      max-width: 420px;
-      margin: 16px 0;
-      border-radius: 10px;
-    }
-    .event {
-      background-color: #ffffff;
-      border: 1px solid #cbd5e1;
-      border-radius: 10px;
-      padding: 16px 18px;
-      margin-bottom: 14px;
-    }
-    .event p {
-      color: #334155;
-    }
-    .more-btn {
-      margin-top: 10px;
-      padding: 8px 14px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: #1a56db;
-      background-color: #ffffff;
-      border: 2px solid #1a56db;
-      border-radius: 8px;
-      cursor: pointer;
-    }
-    .more-btn:hover {
-      background-color: #eff6ff;
-    }
-    .details {
-      margin-top: 10px;
-      color: #334155;
-    }
-    form {
-      background-color: #ffffff;
-      border: 1px solid #cbd5e1;
-      border-radius: 10px;
-      padding: 18px;
-    }
-    .field {
-      margin-bottom: 14px;
-    }
-    label {
-      display: block;
-      font-weight: 600;
-      margin-bottom: 4px;
-    }
-    .hint {
-      font-size: 0.85rem;
-      color: #475569;
-      margin-bottom: 4px;
-    }
-    input,
-    select {
-      width: 100%;
-      padding: 10px 12px;
-      font-size: 1rem;
-      border: 2px solid #64748b;
-      border-radius: 8px;
-    }
-    .submit-btn {
-      padding: 11px 22px;
-      font-size: 1rem;
-      font-weight: 700;
-      color: #ffffff;
-      background-color: #1a56db;
-      border: none;
-      border-radius: 8px;
-      cursor: pointer;
-    }
-    .submit-btn:hover {
-      background-color: #1e429f;
-    }
-    #status {
-      margin-top: 12px;
-      font-weight: 600;
-      color: #166534;
-    }
-    .fixes li {
-      margin-bottom: 8px;
-      margin-left: 20px;
-    }
-    pre {
-      background-color: #0f172a;
-      color: #e2e8f0;
-      padding: 12px 14px;
-      border-radius: 8px;
-      overflow-x: auto;
-      font-size: 0.85rem;
-      margin-top: 6px;
-    }
-    .results-title {
-      margin: 24px 0 10px;
-    }
-    .shot {
-      margin-bottom: 18px;
-    }
-    .shot img {
-      display: block;
-      width: 100%;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-    }
-    .shot figcaption {
-      margin-top: 6px;
-      font-size: 0.9rem;
-      color: #475569;
-    }
-    footer {
-      text-align: center;
-      padding: 22px 16px;
-      color: #475569;
-      border-top: 1px solid #cbd5e1;
-    }
-  </style>
+  <meta name="description" content="Week 9.1 accessible campus events page by Xasanov Elbek (202537363): a skip link, labelled form, keyboard-friendly disclosure buttons and documented Lighthouse fixes.">
+  <title>Campus Events · Week 9.1 · Web Programming</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <script>(function(){var t=localStorage.getItem("site-theme")||"dark";document.documentElement.setAttribute("data-theme",t);document.documentElement.classList.add("js");})();</script>
   <link rel="stylesheet" href="../theme.css">
+  <link rel="stylesheet" href="../assets/lesson.css">
 </head>
 <body>
-  <a class="skip-link" href="#main">skip to main content</a>
+  <a class="skip-link" href="#main">Skip to main content</a>
 
-  <header>
-    <span class="logo">campus events</span>
-    <nav aria-label="main navigation">
-      <ul>
-        <li><a href="#events">events</a></li>
-        <li><a href="#signup">sign up</a></li>
-        <li><a href="#fixes">my fixes</a></li>
-      </ul>
-    </nav>
+  <header class="banner page-hero">
+    <p class="eyebrow">Week 9.1 · Accessible Interfaces</p>
+    <h1>Campus Events</h1>
+    <p class="lede">
+      The same small site, built the accessible way: a skip link, real buttons, labelled
+      fields, visible focus and a screen-reader status line.
+    </p>
+    <ul class="hero-tags">
+      <li>skip link</li>
+      <li>aria-expanded</li>
+      <li>labelled fields</li>
+      <li>Lighthouse 100</li>
+    </ul>
   </header>
 
   <main id="main" tabindex="-1">
-    <section class="intro">
-      <h1>what is happening on campus</h1>
-      <p>find workshops and clubs, then reserve your seat in one minute.</p>
+    <nav class="task-nav" aria-label="Week 9.1 tasks">
+      <a class="active" href="./task1.html">Task 1 · Campus Events</a>
+      <a href="./task2.html">Task 2 · Div → Button</a>
+      <a href="./task3.html">Task 3 · Alt Text</a>
+      <a href="./task4.html">Task 4 · Lighthouse Fix</a>
+    </nav>
+
+    <section class="intro" aria-labelledby="intro-title">
+      <h2 id="intro-title">What is happening on campus</h2>
+      <p>Find a workshop or club, then reserve your seat in under a minute.</p>
+
       <img
-        alt="three students sitting at a table and working on laptops"
-        src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 200'%3E%3Crect width='420' height='200' fill='%23dbeafe'/%3E%3Crect x='40' y='120' width='340' height='14' rx='4' fill='%231e293b'/%3E%3Ccircle cx='110' cy='80' r='22' fill='%231a56db'/%3E%3Ccircle cx='210' cy='80' r='22' fill='%23f59e0b'/%3E%3Ccircle cx='310' cy='80' r='22' fill='%2316a34a'/%3E%3Crect x='90' y='100' width='40' height='20' rx='3' fill='%231e293b'/%3E%3Crect x='190' y='100' width='40' height='20' rx='3' fill='%231e293b'/%3E%3Crect x='290' y='100' width='40' height='20' rx='3' fill='%231e293b'/%3E%3C/svg%3E"
-        width="420" height="200">
+        class="intro-art"
+        width="420" height="200"
+        alt="Three students sitting at a table and working on laptops"
+        src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 200'%3E%3Crect width='420' height='200' rx='12' fill='%232e241b'/%3E%3Crect x='40' y='132' width='340' height='12' rx='4' fill='%230b0907'/%3E%3Ccircle cx='110' cy='82' r='22' fill='%23c9a36a'/%3E%3Ccircle cx='210' cy='82' r='22' fill='%23c87532'/%3E%3Ccircle cx='310' cy='82' r='22' fill='%23d9b477'/%3E%3Crect x='86' y='104' width='48' height='28' rx='3' fill='%2315120f' stroke='%23c9a36a' stroke-width='2'/%3E%3Crect x='186' y='104' width='48' height='28' rx='3' fill='%2315120f' stroke='%23c9a36a' stroke-width='2'/%3E%3Crect x='286' y='104' width='48' height='28' rx='3' fill='%2315120f' stroke='%23c9a36a' stroke-width='2'/%3E%3Ccircle cx='374' cy='46' r='14' fill='%23c87532' opacity='.55'/%3E%3C/svg%3E">
     </section>
 
     <section id="events" aria-labelledby="events-title">
-      <h2 id="events-title">upcoming events</h2>
+      <h2 id="events-title">Upcoming events</h2>
 
-      <article class="event">
-        <h3>web accessibility workshop</h3>
-        <p><time datetime="2026-11-05">5 november 2026</time> · room 520</p>
-        <button type="button" class="more-btn" aria-expanded="false" aria-controls="d1">show details</button>
-        <p class="details" id="d1" hidden>learn to run lighthouse and fix the most common accessibility problems.</p>
+      <article class="event-card">
+        <div class="event-head">
+          <h3>Web accessibility workshop</h3>
+          <p class="event-meta"><time datetime="2026-11-05">5 November 2026</time> · Room 520</p>
+        </div>
+        <button type="button" class="more-btn" aria-expanded="false" aria-controls="d1">Show details</button>
+        <p class="details" id="d1" hidden>
+          Learn to run Lighthouse and fix the most common accessibility problems: missing labels,
+          poor contrast, broken focus order and images without alt text.
+        </p>
       </article>
 
-      <article class="event">
-        <h3>git and github night</h3>
-        <p><time datetime="2026-11-09">9 november 2026</time> · lab 2</p>
-        <button type="button" class="more-btn" aria-expanded="false" aria-controls="d2">show details</button>
-        <p class="details" id="d2" hidden>bring a laptop. we will create a repository and publish it with github pages.</p>
+      <article class="event-card">
+        <div class="event-head">
+          <h3>Git and GitHub night</h3>
+          <p class="event-meta"><time datetime="2026-11-09">9 November 2026</time> · Lab 2</p>
+        </div>
+        <button type="button" class="more-btn" aria-expanded="false" aria-controls="d2">Show details</button>
+        <p class="details" id="d2" hidden>
+          Bring a laptop. We will create a repository, make the first commit and publish the
+          project with GitHub Pages.
+        </p>
       </article>
     </section>
 
     <section id="signup" aria-labelledby="signup-title">
-      <h2 id="signup-title">reserve a seat</h2>
+      <h2 id="signup-title">Reserve a seat</h2>
+
       <form id="seatForm">
-        <div class="field">
-          <label for="fullName">full name</label>
-          <input type="text" id="fullName" name="fullName" autocomplete="name" required>
+        <div class="split">
+          <div>
+            <div class="field">
+              <label for="fullName">Full name</label>
+              <input type="text" id="fullName" name="fullName" autocomplete="name" required minlength="2">
+            </div>
+
+            <div class="field">
+              <label for="email">Email address</label>
+              <p class="hint" id="emailHint">We will send the confirmation here.</p>
+              <input type="email" id="email" name="email" autocomplete="email" aria-describedby="emailHint" required>
+            </div>
+          </div>
+
+          <div>
+            <div class="field">
+              <label for="eventChoice">Event</label>
+              <select id="eventChoice" name="eventChoice" required>
+                <option value="">Choose an event</option>
+                <option>Web accessibility workshop</option>
+                <option>Git and GitHub night</option>
+              </select>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit">Reserve my seat</button>
+            </div>
+          </div>
         </div>
-        <div class="field">
-          <label for="email">email address</label>
-          <p class="hint" id="emailHint">we will send the confirmation here.</p>
-          <input type="email" id="email" name="email" autocomplete="email" aria-describedby="emailHint" required>
-        </div>
-        <div class="field">
-          <label for="eventChoice">event</label>
-          <select id="eventChoice" name="eventChoice" required>
-            <option value="">choose an event</option>
-            <option>web accessibility workshop</option>
-            <option>git and github night</option>
-          </select>
-        </div>
-        <button type="submit" class="submit-btn">reserve my seat</button>
-        <p id="status" role="status"></p>
       </form>
+
+      <p class="note success" id="status" role="status" aria-live="polite" hidden></p>
     </section>
 
     <section id="fixes" aria-labelledby="fixes-title">
-      <h2 id="fixes-title">accessibility fixes (homework)</h2>
-      <ol class="fixes">
+      <h2 id="fixes-title">Accessibility fixes</h2>
+
+      <ol class="fix-list">
         <li>
-          <strong>skip link:</strong> keyboard users can jump over the menu to the main content.
-          <pre>&lt;a class="skip-link" href="#main"&gt;skip to main content&lt;/a&gt;</pre>
+          <h3>Skip link</h3>
+          <p>Keyboard users can jump over the navigation straight to the main content.</p>
+          <pre><code>&lt;a class="skip-link" href="#main"&gt;Skip to main content&lt;/a&gt;</code></pre>
         </li>
         <li>
-          <strong>alt text:</strong> the picture now describes its purpose.
-          <pre>before: &lt;img src="team.png"&gt;
-after:  &lt;img src="team.png" alt="three students working on laptops"&gt;</pre>
+          <h3>Descriptive alt text</h3>
+          <p>The picture now explains its purpose instead of leaving a silent gap.</p>
+          <pre><code>before: &lt;img src="team.png"&gt;
+after:  &lt;img src="team.png" alt="Three students working on laptops"&gt;</code></pre>
         </li>
         <li>
-          <strong>form labels:</strong> every input has a real label connected with for and id.
-          <pre>before: &lt;input placeholder="email"&gt;
-after:  &lt;label for="email"&gt;email address&lt;/label&gt;
-        &lt;input id="email" type="email"&gt;</pre>
+          <h3>Real form labels</h3>
+          <p>Every input has a label connected with <code>for</code> and <code>id</code>, so clicking the text focuses the field.</p>
+          <pre><code>before: &lt;input placeholder="email"&gt;
+after:  &lt;label for="email"&gt;Email address&lt;/label&gt;
+        &lt;input id="email" type="email"&gt;</code></pre>
         </li>
         <li>
-          <strong>real buttons:</strong> a clickable div was replaced with a button that works with tab, enter and space.
-          <pre>before: &lt;div class="btn" onclick="..."&gt;show details&lt;/div&gt;
-after:  &lt;button type="button" aria-expanded="false"&gt;show details&lt;/button&gt;</pre>
+          <h3>Real buttons</h3>
+          <p>A clickable <code>div</code> became a button that works with Tab, Enter and Space.</p>
+          <pre><code>before: &lt;div class="btn" onclick="..."&gt;Show details&lt;/div&gt;
+after:  &lt;button type="button" aria-expanded="false"&gt;Show details&lt;/button&gt;</code></pre>
         </li>
         <li>
-          <strong>colour contrast:</strong> light grey text was changed to dark slate (ratio above 4.5:1).
-          <pre>before: color: #94a3b8;
-after:  color: #334155;</pre>
+          <h3>Colour contrast</h3>
+          <p>Light grey text was replaced with a warmer, darker tone that passes 4.5:1.</p>
+          <pre><code>before: color: #94a3b8;
+after:  color: #a69b89;   /* muted sand on dark brown */</code></pre>
         </li>
       </ol>
 
-      <h3 class="results-title">lighthouse results</h3>
-      <figure class="shot">
-        <img loading="lazy" src="ss1.png" alt="lighthouse report before the fixes: accessibility score 92">
-        <figcaption>before: accessibility score 92 (missing alt text, wrong heading order, broken skip link)</figcaption>
-      </figure>
-      <figure class="shot">
-        <img loading="lazy" src="ss2.png" alt="lighthouse report after the fixes: accessibility score 100">
-        <figcaption>after: accessibility score 100</figcaption>
-      </figure>
+      <h3 class="results-title">Lighthouse results</h3>
+      <div class="shots">
+        <figure>
+          <img loading="lazy" src="ss1.png" width="1200" height="750" alt="Lighthouse report before the fixes: accessibility score 92">
+          <figcaption>Before: accessibility 92 — missing alt text, wrong heading order, broken skip link.</figcaption>
+        </figure>
+        <figure>
+          <img loading="lazy" src="ss2.png" width="1200" height="750" alt="Lighthouse report after the fixes: accessibility score 100">
+          <figcaption>After: accessibility 100.</figcaption>
+        </figure>
+      </div>
     </section>
   </main>
 
-  <footer>
-    <p>&copy; 2026 Elbek · web programming course</p>
-  </footer>
+  <style>
+    .intro-art {
+      display: block;
+      width: min(100%, 420px);
+      height: auto;
+      margin: 16px auto 0;
+      border: 1px solid var(--line);
+    }
+
+    .event-card {
+      padding: 18px 20px;
+      margin-bottom: 14px;
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--spice);
+      border-radius: var(--radius);
+      background: var(--surface-2);
+    }
+
+    .event-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px 16px;
+    }
+
+    .event-card h3 {
+      margin: 0;
+      color: var(--gold);
+      font-family: var(--display);
+      font-size: 1.2rem;
+    }
+
+    .event-meta {
+      margin: 0;
+      color: var(--muted) !important;
+      font-size: 0.8rem;
+    }
+
+    .more-btn {
+      margin-top: 10px;
+      padding: 0.5em 0.9em !important;
+      font-size: 0.68rem !important;
+    }
+
+    .details {
+      margin: 10px 0 0;
+      color: var(--beige) !important;
+      font-size: 0.9rem;
+    }
+
+    .fix-list {
+      margin: 14px 0 0;
+      padding: 0;
+      list-style: none;
+      counter-reset: fix;
+      display: grid;
+      gap: 12px;
+    }
+
+    .fix-list li {
+      position: relative;
+      padding: 16px 18px 16px 54px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface-2);
+      counter-increment: fix;
+    }
+
+    .fix-list li::before {
+      content: counter(fix, decimal-leading-zero);
+      position: absolute;
+      left: 16px;
+      top: 16px;
+      color: var(--spice-bright);
+      font-family: var(--display);
+      font-size: 1rem;
+    }
+
+    .fix-list h3 {
+      margin: 0 0 4px;
+      color: var(--beige);
+      font-size: 1rem;
+    }
+
+    .fix-list p {
+      margin: 0 0 8px;
+      color: var(--beige) !important;
+      font-size: 0.88rem;
+    }
+
+    .fix-list pre {
+      margin: 0;
+    }
+
+    .results-title {
+      margin: 26px 0 12px;
+      color: var(--gold);
+      font-family: var(--display);
+      font-size: 1.3rem;
+    }
+
+    .shots {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .shots figure {
+      margin: 0;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface-2);
+    }
+
+    .shots figcaption {
+      margin-top: 8px;
+      font-size: 0.82rem;
+    }
+  </style>
 
   <script>
-    // show / hide details with a real button and aria-expanded
-    document.querySelectorAll('.more-btn').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        const panel = document.getElementById(btn.getAttribute('aria-controls'));
-        const open = btn.getAttribute('aria-expanded') === 'true';
-        btn.setAttribute('aria-expanded', String(!open));
-        btn.textContent = open ? 'show details' : 'hide details';
+    document.querySelectorAll('.more-btn').forEach(function (button) {
+      button.addEventListener('click', function () {
+        const panel = document.getElementById(button.getAttribute('aria-controls'));
+        const open = button.getAttribute('aria-expanded') === 'true';
+        button.setAttribute('aria-expanded', String(!open));
+        button.textContent = open ? 'Show details' : 'Hide details';
         panel.hidden = open;
       });
     });
 
-    // announce the result to screen readers through role="status"
     document.getElementById('seatForm').addEventListener('submit', function (event) {
       event.preventDefault();
+
       const name = document.getElementById('fullName').value.trim();
       const choice = document.getElementById('eventChoice').value;
-      document.getElementById('status').textContent = 'thank you, ' + name + '! your seat for "' + choice + '" is reserved.';
+      const status = document.getElementById('status');
+
+      status.hidden = false;
+      status.textContent = 'Thank you, ' + name + '! Your seat for “' + choice + '” is reserved.';
+      status.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     });
   </script>
+
   <script src="../dune.js" data-root="../" data-week="Week 9.1" defer></script>
 </body>
 </html>
