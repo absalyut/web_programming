@@ -74,7 +74,7 @@
     .product-price-tag {
       font-size: 1.15rem;
       font-weight: 800;
-      color: #1a56db;
+      color: var(--gold);
       margin: 4px 0 12px;
     }
 
@@ -120,17 +120,17 @@
       justify-content: space-between;
       align-items: center;
       padding: 8px 0;
-      border-bottom: 1px solid #f1f5f9;
+      border-bottom: 1px solid var(--line);
       gap: 10px;
     }
     .cart-item-name {
       font-size: 0.9rem;
       font-weight: 600;
-      color: #1e293b;
+      color: var(--beige);
     }
     .cart-item-price {
       font-size: 0.82rem;
-      color: #64748b;
+      color: var(--muted);
     }
     .qty-controls {
       display: flex;
@@ -175,14 +175,14 @@
       justify-content: space-between;
       font-size: 0.92rem;
       margin-bottom: 6px;
-      color: #475569;
+      color: var(--beige);
     }
     .total-line {
       display: flex;
       justify-content: space-between;
       font-size: 1.2rem;
       font-weight: 800;
-      color: #0f172a;
+      color: var(--gold);
       margin: 12px 0 16px;
     }
     .checkout-btn {
@@ -196,7 +196,7 @@
     .empty-cart-msg {
       text-align: center;
       padding: 24px 10px;
-      color: #94a3b8;
+      color: var(--muted);
       font-size: 0.9rem;
     }
     .promo-box {
@@ -207,8 +207,10 @@
     .promo-box input {
       flex: 1;
       padding: 6px 10px;
-      border: 1px solid #cbd5e1;
+      border: 1px solid var(--line);
       border-radius: 6px;
+      background: var(--surface-2);
+      color: var(--beige);
       font-size: 0.85rem;
       text-transform: uppercase;
     }
@@ -216,6 +218,12 @@
       padding: 6px 12px;
       font-size: 0.82rem;
       border-radius: 6px;
+    }
+    .cart-status {
+      min-height: 1.4em;
+      margin: 8px 0 0;
+      color: var(--sand);
+      font-size: 0.8rem;
     }
 
     /* Tabs */
@@ -443,30 +451,41 @@ function CartSidebar({ cart, onUpdateQty, onRemove, onClear }) {
       const [promo, setPromo] = useState('');
       const [discount, setDiscount] = useState(0);
       const [checkedOut, setCheckedOut] = useState(false);
+      const [status, setStatus] = useState('');
 
       const totalItems = useMemo(() => cart.reduce((sum, item) => sum + item.qty, 0), [cart]);
       const subtotal = useMemo(() => cart.reduce((sum, item) => sum + item.price * item.qty, 0), [cart]);
       const discountAmount = useMemo(() => subtotal * discount, [subtotal, discount]);
       const finalTotal = useMemo(() => subtotal - discountAmount, [subtotal, discountAmount]);
 
-      const applyPromo = () => {
+      const applyPromo = (event) => {
+        if (event) event.preventDefault();
         if (promo.trim().toUpperCase() === 'WEBPRO10') {
           setDiscount(0.10);
-          alert('10% discount coupon applied successfully!');
+          setStatus('10% discount coupon applied.');
         } else {
-          alert('Invalid promo code. Try "WEBPRO10" for 10% off.');
+          setDiscount(0);
+          setStatus('Invalid promo code. Try "WEBPRO10" for 10% off.');
         }
+      };
+
+      const handleClear = () => {
+        onClear();
+        setDiscount(0);
+        setPromo('');
+        setStatus('Cart cleared.');
       };
 
       const handleCheckout = () => {
         if (cart.length === 0) return;
         setCheckedOut(true);
+        setStatus('Processing your order…');
         setTimeout(() => {
+          setStatus('Order placed successfully. Total: ' + finalTotal.toLocaleString('ko-KR') + '원');
           onClear();
           setCheckedOut(false);
           setDiscount(0);
           setPromo('');
-          alert('Order placed successfully! Total: ' + finalTotal.toLocaleString('ko-KR') + '원');
         }, 1200);
       };
 
@@ -530,27 +549,28 @@ function CartSidebar({ cart, onUpdateQty, onRemove, onClear }) {
                   <span>{subtotal.toLocaleString('ko-KR')}원</span>
                 </div>
                 {discount > 0 && (
-                  <div className="summary-line" style={{color:'#16a34a',fontWeight:600}}>
+                  <div className="summary-line" style={{color:'var(--gold)',fontWeight:600}}>
                     <span>Discount (10%)</span>
                     <span>- {discountAmount.toLocaleString('ko-KR')}원</span>
                   </div>
                 )}
                 <div className="total-line">
                   <span>Total Due</span>
-                  <span style={{color:'#1a56db'}}>{finalTotal.toLocaleString('ko-KR')}원</span>
+                  <span style={{color:'var(--gold)'}}>{finalTotal.toLocaleString('ko-KR')}원</span>
                 </div>
 
-                <div className="promo-box">
+                <form className="promo-box" onSubmit={applyPromo}>
                   <input
                     type="text"
                     placeholder="Promo: WEBPRO10"
+                    aria-label="Promo code"
                     value={promo}
                     onChange={(e) => setPromo(e.target.value)}
                   />
-                  <button type="button" className="btn" style={{padding:'6px 12px'}} onClick={applyPromo}>
+                  <button type="submit" className="btn" style={{padding:'6px 12px'}}>
                     Apply
                   </button>
-                </div>
+                </form>
 
                 <button
                   type="button"
@@ -564,14 +584,16 @@ function CartSidebar({ cart, onUpdateQty, onRemove, onClear }) {
 
                 <button
                   type="button"
-                  onClick={onClear}
-                  style={{width:'100%',background:'none',border:'none',color:'#94a3b8',fontSize:'0.82rem',cursor:'pointer',marginTop:10,textDecoration:'underline'}}
+                  onClick={handleClear}
+                  style={{width:'100%',background:'none',border:'none',color:'var(--muted)',fontSize:'0.82rem',cursor:'pointer',marginTop:10,textDecoration:'underline'}}
                 >
                   Clear Cart
                 </button>
               </div>
             </>
           )}
+
+          <p className="cart-status" role="status" aria-live="polite">{status}</p>
         </aside>
       );
     }

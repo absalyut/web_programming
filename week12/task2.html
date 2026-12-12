@@ -33,11 +33,12 @@
     .count-number {
       font-size: 5rem;
       font-weight: 900;
-      color: #0f172a;
+      color: var(--gold);
       line-height: 1;
       margin: 10px 0 20px;
       font-variant-numeric: tabular-nums;
       transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+      text-shadow: 0 0 34px rgba(200, 117, 50, 0.35);
     }
     .count-number.pulse {
       transform: scale(1.08);
@@ -152,32 +153,44 @@
     <!-- Code Explanation -->
     <article class="card">
       <h2>Challenge Solution Implementation</h2>
-      <pre style="background:#0f1b3d;color:#e2e8f0;padding:16px;border-radius:10px;font-family:ui-monospace,Consolas,monospace;font-size:0.85rem;overflow-x:auto"><code>// 07-CounterWithHistory.jsx
+      <pre style="background:#0f1b3d;color:#e2e8f0;padding:16px;border-radius:10px;font-family:ui-monospace,Consolas,monospace;font-size:0.85rem;overflow-x:auto"><code>// 07-CounterWithHistory.jsx — stale-state safe
 import { useState } from 'react';
 
 export default function CounterWithHistory() {
-  const [count, setCount]     = useState(0);
-  const [history, setHistory] = useState([0]);
+  const [state, setState] = useState({ count: 0, history: [0] });
+  const { count, history } = state;
 
-  function change(next) {
-    setCount(next);
-    // Keep last 5 count values
-    setHistory(h => [...h, next].slice(-5));
+  function change(delta) {
+    setState(current => {
+      const next = current.count + delta;   // latest value
+      return {
+        count: next,
+        history: [...current.history, next].slice(-5)
+      };
+    });
   }
 
   function undo() {
-    if (history.length < 2) return;
-    const previous = history[history.length - 2];
-    setCount(previous);
-    setHistory(h => h.slice(0, -1));
+    setState(current => {
+      if (current.history.length &lt; 2) return current;
+      const history = current.history.slice(0, -1);
+      return { count: history[history.length - 1], history };
+    });
+  }
+
+  function reset() {
+    setState(current =&gt; ({
+      count: 0,
+      history: [...current.history, 0].slice(-5)
+    }));
   }
 
   return (
     &lt;div className="counter-box"&gt;
       &lt;h2&gt;{count}&lt;/h2&gt;
-      &lt;button onClick={() =&gt; change(count + 1)}&gt;+1&lt;/button&gt;
-      &lt;button onClick={() =&gt; change(count - 1)}&gt;-1&lt;/button&gt;
-      &lt;button onClick={() =&gt; change(0)}&gt;Reset&lt;/button&gt;
+      &lt;button onClick={() =&gt; change(1)}&gt;+1&lt;/button&gt;
+      &lt;button onClick={() =&gt; change(-1)}&gt;-1&lt;/button&gt;
+      &lt;button onClick={reset}&gt;Reset&lt;/button&gt;
       &lt;button onClick={undo} disabled={history.length &lt; 2}&gt;Undo&lt;/button&gt;
       &lt;p&gt;History: [{history.join(', ')}]&lt;/p&gt;
     &lt;/div&gt;
@@ -195,20 +208,33 @@ export default function CounterWithHistory() {
     const { useState } = React;
 
     function CounterWithHistoryApp() {
-      const [count, setCount] = useState(0);
-      const [history, setHistory] = useState([0]);
+      const [state, setState] = useState({ count: 0, history: [0] });
       const [step, setStep] = useState(1);
+      const { count, history } = state;
 
-      function change(next) {
-        setCount(next);
-        setHistory(h => [...h, next].slice(-5));
+      function change(delta) {
+        setState(current => {
+          const next = current.count + delta;
+          return {
+            count: next,
+            history: [...current.history, next].slice(-5)
+          };
+        });
       }
 
       function undo() {
-        if (history.length < 2) return;
-        const previousValue = history[history.length - 2];
-        setCount(previousValue);
-        setHistory(h => h.slice(0, -1));
+        setState(current => {
+          if (current.history.length < 2) return current;
+          const history = current.history.slice(0, -1);
+          return { count: history[history.length - 1], history };
+        });
+      }
+
+      function reset() {
+        setState(current => ({
+          count: 0,
+          history: [...current.history, 0].slice(-5)
+        }));
       }
 
       return (
@@ -216,13 +242,13 @@ export default function CounterWithHistory() {
           <div style={{color:'#64748b',fontWeight:600,fontSize:'0.9rem',textTransform:'uppercase',letterSpacing:'0.05em'}}>
             Current Count Value
           </div>
-          <div className="count-number">{count}</div>
+          <div className="count-number" role="status" aria-live="polite" aria-atomic="true">{count}</div>
 
           <div className="button-toolbar">
             <button
               type="button"
               className="action-btn btn-dec"
-              onClick={() => change(count - step)}
+              onClick={() => change(-step)}
               title={`Subtract ${step}`}
             >
               −{step}
@@ -230,7 +256,7 @@ export default function CounterWithHistory() {
             <button
               type="button"
               className="action-btn btn-inc"
-              onClick={() => change(count + step)}
+              onClick={() => change(step)}
               title={`Add ${step}`}
             >
               +{step}
@@ -238,7 +264,7 @@ export default function CounterWithHistory() {
             <button
               type="button"
               className="action-btn btn-reset"
-              onClick={() => change(0)}
+              onClick={reset}
               title="Reset counter to zero"
             >
               Reset (0)

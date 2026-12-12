@@ -49,15 +49,15 @@
       position: absolute;
       inset: 0 0 auto 0;
       height: 5px;
-      background: linear-gradient(90deg, #1a56db, #06b6d4);
+      background: linear-gradient(90deg, var(--spice), var(--gold));
       transform: scaleX(0);
       transform-origin: left;
       transition: transform 0.35s ease;
     }
     .profile-card:hover {
       transform: translateY(-8px) rotate(-0.5deg);
-      border-color: #1a56db;
-      box-shadow: 0 16px 32px rgba(26, 86, 219, 0.2);
+      border-color: var(--line-strong);
+      box-shadow: 0 16px 32px rgba(200, 117, 50, 0.22);
     }
     .profile-card:hover::before {
       transform: scaleX(1);
@@ -67,28 +67,33 @@
       padding-bottom: 12px;
       margin-bottom: 12px;
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: flex-start;
       gap: 8px;
     }
     .profile-card .student-name {
       margin: 0;
-      font-size: 1.25rem;
-      color: #0f172a;
+      font-size: 1.05rem !important;
+      line-height: 1.3;
+      overflow-wrap: anywhere;
+      color: var(--gold) !important;
     }
     .profile-card .student-id {
       display: inline-block;
-      background-color: #e8eefc;
-      color: #1e429f;
+      background-color: rgba(200, 117, 50, 0.16);
+      color: var(--gold);
+      border: 1px solid var(--line-strong);
       font-weight: 700;
-      font-size: 0.82rem;
+      font-size: 0.78rem;
       padding: 3px 10px;
       border-radius: 999px;
       white-space: nowrap;
+      flex: 0 0 auto;
     }
     .profile-card .card-body p {
       margin: 7px 0;
-      color: #334155;
+      color: var(--beige);
       font-size: 0.95rem;
     }
     .profile-card .card-body strong {
@@ -118,8 +123,8 @@
     }
     .checker-box input, .checker-box textarea {
       width: 100%; padding: 9px 12px; border-radius: 8px;
-      border: 1px solid #cbd5e1; font-family: inherit; font-size: 0.9rem;
-      box-sizing: border-box; background: #fff;
+      border: 1px solid var(--line); font-family: inherit; font-size: 0.9rem;
+      box-sizing: border-box; background: var(--surface-2); color: var(--beige);
     }
     .checker-box textarea {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
@@ -132,8 +137,8 @@
       padding: 8px 12px; margin-bottom: 6px; border-radius: 6px;
       font-size: 0.9rem; display: flex; align-items: center; gap: 8px;
     }
-    .result-list li.pass { background: #dcfce7; color: #166534; }
-    .result-list li.fail { background: #fee2e2; color: #991b1b; }
+    .result-list li.pass { background: rgba(201, 163, 106, 0.14); color: var(--beige); border: 1px solid var(--line); }
+    .result-list li.fail { background: rgba(200, 117, 50, 0.16); color: var(--spice-bright); border: 1px solid rgba(200, 117, 50, 0.45); }
 
     /* Code tabs */
     .tabs {
@@ -180,6 +185,7 @@
       <a href="./task3.html">Task 3: ProductCard Challenge</a>
       <a href="./task4.html">Task 4: Portfolio Gallery</a>
       <a href="./task5.html">Task 5: Course Catalog &amp; Grades</a>
+      <a href="../week11_2/index.html">Week 11.2 · State &amp; Events</a>
     </nav>
 
     <!-- Overview Card -->
@@ -201,7 +207,7 @@
       <h2>Live Component Output</h2>
       <p style="color:var(--muted);font-size:0.9rem;margin-bottom:12px">Rendered in real-time by React 18 using <code>StudentProfileCard.jsx</code> props.</p>
       <div id="root">
-        <div style="padding:20px;text-align:center;color:#64748b">Loading React component...</div>
+        <div style="padding:20px;text-align:center;color:var(--muted)">Loading React component...</div>
       </div>
     </article>
 
@@ -260,7 +266,7 @@ export default App</textarea>
 
         <button type="button" class="btn" style="margin-top:14px" onclick="runRubricCheck()">Run Self-Check (Auto-Check)</button>
 
-        <ul class="result-list" id="check-results">
+        <ul class="result-list" id="check-results" role="status" aria-live="polite">
           <!-- Populated by script -->
         </ul>
       </div>
@@ -456,7 +462,7 @@ export default App;</code></pre>
         <div>
           <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',flexWrap:'wrap',marginBottom:'14px'}}>
             <h3 style={{margin:0,fontSize:'1.1rem'}}>Active Directory Roster</h3>
-            <span style={{fontSize:'0.85rem',color:'#64748b'}}>3 Student Records</span>
+            <span style={{fontSize:'0.85rem',color:'var(--muted)'}}>3 Student Records</span>
           </div>
           <div className="directory-grid">
             {students.map(s => (
@@ -493,22 +499,30 @@ export default App;</code></pre>
       const resUl = document.getElementById('check-results');
       resUl.innerHTML = '';
 
+      const cardCount = (code.match(/<StudentProfileCard\b/g) || []).length;
       const tests = [
-        { name: '1. Student ID present in code', pass: sid && code.includes(sid), msg: `Your student ID "${sid}" is verified in the component props.` },
-        { name: '2. StudentProfileCard imported', pass: /import\s+StudentProfileCard/.test(code), msg: 'StudentProfileCard component is properly imported.' },
-        { name: '3. 3 or more cards rendered', pass: (code.match(/<StudentProfileCard\b/g) || []).length >= 3, msg: 'Exactly 3 StudentProfileCard instances found (student + 2 classmates).' },
-        { name: '4. All 5 required props used', pass: ['name', 'studentId', 'major', 'year', 'gpa'].every(p => new RegExp('\\b' + p + '\\s*=').test(code)), msg: 'All 5 props (name, studentId, major, year, gpa) are present.' },
-        { name: '5. Export default App', pass: /export\s+default\s+App/.test(code), msg: 'App is exported as the default component.' },
-        { name: '6. GitHub Repository URL valid', pass: /github\.com\/[^/\s]+\/[^/\s]+/.test(gh), msg: 'GitHub repository URL is formatted correctly.' },
-        { name: '7. No placeholder names left over', pass: !['classmate 1', 'classmate 2', 'your full name', 'your_student_id'].some(ph => code.toLowerCase().includes(ph)), msg: 'Real student names used throughout code with 0 placeholder text.' }
+        { name: '1. Student ID present in code', pass: Boolean(sid) && code.includes(sid), ok: `Your student ID "${sid}" is verified in the component props.`, bad: 'The student ID from the field is missing from the JSX.' },
+        { name: '2. StudentProfileCard imported', pass: /import\s+StudentProfileCard/.test(code), ok: 'StudentProfileCard component is properly imported.', bad: 'Add: import StudentProfileCard from "./StudentProfileCard".' },
+        { name: '3. 3 or more cards rendered', pass: cardCount >= 3, ok: `${cardCount} StudentProfileCard instances found (student + 2 classmates).`, bad: `Only ${cardCount} card(s) found — render at least 3.` },
+        { name: '4. All 5 required props used', pass: ['name', 'studentId', 'major', 'year', 'gpa'].every(p => new RegExp('\\b' + p + '\\s*=').test(code)), ok: 'All 5 props (name, studentId, major, year, gpa) are present.', bad: 'One or more of the 5 required props is missing.' },
+        { name: '5. Export default App', pass: /export\s+default\s+App/.test(code), ok: 'App is exported as the default component.', bad: 'Finish the file with: export default App.' },
+        { name: '6. GitHub Repository URL valid', pass: /^https:\/\/github\.com\/[^/\s]+\/[^/\s]+/.test(gh), ok: 'GitHub repository URL is formatted correctly.', bad: 'Use a full https://github.com/user/repo URL.' },
+        { name: '7. No placeholder names left over', pass: !['classmate 1', 'classmate 2', 'your full name', 'your_student_id'].some(ph => code.toLowerCase().includes(ph)), ok: 'Real student names used throughout code with 0 placeholder text.', bad: 'Replace the remaining placeholder names with real classmates.' }
       ];
 
+      const passed = tests.filter(t => t.pass).length;
       tests.forEach(t => {
         const li = document.createElement('li');
         li.className = t.pass ? 'pass' : 'fail';
-        li.innerHTML = `<span>${t.pass ? '✅' : '❌'}</span> <strong>${t.name}:</strong> ${t.msg}`;
+        li.innerHTML = `<span>${t.pass ? '✅' : '❌'}</span> <strong>${t.name}:</strong> ${t.pass ? t.ok : t.bad}`;
         resUl.appendChild(li);
       });
+
+      const summary = document.createElement('li');
+      summary.className = passed === tests.length ? 'pass' : 'fail';
+      summary.style.fontWeight = '700';
+      summary.textContent = `Self-check score: ${passed} / ${tests.length} tests passed${passed === tests.length ? ' — ready to submit.' : '.'}`;
+      resUl.appendChild(summary);
     }
 
     // Run automatically on load

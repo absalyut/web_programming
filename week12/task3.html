@@ -41,7 +41,8 @@
       display: flex; gap: 8px; margin: 14px 0;
     }
     .todo-form input {
-      flex: 1; padding: 10px 14px; border-radius: 8px; border: 1px solid var(--border);
+      flex: 1; padding: 10px 14px; border-radius: 8px; border: 1px solid var(--line);
+      background: var(--surface-2); color: var(--beige);
       font-size: 0.92rem; font-family: inherit;
     }
     .todo-items-list {
@@ -53,7 +54,7 @@
       border-radius: 8px; transition: all 0.2s;
     }
     .todo-item-card:hover { border-color: var(--primary); }
-    .todo-text.done { text-decoration: line-through; color: #94a3b8; }
+    .todo-text.done { text-decoration: line-through; color: var(--muted); }
     .del-btn {
       background: none; border: none; color: #ef4444; font-size: 1.1rem;
       cursor: pointer; padding: 0 6px; font-weight: 700;
@@ -73,7 +74,7 @@
       padding: 16px; text-align: center;
     }
     .player-score {
-      font-size: 2.4rem; font-weight: 800; color: #1a56db; margin: 8px 0;
+      font-size: 2.4rem; font-weight: 800; color: var(--gold); margin: 8px 0;
     }
     .score-btn {
       width: 36px; height: 36px; border-radius: 8px; font-size: 1.1rem; font-weight: 700;
@@ -82,7 +83,9 @@
     }
     .score-btn:hover { background: #e2e8f0; }
     .total-banner {
-      background: #1a56db; color: #fff; border-radius: 10px; padding: 12px;
+      background: linear-gradient(135deg, #a95c26, var(--spice));
+      border: 1px solid var(--line-strong);
+      color: #fff8e9; border-radius: 10px; padding: 12px;
       font-size: 1.3rem; font-weight: 800; margin-top: 16px;
     }
   </style>
@@ -115,7 +118,7 @@
 
     <!-- REACT ROOT -->
     <div id="root">
-      <div style="padding:20px;text-align:center;color:#64748b">Loading Study Guide Exercises...</div>
+      <div style="padding:20px;text-align:center;color:var(--muted)">Loading Study Guide Exercises...</div>
     </div>
   </main>
 
@@ -221,7 +224,7 @@
             ))}
           </ul>
           {tasks.length === 0 && (
-            <p style={{color:'#64748b',fontStyle:'italic',textAlign:'center',padding:'14px 0'}}>
+            <p style={{color:'var(--muted)',fontStyle:'italic',textAlign:'center',padding:'14px 0'}}>
               All tasks cleared! Type above to add a new task.
             </p>
           )}

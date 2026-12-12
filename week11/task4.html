@@ -29,14 +29,14 @@
     }
     .filter-pill {
       border: 1px solid var(--border);
-      background: #ffffff;
+      background: var(--surface-2);
       border-radius: 999px;
       padding: 7px 16px;
       cursor: pointer;
       font-family: inherit;
       font-size: 0.88rem;
       font-weight: 600;
-      color: #334155;
+      color: var(--beige);
       transition: all 0.2s ease;
     }
     .filter-pill:hover {
@@ -44,10 +44,10 @@
       color: var(--primary);
     }
     .filter-pill.active {
-      background: var(--ink);
-      color: #ffffff;
-      border-color: var(--ink);
-      box-shadow: 0 4px 12px rgba(15, 27, 61, 0.15);
+      background: var(--spice);
+      color: #fff8e9;
+      border-color: var(--gold);
+      box-shadow: 0 4px 12px rgba(200, 117, 50, 0.25);
     }
 
     /* Project List and Cards */
@@ -80,7 +80,7 @@
     }
     .project-card p {
       margin: 0 0 14px;
-      color: #475569;
+      color: var(--beige);
       font-size: 0.92rem;
       line-height: 1.5;
     }
@@ -119,19 +119,19 @@
       text-decoration: underline;
     }
     .project-actions a.gh-btn {
-      color: #475569;
+      color: var(--muted);
     }
     .project-actions a.gh-btn:hover {
-      color: #0f172a;
+      color: var(--gold);
       text-decoration: underline;
     }
     .empty-state {
       padding: 40px 20px;
       text-align: center;
-      color: #64748b;
+      color: var(--muted);
       font-size: 1rem;
-      background: #fff;
-      border: 1px dashed var(--border);
+      background: var(--surface-2);
+      border: 1px dashed var(--line-strong);
       border-radius: 12px;
     }
   </style>
@@ -160,6 +160,7 @@
       <a href="./task3.html">Task 3: ProductCard Challenge</a>
       <a class="active" href="./task4.html">Task 4: Portfolio Gallery</a>
       <a href="./task5.html">Task 5: Course Catalog &amp; Grades</a>
+      <a href="../week11_2/index.html">Week 11.2 · State &amp; Events</a>
     </nav>
 
     <!-- Overview Card -->

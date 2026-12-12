@@ -106,7 +106,8 @@
       display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 14px;
     }
     .control-row select, .control-row input {
-      padding: 6px 12px; border: 1px solid var(--border); border-radius: 8px;
+      padding: 6px 12px; border: 1px solid var(--line); border-radius: 8px;
+      background: var(--surface-2); color: var(--beige);
       font-size: 0.88rem; font-family: inherit;
     }
   </style>
@@ -135,6 +136,7 @@
       <a href="./task3.html">Task 3: ProductCard Challenge</a>
       <a href="./task4.html">Task 4: Portfolio Gallery</a>
       <a class="active" href="./task5.html">Task 5: Course Catalog &amp; Grades</a>
+      <a href="../week11_2/index.html">Week 11.2 · State &amp; Events</a>
     </nav>
 
     <!-- REACT ROOT -->
@@ -166,7 +168,7 @@
             </div>
             <p><strong>교수 (Instructor):</strong> {instructor}</p>
           </div>
-          <p style={{marginTop:8,fontWeight:600,color:'#1a56db'}}>
+          <p style={{marginTop:8,fontWeight:600,color:'var(--gold)'}}>
             학점 (Credits): {credits}학점
           </p>
         </div>
@@ -264,7 +266,7 @@
               onChange={(e) => setThreshold(Number(e.target.value))}
               style={{cursor:'pointer'}}
             />
-            <span style={{fontSize:'0.85rem',color:'#64748b'}}>
+            <span style={{fontSize:'0.85rem',color:'var(--muted)'}}>
               Passing: {roster.filter(s => s.score >= threshold).length} / {roster.length} students
             </span>
           </div>

@@ -35,16 +35,17 @@
     .demo-panel h3 { margin: 0 0 8px; font-size: 1.1rem; color: #0f172a; }
 
     .counter-display {
-      font-size: 2.2rem; font-weight: 800; color: #1a56db; margin: 6px 0 12px;
+      font-size: 2.2rem; font-weight: 800; color: var(--gold); margin: 6px 0 12px;
     }
     .demo-btn-group { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
     .demo-btn-group button {
       padding: 7px 14px; font-size: 0.85rem; border-radius: 6px; font-weight: 600;
-      border: 1px solid #cbd5e1; background: #fff; cursor: pointer; transition: all 0.15s;
+      border: 1px solid var(--line); background: var(--surface-2); color: var(--beige);
+      cursor: pointer; transition: all 0.15s;
     }
-    .demo-btn-group button:hover { background: #e2e8f0; }
-    .demo-btn-group button.primary { background: #1a56db; color: #fff; border-color: #1a56db; }
-    .demo-btn-group button.danger  { background: #ef4444; color: #fff; border-color: #ef4444; }
+    .demo-btn-group button:hover { background: var(--surface-3); }
+    .demo-btn-group button.primary { background: linear-gradient(135deg, #a95c26, var(--spice)) !important; color: #fff8e9; border-color: var(--line-strong); }
+    .demo-btn-group button.danger  { background: #7a2f1c !important; color: #ffe9dc; border-color: #a95c26; }
 
     .stale-comparison {
       display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 12px 0;
@@ -64,7 +65,8 @@
     .form-field { margin-bottom: 10px; }
     .form-field label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 4px; }
     .form-field input, .form-field textarea {
-      width: 100%; padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 6px;
+      width: 100%; padding: 8px 12px; border: 1px solid var(--line); border-radius: 6px;
+      background: var(--surface-2); color: var(--beige);
       font-family: inherit; font-size: 0.88rem; box-sizing: border-box;
     }
   </style>
@@ -261,7 +263,7 @@
           </p>
           <div style={{display:'flex',gap:6,flexWrap:'wrap'}}>
             {results.map(fruit => (
-              <span key={fruit} style={{background:'#e8eefc',color:'#1e429f',padding:'3px 10px',borderRadius:6,fontSize:'0.85rem',fontWeight:600}}>
+              <span key={fruit} style={{background:'rgba(200, 117, 50, 0.16)',color:'var(--gold)',border:'1px solid var(--line-strong)',padding:'3px 10px',borderRadius:6,fontSize:'0.85rem',fontWeight:600}}>
                 {fruit}
               </span>
             ))}

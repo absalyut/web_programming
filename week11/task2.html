@@ -43,7 +43,7 @@
     }
     .profile-avatar {
       width: 80px; height: 80px; border-radius: 50%;
-      object-fit: cover; border: 3px solid #e0f2fe; margin-bottom: 12px;
+      object-fit: cover; border: 3px solid var(--line-strong); margin-bottom: 12px;
     }
     .profile-card-comp h3 { margin: 0 0 4px; font-size: 1.15rem; color: #0f172a; }
     .profile-card-comp .role { color: var(--muted); margin: 0 0 10px; font-size: 0.9rem; font-weight: 500; }
@@ -58,19 +58,19 @@
     .notif-item {
       display: flex; align-items: center; justify-content: space-between;
       padding: 12px 16px; border-radius: 10px; border-left: 5px solid;
-      background: #fff; border: 1px solid var(--border); border-left-width: 5px;
+      background: var(--surface-2); border: 1px solid var(--line); border-left-width: 5px;
       transition: transform 0.2s;
     }
     .notif-item:hover { transform: translateX(4px); }
-    .notif-item.success { border-left-color: #16a34a; background: #f0fdf4; }
-    .notif-item.warning { border-left-color: #d97706; background: #fffbeb; }
-    .notif-item.info    { border-left-color: #0284c7; background: #f0f9ff; }
+    .notif-item.success { border-left-color: var(--gold); background: rgba(201, 163, 106, 0.14); }
+    .notif-item.warning { border-left-color: var(--spice); background: rgba(200, 117, 50, 0.16); }
+    .notif-item.info    { border-left-color: var(--sand); background: rgba(201, 163, 106, 0.08); }
     .notif-content { display: flex; align-items: center; gap: 10px; font-size: 0.92rem; font-weight: 500; }
     .notif-dismiss {
-      background: none; border: none; font-size: 1.1rem; color: #94a3b8;
+      background: none; border: none; font-size: 1.1rem; color: var(--muted);
       cursor: pointer; padding: 0 4px; line-height: 1;
     }
-    .notif-dismiss:hover { color: #dc2626; }
+    .notif-dismiss:hover { color: var(--spice-bright); }
 
     /* Exercise 3: Composition Card styling */
     .comp-box {
@@ -81,12 +81,25 @@
       background: #ffffff;
       box-shadow: 0 2px 8px rgba(14, 116, 144, 0.04);
     }
-    .comp-box h3 { margin: 0 0 10px; color: #0369a1; font-size: 1.1rem; border-bottom: 1px solid #e0f2fe; padding-bottom: 6px; }
+    .comp-box h3 { margin: 0 0 10px; color: var(--gold); font-size: 1.1rem; border-bottom: 1px solid var(--line); padding-bottom: 6px; }
+
+    .student-inline-card {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+      background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px;
+      padding: 14px 18px;
+    }
+    .student-inline-card h4 { margin: 0; color: var(--gold); font-size: 1.05rem; }
+    .student-inline-card p { margin: 2px 0 0; color: var(--muted); font-size: 0.85rem; }
+    .student-inline-card .student-id-chip {
+      background: rgba(200, 117, 50, 0.16); border: 1px solid var(--line-strong);
+      color: var(--gold); padding: 4px 12px; border-radius: 999px;
+      font-weight: 700; font-size: 0.85rem; white-space: nowrap;
+    }
 
     .code-box {
       background: #0f1b3d; color: #e2e8f0; padding: 14px; border-radius: 8px;
       font-family: ui-monospace, Consolas, monospace; font-size: 0.83rem;
-      overflow-x: auto; margin-top: 10px;
+      overflow-x: auto; margin-top: 10px; white-space: pre-wrap;
     }
   </style>
 
@@ -114,11 +127,12 @@
       <a href="./task3.html">Task 3: ProductCard Challenge</a>
       <a href="./task4.html">Task 4: Portfolio Gallery</a>
       <a href="./task5.html">Task 5: Course Catalog &amp; Grades</a>
+      <a href="../week11_2/index.html">Week 11.2 · State &amp; Events</a>
     </nav>
 
     <!-- REACT ROOT MOUNT -->
     <div id="root">
-      <div style="padding:20px;text-align:center;color:#64748b">Loading Practice Labs...</div>
+      <div style="padding:20px;text-align:center;color:var(--muted)">Loading Practice Labs...</div>
     </div>
   </main>
 
@@ -139,7 +153,8 @@
     function ProfileCard({ name, role, email, avatarUrl = DEFAULT_AVATAR }) {
       return (
         <div className="profile-card-comp">
-          <img loading="lazy" className="profile-avatar" src={avatarUrl} alt={name} />
+          <img loading="lazy" className="profile-avatar" src={avatarUrl} alt={name}
+               onError={(e) => { e.currentTarget.src = DEFAULT_AVATAR; }} />
           <h3>{name}</h3>
           <p className="role">{role}</p>
           <a href={`mailto:${email}`}>{email}</a>
@@ -214,7 +229,7 @@
             ))}
           </ul>
           {notifications.length === 0 && (
-            <p style={{color:'#64748b',fontStyle:'italic',margin:'10px 0'}}>No notifications remaining. Click the buttons above to add one!</p>
+            <p style={{color:'var(--muted)',fontStyle:'italic',margin:'10px 0'}}>No notifications remaining. Click the buttons above to add one!</p>
           )}
         </div>
       );
@@ -237,17 +252,12 @@
        ======================================================== */
     function StudentCard({ name, id, major }) {
       return (
-        <div style={{
-          background:'#f8fafc', border:'1px solid #cbd5e1', borderRadius:10,
-          padding:'14px 18px', display:'flex', justifyContent:'space-between', alignItems:'center', flexWrap:'wrap', gap:10
-        }}>
+        <div className="student-inline-card">
           <div>
-            <h4 style={{margin:0,fontSize:'1.05rem',color:'#0f172a'}}>{name}</h4>
-            <p style={{margin:'2px 0 0',fontSize:'0.85rem',color:'#64748b'}}>Major: {major}</p>
+            <h4>{name}</h4>
+            <p>Major: {major}</p>
           </div>
-          <span style={{background:'#1a56db',color:'#fff',padding:'4px 12px',borderRadius:999,fontWeight:700,fontSize:'0.85rem'}}>
-            ID: {id}
-          </span>
+          <span className="student-id-chip">ID: {id}</span>
         </div>
       );
     }

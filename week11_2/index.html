@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#15120F">
+  <meta name="description" content="Week 11.2 React State & Events lab by Xasanov Elbek (202537363), Gachon University.">
+  <title>Week 11.2 · React State &amp; Events</title>
+  <script>(function(){var t=localStorage.getItem("site-theme")||"dark";document.documentElement.setAttribute("data-theme",t);document.documentElement.classList.add("js");})();</script>
+  <link rel="stylesheet" href="../theme.css">
+  <style>
+    .exercise-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+      margin: 24px 0;
+    }
+    .exercise-tile {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+    }
+    .exercise-tile:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+      border-color: var(--primary);
+    }
+    .exercise-tile .tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--surface2);
+      padding: 3px 10px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .exercise-tile h3 { margin: 0 0 8px; font-size: 1.22rem; }
+    .exercise-tile p { font-size: 0.92rem; color: var(--muted); margin: 0 0 16px; line-height: 1.55; }
+    .exercise-tile .btn { align-self: flex-start; }
+    .goal-list { padding-left: 22px; line-height: 1.75; }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">skip to main content</a>
+  <header>
+    <strong>Elbek</strong> <span style="margin-left:10px;font-size:.9rem;opacity:.85">Week 11.2 (Friday) · <a href="../" style="color:#fff">All tasks</a></span>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="banner" style="margin:-30px -18px 20px;border-radius:0 0 22px 22px">
+      <h1>Week 11.2: React State &amp; Events</h1>
+      <p>Make the Interface Respond · useState, Events, Controlled Inputs &amp; Immutable Updates</p>
+    </section>
+
+    <article class="card">
+      <h2>What this module adds</h2>
+      <p>
+        Week 11 introduced components and props. This Friday module adds the other half of the React model:
+        <strong>state</strong> and <strong>events</strong>. Instead of static markup, each exercise reacts to what the user does.
+      </p>
+      <ul class="goal-list">
+        <li>Update state with the functional form: <code>setCount(value =&gt; value + 1)</code>.</li>
+        <li>Keep an input in sync with state (a controlled component).</li>
+        <li>Add and remove array items without mutating the original array.</li>
+        <li>Toggle content with a boolean and expose <code>aria-expanded</code>.</li>
+        <li>Update object state with the spread operator and filter by status.</li>
+        <li>Validate a form that stores several fields in one state object.</li>
+        <li>Persist state with <code>useEffect</code> and <code>localStorage</code>.</li>
+      </ul>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:14px">
+        <a class="btn" href="./task1.html">Open the 7-exercise lab →</a>
+        <a class="btn" style="background:var(--surface2);border:1px solid var(--border);color:var(--beige)" href="../week11/task1.html">Review Week 11.1 · Components &amp; Props</a>
+      </div>
+    </article>
+
+    <div class="exercise-grid">
+      <article class="exercise-tile">
+        <div>
+          <span class="tag">E1 · Functional updates</span>
+          <h3>Update state with a counter</h3>
+          <p>Increase, decrease and reset a number while always reading the latest queued value.</p>
+        </div>
+        <a href="./task1.html#e1" class="btn">Open E1 ↗</a>
+      </article>
+
+      <article class="exercise-tile">
+        <div>
+          <span class="tag">E2 · Controlled input</span>
+          <h3>Keep an input in sync</h3>
+          <p>Store the input value in state and render a live greeting as the visitor types.</p>
+        </div>
+        <a href="./task1.html#e2" class="btn">Open E2 ↗</a>
+      </article>
+
+      <article class="exercise-tile">
+        <div>
+          <span class="tag">E3 · Immutable arrays</span>
+          <h3>Add and remove list items</h3>
+          <p>Handle form submission, give every item a stable ID and remove it with <code>.filter()</code>.</p>
+        </div>
+        <a href="./task1.html#e3" class="btn">Open E3 ↗</a>
+      </article>
+
+      <article class="exercise-tile">
+        <div>
+          <span class="tag">E4 · Boolean state</span>
+          <h3>Show and hide content</h3>
+          <p>Toggle a details panel with a boolean and keep the control accessible.</p>
+        </div>
+        <a href="./task1.html#e4" class="btn">Open E4 ↗</a>
+      </article>
+
+      <article class="exercise-tile">
+        <div>
+          <span class="tag">E5 · Object updates</span>
+          <h3>Complete and filter tasks</h3>
+          <p>Mark items complete with a spread update, then filter the visible list by status.</p>
+        </div>
+        <a href="./task1.html#e5" class="btn">Open E5 ↗</a>
+      </article>
+
+      <article class="exercise-tile">
+        <div>
+          <span class="tag">E6 · Form objects</span>
+          <h3>Validate a controlled form</h3>
+          <p>Keep name and email in one object, update with computed keys and validate on submit.</p>
+        </div>
+        <a href="./task1.html#e6" class="btn">Open E6 ↗</a>
+      </article>
+
+      <article class="exercise-tile">
+        <div>
+          <span class="tag">E7 · Effects</span>
+          <h3>Save a note in the browser</h3>
+          <p>Use <code>useEffect</code> to write state to <code>localStorage</code> and restore it on reload.</p>
+        </div>
+        <a href="./task1.html#e7" class="btn">Open E7 ↗</a>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Elbek (202537363) · Web Programming K0126002 · Week 11.2</p>
+  </footer>
+  <script src="../reveal.js"></script>
+  <script src="../dune.js" data-root="../" data-week="Week 11.2" defer></script>
+</body>
+</html>

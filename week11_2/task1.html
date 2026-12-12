@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#15120F">
+  <meta name="description" content="Week 11.2 React State & Events lab by Xasanov Elbek (202537363), Gachon University.">
+  <title>Week 11.2 · React State &amp; Events Lab</title>
+  <script>(function(){var t=localStorage.getItem("site-theme")||"dark";document.documentElement.setAttribute("data-theme",t);document.documentElement.classList.add("js");})();</script>
+  <link rel="stylesheet" href="../theme.css">
+  <style>
+    .lab-nav {
+      display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 24px;
+    }
+    .lab-nav a {
+      display: inline-block; padding: 6px 14px; border-radius: 999px;
+      font-size: 0.85rem; font-weight: 600; text-decoration: none;
+      background: var(--surface); border: 1px solid var(--border); color: var(--text);
+      transition: all .2s;
+    }
+    .lab-nav a:hover, .lab-nav a.active {
+      background: var(--primary); color: #fff8e9; border-color: var(--gold);
+    }
+
+    .exercise-card { scroll-margin-top: 96px; }
+    .exercise-head {
+      display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+      margin-bottom: 4px;
+    }
+    .exercise-head h2 { margin: 0; }
+    .exercise-tag {
+      flex: 0 0 auto;
+      background: rgba(200, 117, 50, 0.16);
+      border: 1px solid var(--line-strong);
+      color: var(--gold);
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 10px; border-radius: 999px;
+    }
+    .exercise-hint { color: var(--muted); font-size: 0.95rem; }
+
+    .demo-surface {
+      margin: 16px 0 0;
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      background: var(--surface-2);
+    }
+
+    .counter-value {
+      display: block;
+      font-size: clamp(3rem, 9vw, 5rem);
+      font-weight: 900;
+      line-height: 1;
+      color: var(--gold);
+      text-align: center;
+      margin: 4px 0 18px;
+      text-shadow: 0 0 34px rgba(200, 117, 50, 0.32);
+      font-variant-numeric: tabular-nums;
+    }
+    .button-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .button-row .btn { min-width: 92px; }
+
+    .field-label {
+      display: block;
+      margin: 0 0 6px;
+      color: var(--gold);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .text-input {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface-3);
+      color: var(--beige);
+      font-family: inherit;
+      font-size: 0.95rem;
+      box-sizing: border-box;
+    }
+    .text-input::placeholder { color: var(--muted); opacity: 0.75; }
+    .text-input:focus { border-color: var(--gold); outline: none; }
+    .preview-text { margin: 12px 0 0; font-size: 1.05rem; color: var(--beige); }
+    .preview-text strong { color: var(--gold); }
+
+    .inline-form { margin: 0; padding: 0; border: 0; background: none !important; }
+    .item-list { list-style: none; padding: 0; margin: 14px 0 0; display: flex; flex-direction: column; gap: 8px; }
+    .item-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 10px 14px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface-3);
+    }
+    .checkbox-label { display: flex; align-items: center; gap: 10px; cursor: pointer; flex: 1; }
+    .checkbox-label input { width: 17px; height: 17px; accent-color: var(--spice); }
+    .done-text { text-decoration: line-through; color: var(--muted); }
+    .small-btn {
+      padding: 5px 10px !important;
+      font-size: 0.72rem !important;
+      letter-spacing: 0.04em;
+    }
+
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 6px; }
+    .filter-button {
+      padding: 7px 14px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--surface-3);
+      color: var(--beige);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .filter-button:hover { border-color: var(--gold); color: var(--gold); }
+    .filter-button.is-active {
+      background: var(--spice);
+      border-color: var(--gold);
+      color: #fff8e9;
+    }
+
+    .details-panel {
+      margin: 14px 0 0;
+      padding: 14px 16px;
+      border-left: 3px solid var(--spice);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      background: rgba(201, 163, 106, 0.10);
+      color: var(--beige);
+    }
+
+    .stacked-form { display: flex; flex-direction: column; gap: 0; }
+    .form-message {
+      min-height: 1.5em;
+      margin: 12px 0 0;
+      color: var(--sand);
+      font-size: 0.9rem;
+    }
+    .form-message.error { color: var(--spice-bright); }
+    .form-message.success { color: var(--gold); }
+
+    .note-input { min-height: 120px; resize: vertical; line-height: 1.6; }
+    .save-status { margin: 10px 0 14px; color: var(--muted); font-size: 0.86rem; }
+
+    .code-note {
+      margin: 18px 0 0;
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--code-bg);
+      overflow-x: auto;
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      line-height: 1.55;
+      color: var(--beige);
+    }
+    .code-note code { color: var(--beige); }
+    .code-note .c { color: var(--muted); }
+
+    .recap-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .recap-box {
+      padding: 16px 18px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface-2);
+    }
+    .recap-box h3 { margin: 0 0 8px; font-size: 1.05rem; }
+    .recap-box ul { margin: 0; padding-left: 20px; line-height: 1.7; font-size: 0.92rem; }
+    details {
+      margin: 8px 0;
+      padding: 10px 14px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface-2);
+    }
+    summary { cursor: pointer; color: var(--gold); font-weight: 600; }
+    details p { margin: 8px 0 0; }
+  </style>
+
+  <!-- React 18 & Babel Standalone -->
+  <script crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+  <script crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.24.7/babel.min.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">skip to main content</a>
+  <header>
+    <strong>Elbek</strong> <span style="margin-left:10px;font-size:.9rem;opacity:.85">Week 11.2 · <a href="../" style="color:#fff">All tasks</a></span>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="banner" style="margin:-30px -18px 20px;border-radius:0 0 22px 22px">
+      <h1>Make the interface respond.</h1>
+      <p>Seven state and event exercises · Every demo below is live</p>
+    </section>
+
+    <nav class="lab-nav" aria-label="Week 11.2 exercises">
+      <a href="./index.html">Overview</a>
+      <a class="active" href="#e1">E1 Counter</a>
+      <a href="#e2">E2 Input</a>
+      <a href="#e3">E3 List</a>
+      <a href="#e4">E4 Toggle</a>
+      <a href="#e5">E5 Filter</a>
+      <a href="#e6">E6 Form</a>
+      <a href="#e7">E7 Note</a>
+    </nav>
+
+    <article class="card">
+      <h2>How to work through this lab</h2>
+      <p>
+        Each exercise is small on purpose. Read the hint, try the live demo, then open the code sketch and compare it with
+        the behaviour you just saw. The goal is not to memorise syntax — it is to recognise which state shape fits the problem.
+      </p>
+      <div class="recap-grid">
+        <div class="recap-box">
+          <h3>State is a snapshot</h3>
+          <ul>
+            <li>Reading <code>count</code> gives the value from this render.</li>
+            <li>Use the updater form when the next value depends on the previous one.</li>
+          </ul>
+        </div>
+        <div class="recap-box">
+          <h3>Never mutate state</h3>
+          <ul>
+            <li>Arrays: spread, <code>map</code>, <code>filter</code>.</li>
+            <li>Objects: spread the old object, then override one key.</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <div id="root">
+      <div style="padding:20px;text-align:center;color:var(--muted)">Loading the seven live exercises…</div>
+    </div>
+
+    <article class="card">
+      <h2>Check yourself</h2>
+      <p>Answer first, then open each disclosure to compare your reasoning.</p>
+
+      <details>
+        <summary>Why does <code>setCount(count + 1)</code> three times only add 1?</summary>
+        <p>All three calls read the same <code>count</code> snapshot from the current render. Use <code>setCount(c =&gt; c + 1)</code> three times to queue three updates that each receive the latest value.</p>
+      </details>
+
+      <details>
+        <summary>Why is <code>tasks.push(item)</code> a bug?</summary>
+        <p>It changes the existing array in place. React compares the old and new state by reference; the reference did not change, so the UI may not re-render. Use <code>setTasks(prev =&gt; [...prev, item])</code>.</p>
+      </details>
+
+      <details>
+        <summary>When should several fields share one state object?</summary>
+        <p>When they are edited and submitted together, such as a profile form. Independent values with independent updates are usually clearer as separate <code>useState</code> calls.</p>
+      </details>
+
+      <details>
+        <summary>Why does the note survive a page reload?</summary>
+        <p>The effect writes the note to <code>localStorage</code> after every change. On the first render, the state initialiser reads that stored string back.</p>
+      </details>
+    </article>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Elbek (202537363) · Web Programming K0126002 · Week 11.2 React State &amp; Events</p>
+  </footer>
+
+  <script type="text/babel">
+    const { useState, useEffect, useRef } = React;
+
+    /* E1 — functional state updates */
+    function CounterExercise() {
+      const [count, setCount] = useState(0);
+
+      return (
+        <article className="card exercise-card" id="e1">
+          <div className="exercise-head">
+            <span className="exercise-tag">E1 · Functional updates</span>
+            <h2>Update state with a counter</h2>
+          </div>
+          <p className="exercise-hint">Each click receives the latest queued value, so rapid clicks are never lost.</p>
+
+          <div className="demo-surface">
+            <output className="counter-value" aria-live="polite">{count}</output>
+            <div className="button-row">
+              <button type="button" className="btn" onClick={() => setCount(value => value - 1)}>− Decrease</button>
+              <button type="button" className="btn" onClick={() => setCount(value => value + 1)}>+ Add one</button>
+              <button type="button" className="btn" onClick={() => setCount(value => value + 5)}>+ Add five</button>
+              <button type="button" className="btn" onClick={() => setCount(0)}>Reset</button>
+            </div>
+          </div>
+
+          <pre className="code-note"><code><span className="c">// functional updater — safe for fast clicks</span>
+const [count, setCount] = useState(0);
+&lt;button onClick=&#123;() =&gt; setCount(value =&gt; value + 1)&#125;&gt;
+  Add one
+&lt;/button&gt;</code></pre>
+        </article>
+      );
+    }
+
+    /* E2 — controlled input */
+    function ControlledInputExercise() {
+      const [name, setName] = useState('');
+
+      return (
+        <article className="card exercise-card" id="e2">
+          <div className="exercise-head">
+            <span className="exercise-tag">E2 · Controlled input</span>
+            <h2>Keep an input in sync</h2>
+          </div>
+          <p className="exercise-hint">The input has no memory of its own: its value comes from state on every render.</p>
+
+          <div className="demo-surface">
+            <label className="field-label" htmlFor="student-name">Your name</label>
+            <input
+              id="student-name"
+              className="text-input"
+              type="text"
+              value={name}
+              placeholder="Type your name"
+              onChange={event => setName(event.target.value)}
+            />
+            <p className="preview-text" aria-live="polite">
+              Hello, <strong>{name.trim() || 'there'}</strong>! You have typed {name.length} character{name.length === 1 ? '' : 's'}.
+            </p>
+          </div>
+
+          <pre className="code-note"><code>const [name, setName] = useState('');
+
+&lt;input
+  value=&#123;name&#125;
+  onChange=&#123;event =&gt; setName(event.target.value)&#125;
+/&gt;
+&lt;p&gt;Hello, &#123;name.trim() || 'there'&#125;!&lt;/p&gt;</code></pre>
+        </article>
+      );
+    }
+
+    /* E3 — immutable array updates + form submit */
+    const starterTasks = [
+      { id: 1, text: 'Review component props' },
+      { id: 2, text: 'Practice state updates' },
+      { id: 3, text: 'Build something small' }
+    ];
+
+    function TaskListExercise() {
+      const [tasks, setTasks] = useState(starterTasks);
+      const [draft, setDraft] = useState('');
+      const nextId = useRef(4);
+
+      function handleSubmit(event) {
+        event.preventDefault();
+        const text = draft.trim();
+        if (!text) return;
+
+        setTasks(current => [...current, { id: nextId.current, text }]);
+        nextId.current += 1;
+        setDraft('');
+      }
+
+      function removeTask(id) {
+        setTasks(current => current.filter(task => task.id !== id));
+      }
+
+      return (
+        <article className="card exercise-card" id="e3">
+          <div className="exercise-head">
+            <span className="exercise-tag">E3 · Immutable arrays</span>
+            <h2>Add and remove list items</h2>
+          </div>
+          <p className="exercise-hint">A stable ID keeps React's list reconciliation predictable; spread and filter keep the array immutable.</p>
+
+          <div className="demo-surface">
+            <form className="inline-form" onSubmit={handleSubmit}>
+              <label className="field-label" htmlFor="new-task">New task</label>
+              <div className="button-row">
+                <input
+                  id="new-task"
+                  className="text-input"
+                  style={{flex:'1 1 220px'}}
+                  type="text"
+                  value={draft}
+                  placeholder="Add a task"
+                  onChange={event => setDraft(event.target.value)}
+                />
+                <button type="submit" className="btn">Add</button>
+              </div>
+            </form>
+
+            <ul className="item-list">
+              {tasks.map(task => (
+                <li key={task.id} className="item-row">
+                  <span>{task.text}</span>
+                  <button type="button" className="btn small-btn" onClick={() => removeTask(task.id)}>
+                    Remove
+                  </button>
+                </li>
+              ))}
+            </ul>
+            {tasks.length === 0 && <p className="exercise-hint" style={{marginTop:12}}>The list is empty. Add a task above.</p>}
+          </div>
+
+          <pre className="code-note"><code><span className="c">// add</span>
+setTasks(current =&gt; [...current, &#123; id: nextId.current, text &#125;]);
+
+<span className="c">// remove</span>
+setTasks(current =&gt; current.filter(task =&gt; task.id !== id));</code></pre>
+        </article>
+      );
+    }
+
+    /* E4 — boolean state + accessible disclosure */
+    function ToggleExercise() {
+      const [isOpen, setIsOpen] = useState(false);
+
+      return (
+        <article className="card exercise-card" id="e4">
+          <div className="exercise-head">
+            <span className="exercise-tag">E4 · Boolean state</span>
+            <h2>Show and hide content</h2>
+          </div>
+          <p className="exercise-hint">The button reports its state with <code>aria-expanded</code>, so assistive technology can announce it.</p>
+
+          <div className="demo-surface">
+            <button
+              type="button"
+              className="btn"
+              aria-expanded={isOpen}
+              aria-controls="details-panel"
+              onClick={() => setIsOpen(open => !open)}
+            >
+              {isOpen ? 'Hide details' : 'Show details'}
+            </button>
+
+            {isOpen && (
+              <p id="details-panel" className="details-panel">
+                State is a component's memory. An event handler updates it, and React re-renders the interface.
+                Clicking again closes this panel — no DOM querying required.
+              </p>
+            )}
+          </div>
+
+          <pre className="code-note"><code>const [isOpen, setIsOpen] = useState(false);
+
+&lt;button
+  aria-expanded=&#123;isOpen&#125;
+  aria-controls="details-panel"
+  onClick=&#123;() =&gt; setIsOpen(open =&gt; !open)&#125;
+&gt;
+  &#123;isOpen ? 'Hide details' : 'Show details'&#125;
+&lt;/button&gt;
+
+&#123;isOpen &amp;&amp; &lt;p id="details-panel"&gt;…&lt;/p&gt;&#125;</code></pre>
+        </article>
+      );
+    }
+
+    /* E5 — object updates + filtering */
+    const starterTodos = [
+      { id: 1, text: 'Read the React state lesson', done: false },
+      { id: 2, text: 'Try the counter exercise', done: true },
+      { id: 3, text: 'Update the task list', done: false }
+    ];
+
+    const filters = ['All', 'Active', 'Done'];
+
+    function TodoFilterExercise() {
+      const [todos, setTodos] = useState(starterTodos);
+      const [filter, setFilter] = useState('All');
+
+      const visibleTodos = todos.filter(todo => {
+        if (filter === 'Active') return !todo.done;
+        if (filter === 'Done') return todo.done;
+        return true;
+      });
+
+      function toggleTodo(id) {
+        setTodos(current =>
+          current.map(todo => (todo.id === id ? { ...todo, done: !todo.done } : todo))
+        );
+      }
+
+      function clearCompleted() {
+        setTodos(current => current.filter(todo => !todo.done));
+      }
+
+      return (
+        <article className="card exercise-card" id="e5">
+          <div className="exercise-head">
+            <span className="exercise-tag">E5 · Object updates</span>
+            <h2>Complete and filter tasks</h2>
+          </div>
+          <p className="exercise-hint">Marking one item complete copies that object only, then the filter controls which rows render.</p>
+
+          <div className="demo-surface">
+            <div className="filter-bar" role="group" aria-label="Filter tasks by status">
+              {filters.map(option => (
+                <button
+                  key={option}
+                  type="button"
+                  className={`filter-button${filter === option ? ' is-active' : ''}`}
+                  aria-pressed={filter === option}
+                  onClick={() => setFilter(option)}
+                >
+                  {option}
+                </button>
+              ))}
+            </div>
+
+            <ul className="item-list">
+              {visibleTodos.map(todo => (
+                <li key={todo.id} className="item-row">
+                  <label className="checkbox-label">
+                    <input
+                      type="checkbox"
+                      checked={todo.done}
+                      onChange={() => toggleTodo(todo.id)}
+                      aria-label={`Mark ${todo.text} as complete`}
+                    />
+                    <span className={todo.done ? 'done-text' : ''}>{todo.text}</span>
+                  </label>
+                </li>
+              ))}
+            </ul>
+            {visibleTodos.length === 0 && <p className="exercise-hint" style={{marginTop:12}}>No tasks match this filter.</p>}
+
+            <div className="button-row" style={{marginTop:14}}>
+              <button type="button" className="btn" onClick={clearCompleted}>Clear completed</button>
+              <button type="button" className="btn" onClick={() => setTodos(starterTodos)}>Restore demo tasks</button>
+            </div>
+          </div>
+
+          <pre className="code-note"><code>setTodos(current =&gt;
+  current.map(todo =&gt;
+    todo.id === id ? &#123; ...todo, done: !todo.done &#125; : todo
+  )
+);</code></pre>
+        </article>
+      );
+    }
+
+    /* E6 — one object for several controlled fields */
+    function ProfileFormExercise() {
+      const [profile, setProfile] = useState({ name: '', email: '' });
+      const [message, setMessage] = useState('');
+      const [status, setStatus] = useState('');
+
+      function handleChange(event) {
+        const { name, value } = event.target;
+        setProfile(current => ({ ...current, [name]: value }));
+      }
+
+      function handleSubmit(event) {
+        event.preventDefault();
+        const name = profile.name.trim();
+        const email = profile.email.trim();
+        const isValidEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+        if (!name || !isValidEmail) {
+          setStatus('error');
+          setMessage('Please enter a name and a valid email address.');
+          return;
+        }
+
+        setStatus('success');
+        setMessage(`Saved ${name} (${email}).`);
+      }
+
+      return (
+        <article className="card exercise-card" id="e6">
+          <div className="exercise-head">
+            <span className="exercise-tag">E6 · Form objects</span>
+            <h2>Validate a controlled form</h2>
+          </div>
+          <p className="exercise-hint">One state object holds both fields; a computed property name updates the right key.</p>
+
+          <div className="demo-surface">
+            <form className="stacked-form" onSubmit={handleSubmit} noValidate>
+              <label className="field-label" htmlFor="profile-name">Name</label>
+              <input
+                id="profile-name"
+                name="name"
+                className="text-input"
+                type="text"
+                value={profile.name}
+                onChange={handleChange}
+                autoComplete="name"
+              />
+
+              <label className="field-label" htmlFor="profile-email" style={{marginTop:14}}>Email</label>
+              <input
+                id="profile-email"
+                name="email"
+                className="text-input"
+                type="email"
+                value={profile.email}
+                onChange={handleChange}
+                autoComplete="email"
+              />
+
+              <div className="button-row" style={{marginTop:16}}>
+                <button type="submit" className="btn">Save profile</button>
+                <button
+                  type="button"
+                  className="btn"
+                  onClick={() => { setProfile({ name: '', email: '' }); setMessage(''); setStatus(''); }}
+                >
+                  Clear
+                </button>
+              </div>
+            </form>
+
+            <p className={`form-message ${status}`} role="status" aria-live="polite">{message}</p>
+          </div>
+
+          <pre className="code-note"><code>const [profile, setProfile] = useState(&#123; name: '', email: '' &#125;);
+
+function handleChange(event) &#123;
+  const &#123; name, value &#125; = event.target;
+  setProfile(current =&gt; (&#123; ...current, [name]: value &#125;));
+&#125;</code></pre>
+        </article>
+      );
+    }
+
+    /* E7 — effect + localStorage */
+    const NOTE_KEY = 'week11-2-quick-note';
+
+    function NoteExercise() {
+      const [note, setNote] = useState(() => {
+        try {
+          return window.localStorage.getItem(NOTE_KEY) || '';
+        } catch {
+          return '';
+        }
+      });
+
+      useEffect(() => {
+        try {
+          window.localStorage.setItem(NOTE_KEY, note);
+        } catch {
+          /* Storage can be unavailable; the app still works in memory. */
+        }
+      }, [note]);
+
+      return (
+        <article className="card exercise-card" id="e7">
+          <div className="exercise-head">
+            <span className="exercise-tag">E7 · Effects</span>
+            <h2>Save a note in the browser</h2>
+          </div>
+          <p className="exercise-hint">The effect runs after the note changes. Reload the page and the text is still here.</p>
+
+          <div className="demo-surface">
+            <label className="field-label" htmlFor="quick-note">Quick note</label>
+            <textarea
+              id="quick-note"
+              className="text-input note-input"
+              value={note}
+              placeholder="Write something…"
+              onChange={event => setNote(event.target.value)}
+            />
+
+            <p className="save-status" aria-live="polite">
+              {note.trim() ? `Saved in this browser · ${note.length} characters` : 'Nothing saved yet.'}
+            </p>
+
+            <div className="button-row">
+              <button type="button" className="btn" onClick={() => setNote('')}>Clear note</button>
+            </div>
+          </div>
+
+          <pre className="code-note"><code>const [note, setNote] = useState(() =&gt;
+  localStorage.getItem('week11-2-quick-note') || ''
+);
+
+useEffect(() =&gt; &#123;
+  localStorage.setItem('week11-2-quick-note', note);
+&#125;, [note]);</code></pre>
+        </article>
+      );
+    }
+
+    function App() {
+      return (
+        <>
+          <CounterExercise />
+          <ControlledInputExercise />
+          <TaskListExercise />
+          <ToggleExercise />
+          <TodoFilterExercise />
+          <ProfileFormExercise />
+          <NoteExercise />
+        </>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+  </script>
+  <script src="../reveal.js"></script>
+  <script src="../dune.js" data-root="../" data-week="Week 11.2" defer></script>
+</body>
+</html>

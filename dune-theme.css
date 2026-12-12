@@ -625,7 +625,9 @@ button.ghost:hover {
 
 [class*="badge"],
 [class*="pill"],
-[class*="tag"],
+[class~="tag"],
+[class^="tag-"],
+[class*=" tag-"],
 [class*="chip"],
 [class*="status-pill"],
 [class*="exercise-badge"],
