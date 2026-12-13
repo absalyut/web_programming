@@ -11,6 +11,27 @@
   <link rel="stylesheet" href="./course-theme.css">
   <link rel="stylesheet" href="dune-theme.css">
 </head>
+  <!-- LIGHTHOUSE "BEFORE" START -->
+<script>
+  window.addEventListener('load', function () {
+    // Accessibility: low text contrast
+    document.querySelectorAll('.hero-sub, .stat span, .week-meta, .home-footer p')
+      .forEach(function (el) {
+        el.style.setProperty('color', '#4a4540', 'important');
+      });
+
+    // Accessibility: wrong heading order (looks the same on screen)
+    var heading = document.querySelector('#portfolio h3');
+    if (heading) heading.setAttribute('aria-level', '5');
+
+    // Performance: block the main thread briefly
+    setTimeout(function () {
+      var end = Date.now() + 120;   // bigger number = lower score
+      while (Date.now() < end) {}
+    }, 100);
+  });
+</script>
+<!-- LIGHTHOUSE "BEFORE" END -->
 <body class="course-index">
   <header class="hero" id="top">
     <nav class="home-nav" aria-label="Primary navigation">
