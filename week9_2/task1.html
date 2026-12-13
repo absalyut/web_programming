@@ -134,15 +134,15 @@
 
     <section aria-labelledby="evidence-title" id="evidence">
       <h2 id="evidence-title">Evidence</h2>
-      <div class="grid-2">
+      <div class="evidence-stack">
         <figure class="report-shot">
-          <img src="./images/report-before.webp" width="1600" height="1000" decoding="async"
-               alt="Lighthouse performance report before optimisation: score 89 with Total Blocking Time of 460 milliseconds">
+          <img src="./images/performance-before.jpg" width="2000" height="1295" decoding="async"
+               alt="Screenshot of the site with the Chrome DevTools Lighthouse panel open: mobile performance score 89, First Contentful Paint 1.0 seconds, Largest Contentful Paint 1.1 seconds, Total Blocking Time 460 milliseconds, Cumulative Layout Shift 0">
           <figcaption><strong>Before — 89.</strong> Long blocking time on a mobile profile.</figcaption>
         </figure>
         <figure class="report-shot">
-          <img src="./images/report-after.webp" width="1600" height="1000" decoding="async"
-               alt="Lighthouse performance report after optimisation: score 100 with zero blocking time">
+          <img src="./images/performance-after.jpg" width="2000" height="1295" decoding="async"
+               alt="Screenshot of the site with the Chrome DevTools Lighthouse panel open: desktop performance score 100, First Contentful Paint 0.3 seconds, Largest Contentful Paint 0.3 seconds, Total Blocking Time 0 milliseconds, Cumulative Layout Shift 0">
           <figcaption><strong>After — 100.</strong> Every metric inside the budget.</figcaption>
         </figure>
       </div>
@@ -244,6 +244,12 @@
 
     .report-shot figcaption strong {
       color: var(--gold);
+    }
+
+    .evidence-stack {
+      display: grid;
+      gap: 16px;
+      margin-top: 14px;
     }
 
     .budget-table {
