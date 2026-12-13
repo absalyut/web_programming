@@ -4,6 +4,12 @@
    status styles used by the JavaScript / API exercises.
    ========================================================================== */
 
+/* Author display rules on buttons/fieldsets beat the UA [hidden] rule, so make
+   the hidden attribute authoritative across every lesson page. */
+[hidden] {
+  display: none !important;
+}
+
 .skip-link {
   position: absolute;
   left: -9999px;

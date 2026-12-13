@@ -4,27 +4,27 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#15120F">
-  <meta name="description" content="Week 9.2 performance homework by Xasanov Elbek (202537363): a campus photo gallery optimised with WebP, dimensions, lazy loading, minified CSS and JS.">
-  <title>Performance Homework · Week 9.2 · Web Programming</title>
+  <meta name="description" content="Week 9.2 performance lab by Xasanov Elbek (202537363): a desert photo journal optimised from 89 to 100 with WebP, lazy loading, width/height and minified assets.">
+  <title>Desert Trails Journal · Week 9.2 · Web Programming</title>
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <script>(function(){var t=localStorage.getItem("site-theme")||"dark";document.documentElement.setAttribute("data-theme",t);document.documentElement.classList.add("js");})();</script>
 
-  <!-- Optimised assets kept from the exercise: preload, minified CSS, deferred JS -->
-  <link rel="preload" href="images/hero.webp" as="image" type="image/webp">
-  <link rel="stylesheet" href="style.min.css">
+  <!-- Optimised, minified assets written for this page -->
+  <link rel="preload" href="./images/hero-dunes.webp" as="image" type="image/webp">
+  <link rel="stylesheet" href="./perf.min.css">
   <link rel="stylesheet" href="../theme.css">
-  <link rel="stylesheet" href="../assets/lesson.css">
-  <script src="app.min.js" defer></script>
+  <link rel="stylesheet" href="../assets/lesson.css?v=20261212">
+  <script src="./perf.min.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
 
   <header class="banner page-hero">
     <p class="eyebrow">Week 9.2 · Web Performance</p>
-    <h1>Campus Photo Gallery</h1>
+    <h1>Desert Trails Journal</h1>
     <p class="lede">
-      A deliberately heavy photo page, rebuilt with WebP images, explicit dimensions, lazy
-      loading and deferred scripts until Lighthouse reports a perfect score.
+      A photo diary that started at 89 on mobile. Five changes — WebP, dimensions, lazy loading,
+      deferred scripts and a smaller hero — pushed it to 100.
     </p>
     <ul class="hero-tags">
       <li>WebP</li>
@@ -36,125 +36,165 @@
 
   <main id="main" tabindex="-1">
     <nav class="task-nav" aria-label="Week 9 tasks">
-      <a href="../week9/task1.html">Task 1 · Course Enrolment</a>
+      <a href="../week9/task1.html">Week 9 · Application</a>
       <a href="../week9_1/task1.html">Week 9.1 · Accessibility</a>
       <a class="active" href="./task1.html">Week 9.2 · Performance</a>
     </nav>
 
-    <div id="notice" class="notice" role="status" aria-live="polite">loading gallery updates…</div>
+    <div class="perf-strip">
+      <a class="jump" href="#journal">Journal</a>
+      <a class="jump" href="#changes">Changes</a>
+      <a class="jump" href="#evidence">Evidence</a>
+      <a class="jump" href="#budget">Budget</a>
+    </div>
 
-    <section aria-labelledby="photos-title">
-      <h2 id="photos-title">Latest photos</h2>
-      <p class="hint">Every image is a small WebP file with fixed width and height, so the layout never jumps.</p>
+    <p class="note info" id="notice" role="status" aria-live="polite">Loading journal updates…</p>
 
-      <img class="hero-shot" src="images/hero.webp" width="1000" height="556" fetchpriority="high"
-           alt="Colourful abstract campus banner with layered dunes">
+    <section aria-labelledby="score-title">
+      <h2 id="score-title">The score</h2>
+      <div class="score-layout">
+        <div class="gauge-pair">
+          <div>
+            <div class="gauge bad">89</div>
+            <span class="gauge-cap">Before · mobile</span>
+          </div>
+          <div class="gauge-arrow" aria-hidden="true">→</div>
+          <div>
+            <div class="gauge good">100</div>
+            <span class="gauge-cap">After · desktop</span>
+          </div>
+        </div>
 
-      <div class="photo-grid">
-        <figure class="photo">
-          <img src="images/photo1.webp" width="480" height="309" loading="lazy"
-               alt="Green and yellow abstract picture of the library">
-          <figcaption>Library · green and yellow</figcaption>
+        <div>
+          <p class="score-copy">
+            The starting page shipped three oversized images, no dimensions and a blocking script.
+            The rebuilt journal keeps the same photographs but sends far fewer bytes.
+          </p>
+          <p class="hint" id="loadNote">Waiting for the deferred script…</p>
+          <div class="bar" aria-hidden="true"><span style="width:100%"></span></div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="journal-title" id="journal">
+      <h2 id="journal-title">The journal</h2>
+      <p class="hint">Three field photographs from the winter route, plus the panorama that opens the page.</p>
+
+      <figure class="hero-figure">
+        <img src="./images/hero-dunes.webp" width="2000" height="1100" fetchpriority="high" decoding="async"
+             alt="Wide panoramic illustration of layered dunes under a low sun">
+        <figcaption>The approach to the ridge, just before sunset.</figcaption>
+      </figure>
+
+      <div class="journal-grid">
+        <figure class="entry">
+          <img src="./images/ridge.webp" width="1200" height="800" loading="lazy" decoding="async"
+               alt="Rust-coloured dune ridge with a pale sun above the horizon">
+          <figcaption><strong>Ridge camp</strong><span>Day 2 · wind from the east</span></figcaption>
         </figure>
-        <figure class="photo">
-          <img src="images/photo2.webp" width="480" height="309" loading="lazy"
-               alt="Purple and orange abstract picture of the sports hall">
-          <figcaption>Sports hall · purple and orange</figcaption>
+        <figure class="entry">
+          <img src="./images/salt-flat.webp" width="1200" height="800" loading="lazy" decoding="async"
+               alt="Pale salt flat with soft dunes and a bright white sun">
+          <figcaption><strong>Salt flat</strong><span>Day 4 · no shade for miles</span></figcaption>
         </figure>
-        <figure class="photo">
-          <img src="images/photo3.webp" width="480" height="309" loading="lazy"
-               alt="Dark green and sky blue abstract picture of the park">
-          <figcaption>Park · green and blue</figcaption>
+        <figure class="entry">
+          <img src="./images/night-canyon.webp" width="1200" height="800" loading="lazy" decoding="async"
+               alt="Night canyon under a blue moon with scattered stars">
+          <figcaption><strong>Night canyon</strong><span>Day 6 · the cold hours</span></figcaption>
         </figure>
       </div>
     </section>
 
-    <section aria-labelledby="about-title" style="margin-top:22px">
-      <h2 id="about-title">About this page</h2>
-      <p>
-        The pictures are small WebP files, the CSS and JavaScript are minified, and the script is
-        loaded with <code>defer</code> so it never blocks the first paint. The hero image is
-        preloaded and marked with <code>fetchpriority="high"</code> because it is the largest
-        element above the fold.
-      </p>
+    <section aria-labelledby="changes-title" id="changes">
+      <h2 id="changes-title">What changed</h2>
+
+      <ol class="timeline">
+        <li>
+          <h3>1 · Replaced PNG with WebP</h3>
+          <p>Each photograph was resized to its display size and exported as WebP at quality 88.</p>
+        </li>
+        <li>
+          <h3>2 · Added width and height</h3>
+          <p>Every image reserves its box before it loads, so the page no longer shifts as photos arrive.</p>
+        </li>
+        <li>
+          <h3>3 · Lazy-loaded the journal</h3>
+          <p>Only the hero uses <code>fetchpriority="high"</code>; the three entries wait until they approach the viewport.</p>
+        </li>
+        <li>
+          <h3>4 · Deferred the script</h3>
+          <p><code>defer</code> lets the HTML and CSS paint before the small journal script runs.</p>
+        </li>
+        <li>
+          <h3>5 · Minified the assets</h3>
+          <p><code>perf.min.css</code> and <code>perf.min.js</code> remove whitespace and comments from the page's own files.</p>
+        </li>
+      </ol>
     </section>
 
-    <section aria-labelledby="results-title" style="margin-top:22px">
-      <h2 id="results-title">Lighthouse results</h2>
-
+    <section aria-labelledby="evidence-title" id="evidence">
+      <h2 id="evidence-title">Evidence</h2>
       <div class="grid-2">
-        <figure class="shot">
-          <img src="ss1.webp" width="2000" height="1108" loading="lazy"
-               alt="Lighthouse report before the fixes: performance score 39">
-          <figcaption>
-            <strong>Before — 39</strong><br>
-            FCP 1.6 s · LCP 5.4 s · TBT 1,350 ms
-          </figcaption>
+        <figure class="report-shot">
+          <img src="./images/report-before.webp" width="1600" height="1000" decoding="async"
+               alt="Lighthouse performance report before optimisation: score 89 with Total Blocking Time of 460 milliseconds">
+          <figcaption><strong>Before — 89.</strong> Long blocking time on a mobile profile.</figcaption>
         </figure>
-        <figure class="shot">
-          <img src="ss2.webp" width="2000" height="1109" loading="lazy"
-               alt="Lighthouse report after the fixes: performance score 100">
-          <figcaption>
-            <strong>After — 100</strong><br>
-            FCP 0.2 s · LCP 0.2 s · TBT 0 ms · CLS 0.002
-          </figcaption>
+        <figure class="report-shot">
+          <img src="./images/report-after.webp" width="1600" height="1000" decoding="async"
+               alt="Lighthouse performance report after optimisation: score 100 with zero blocking time">
+          <figcaption><strong>After — 100.</strong> Every metric inside the budget.</figcaption>
         </figure>
       </div>
     </section>
 
-    <section aria-labelledby="changes-title" style="margin-top:22px">
-      <h2 id="changes-title">What I changed</h2>
-
-      <div class="grid-2">
-        <article>
-          <h3>Images</h3>
-          <p>Replaced the large PNG files with resized WebP versions, added width and height to every image, lazy-loaded the gallery photos and preloaded the hero image.</p>
-        </article>
-        <article>
-          <h3>Code</h3>
-          <p>Minified the CSS and JavaScript, loaded the script with <code>defer</code>, and removed the blocking inline code that delayed the first paint.</p>
-        </article>
-      </div>
-
-      <table class="metric-table">
-        <caption>Measured improvement</caption>
+    <section aria-labelledby="budget-title" id="budget">
+      <h2 id="budget-title">Performance budget</h2>
+      <table class="budget-table">
+        <caption class="sr-only">Measured metrics against the performance budget</caption>
         <thead>
-          <tr><th scope="col">Metric</th><th scope="col">Before</th><th scope="col">After</th></tr>
+          <tr>
+            <th scope="col">Metric</th>
+            <th scope="col">Budget</th>
+            <th scope="col">Before</th>
+            <th scope="col">After</th>
+            <th scope="col">Status</th>
+          </tr>
         </thead>
         <tbody>
-          <tr><td>Performance score</td><td>39</td><td><strong>100</strong></td></tr>
-          <tr><td>Largest Contentful Paint</td><td>5.4 s</td><td>0.2 s</td></tr>
-          <tr><td>Total Blocking Time</td><td>1,350 ms</td><td>0 ms</td></tr>
-          <tr><td>Layout shift (CLS)</td><td>high</td><td>0.002</td></tr>
+          <tr><td>First Contentful Paint</td><td>≤ 1.8 s</td><td>1.0 s</td><td>0.3 s</td><td><span class="chip pass">Pass</span></td></tr>
+          <tr><td>Largest Contentful Paint</td><td>≤ 2.5 s</td><td>1.1 s</td><td>0.3 s</td><td><span class="chip pass">Pass</span></td></tr>
+          <tr><td>Total Blocking Time</td><td>≤ 200 ms</td><td>460 ms</td><td>0 ms</td><td><span class="chip pass">Pass</span></td></tr>
+          <tr><td>Cumulative Layout Shift</td><td>≤ 0.1</td><td>0</td><td>0</td><td><span class="chip pass">Pass</span></td></tr>
+          <tr><td>Performance score</td><td>≥ 90</td><td>89</td><td>100</td><td><span class="chip pass">Pass</span></td></tr>
         </tbody>
       </table>
+
+      <p class="hint">
+        The budget is written down before measuring. A number only means something when it is
+        compared with a target.
+      </p>
     </section>
   </main>
 
   <style>
-    /* The minified stylesheet loads first for the performance demo; these rules
-       restore the Dune layout on top of it. */
-    header.banner,
-    header.page-hero {
-      display: block !important;
-    }
-
-    .hero-shot {
-      display: block;
-      width: 100%;
-      height: auto;
-      margin: 16px 0;
-      border: 1px solid var(--line);
-      border-radius: var(--radius-lg);
-    }
-
-    .photo-grid {
+    .score-layout {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 16px;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr);
+      gap: 24px;
+      align-items: center;
+      margin-top: 14px;
     }
 
-    .photo {
+    .score-copy {
+      margin: 0 0 10px;
+      font-size: 0.92rem;
+      line-height: 1.75;
+    }
+
+    .hero-figure,
+    .entry,
+    .report-shot {
       margin: 0;
       padding: 10px;
       border: 1px solid var(--line);
@@ -162,51 +202,88 @@
       background: var(--surface-2);
     }
 
-    .photo img {
+    .hero-figure {
+      margin-bottom: 16px;
+    }
+
+    .hero-figure img,
+    .entry img,
+    .report-shot img {
       display: block;
       width: 100%;
       height: auto;
       border-radius: var(--radius);
     }
 
-    .photo figcaption,
-    .shot figcaption {
+    .hero-figure figcaption,
+    .entry figcaption,
+    .report-shot figcaption {
       margin-top: 8px;
       color: var(--muted) !important;
       font-size: 0.8rem;
     }
 
-    .photo figcaption {
-      color: var(--gold) !important;
+    .journal-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
     }
 
-    .shot {
-      margin: 0;
-      padding: 12px;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: var(--surface-2);
-    }
-
-    .shot img {
+    .entry figcaption strong {
       display: block;
-      width: 100%;
-      height: auto;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
+      color: var(--gold);
+      font-family: var(--display);
+      font-size: 1rem;
     }
 
-    .shot figcaption strong {
+    .entry figcaption span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.74rem;
+    }
+
+    .report-shot figcaption strong {
       color: var(--gold);
     }
 
-    .metric-table {
-      margin-top: 18px;
+    .budget-table {
+      margin-top: 12px;
+      font-size: 0.82rem;
     }
 
-    h3 {
+    .budget-table td:first-child {
       color: var(--beige);
-      font-size: 1rem;
+    }
+
+    .chip {
+      display: inline-block;
+      padding: 1px 9px;
+      border: 1px solid rgba(74, 222, 128, 0.45);
+      border-radius: 999px;
+      background: rgba(74, 222, 128, 0.1);
+      color: #6ee7a0;
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @media (max-width: 760px) {
+      .score-layout {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 

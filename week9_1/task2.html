@@ -4,129 +4,212 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#15120F">
-  <meta name="description" content="Week 9.1 accessibility fix by Xasanov Elbek (202537363): replacing a clickable div with a real button, adding a focus ring and labelling an icon-only close button.">
-  <title>Div → Button · Week 9.1 · Web Programming</title>
+  <meta name="description" content="Week 9.1 semantic media controls by Xasanov Elbek (202537363): real buttons with aria-label and aria-pressed, a live focus trail, and a legacy div comparison.">
+  <title>Media Controls · Week 9.1 · Web Programming</title>
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <script>(function(){var t=localStorage.getItem("site-theme")||"dark";document.documentElement.setAttribute("data-theme",t);document.documentElement.classList.add("js");})();</script>
   <link rel="stylesheet" href="../theme.css">
-  <link rel="stylesheet" href="../assets/lesson.css">
+  <link rel="stylesheet" href="../assets/lesson.css?v=20261212">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
 
   <header class="banner page-hero">
     <p class="eyebrow">Week 9.1 · Accessible Interfaces</p>
-    <h1>From Div to Button</h1>
+    <h1>Semantic Media Controls</h1>
     <p class="lede">
-      A <code>div</code> can look like a button, but it cannot be focused, activated with the
-      keyboard or announced as a control. This page shows the fix.
+      A player toolbar made of real buttons: each one has a name, a pressed state and a visible
+      focus ring. The legacy row underneath shows what happens when controls are plain divs.
     </p>
     <ul class="hero-tags">
-      <li>semantic HTML</li>
+      <li>&lt;button&gt;</li>
+      <li>aria-pressed</li>
       <li>focus-visible</li>
-      <li>aria-label</li>
-      <li>keyboard first</li>
+      <li>focus trail</li>
     </ul>
   </header>
 
   <main id="main" tabindex="-1">
     <nav class="task-nav" aria-label="Week 9.1 tasks">
-      <a href="./task1.html">Task 1 · Campus Events</a>
-      <a class="active" href="./task2.html">Task 2 · Div → Button</a>
+      <a href="./task1.html">Task 1 · Museum Guide</a>
+      <a class="active" href="./task2.html">Task 2 · Media Controls</a>
       <a href="./task3.html">Task 3 · Alt Text</a>
-      <a href="./task4.html">Task 4 · Lighthouse Fix</a>
+      <a href="./task4.html">Task 4 · Newsletter Audit</a>
     </nav>
 
     <div class="split">
-      <section aria-labelledby="demo-title">
-        <h2 id="demo-title">Try it with the keyboard</h2>
-        <p class="hint">Press <kbd>Tab</kbd> to reach each control, then <kbd>Enter</kbd> or <kbd>Space</kbd> to activate it.</p>
+      <section aria-labelledby="modern-title">
+        <h2 id="modern-title">Modern controls</h2>
+        <p class="hint">Press <kbd>Tab</kbd> to walk the toolbar, then <kbd>Enter</kbd> or <kbd>Space</kbd>.</p>
 
-        <div class="demo">
-          <button type="button" class="demo-submit" id="submitBtn">Submit form</button>
-          <button type="button" class="demo-close" id="closeBtn" aria-label="Close dialog">✕</button>
+        <div class="control-bar" role="toolbar" aria-label="Audio player controls">
+          <button type="button" class="icon-control" id="playBtn" aria-pressed="false" aria-label="Play">
+            <span class="icon" aria-hidden="true">▶</span>
+          </button>
+          <button type="button" class="icon-control" id="muteBtn" aria-pressed="false" aria-label="Mute">
+            <span class="icon" aria-hidden="true">♪</span>
+          </button>
+          <button type="button" class="icon-control" id="likeBtn" aria-pressed="false" aria-label="Add to favourites">
+            <span class="icon" aria-hidden="true">☆</span>
+          </button>
+          <button type="button" class="text-control" id="closeBtn">Close player</button>
         </div>
 
         <p class="note info" id="result" role="status" aria-live="polite">Nothing activated yet.</p>
+
+        <h3 class="sub-title">Focus trail</h3>
+        <p class="hint">This list records the last four controls that received keyboard focus.</p>
+        <ol class="focus-trail" id="focusTrail" aria-live="polite">
+          <li class="empty">No control focused yet.</li>
+        </ol>
+
+        <h3 class="sub-title">Legacy row (deliberately broken)</h3>
+        <div class="legacy-bar" id="legacyBar">
+          <div class="legacy-control" data-action="play">▶</div>
+          <div class="legacy-control" data-action="mute">♪</div>
+          <div class="legacy-control" data-action="like">☆</div>
+          <div class="legacy-control" data-action="close">✕</div>
+        </div>
+        <p class="hint">
+          These divs respond to a mouse click, but <kbd>Tab</kbd> skips them and a screen reader
+          announces nothing. That is exactly why the real toolbar above uses <code>&lt;button&gt;</code>.
+        </p>
       </section>
 
-      <aside aria-labelledby="fix-title">
-        <h2 id="fix-title">What was fixed</h2>
+      <aside aria-labelledby="fixes-title">
+        <h2 id="fixes-title">What changed</h2>
+
         <ul class="fix-points">
           <li>
-            <strong>The clickable div became a button.</strong>
-            It now receives focus, works with Enter and Space, and is announced correctly.
+            <strong>Divs became buttons.</strong> Each control is focusable, activates with Enter
+            and Space, and is announced as a button.
           </li>
           <li>
-            <strong>A visible focus ring was added.</strong>
-            <code>:focus-visible</code> draws a clear outline only for keyboard users.
+            <strong>Icon-only buttons got names.</strong> <code>aria-label="Play"</code> replaces a
+            silent triangle.
           </li>
           <li>
-            <strong>The icon-only close button got a label.</strong>
-            <code>aria-label="Close dialog"</code> replaces an unreadable “✕”.
+            <strong>Toggle state is announced.</strong> <code>aria-pressed</code> tells the user
+            whether play, mute and favourite are on or off.
+          </li>
+          <li>
+            <strong>Focus is visible.</strong> <code>:focus-visible</code> draws a gold ring only
+            for keyboard users.
+          </li>
+          <li>
+            <strong>The toolbar has a role and a name.</strong> <code>role="toolbar"</code> groups
+            the controls for assistive technology.
           </li>
         </ul>
+
+        <details class="code-details">
+          <summary>Before and after</summary>
+          <div class="code-pair">
+            <p class="code-label">Before</p>
+            <pre><code>&lt;div class="ctrl" onclick="play()"&gt;▶&lt;/div&gt;
+&lt;div class="ctrl" onclick="close()"&gt;✕&lt;/div&gt;</code></pre>
+            <p class="code-label">After</p>
+            <pre><code>&lt;div role="toolbar" aria-label="Audio player"&gt;
+  &lt;button type="button" aria-label="Play"
+          aria-pressed="false"&gt;▶&lt;/button&gt;
+  &lt;button type="button"&gt;Close player&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </details>
       </aside>
     </div>
-
-    <section aria-labelledby="code-title" style="margin-top:20px">
-      <h2 id="code-title">Before and after</h2>
-      <div class="grid-2">
-        <article>
-          <h3>Before</h3>
-          <pre><code>&lt;div class="btn" onclick="submitForm()"&gt;
-  Submit form
-&lt;/div&gt;
-
-&lt;span class="close" onclick="close()"&gt;✕&lt;/span&gt;</code></pre>
-          <p>Not focusable, no keyboard activation, no accessible name.</p>
-        </article>
-        <article>
-          <h3>After</h3>
-          <pre><code>&lt;button type="button"
-        class="btn"
-        onclick="submitForm()"&gt;
-  Submit form
-&lt;/button&gt;
-
-&lt;button type="button"
-        aria-label="Close dialog"&gt;✕&lt;/button&gt;</code></pre>
-          <p>Focusable, keyboard operable and announced with a meaningful name.</p>
-        </article>
-      </div>
-    </section>
   </main>
 
   <style>
-    .demo {
+    .control-bar,
+    .legacy-bar {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      gap: 14px;
-      margin: 18px 0;
-      padding: 20px;
+      gap: 10px;
+      margin: 16px 0;
+      padding: 14px;
       border: 1px solid var(--line);
-      border-radius: var(--radius);
+      border-radius: var(--radius-lg);
       background: var(--surface-2);
     }
 
-    .demo-submit {
-      background: linear-gradient(135deg, #a95c26, var(--spice)) !important;
-    }
-
-    .demo-close {
-      width: 42px;
-      height: 42px;
+    .icon-control {
+      width: 48px;
+      height: 48px;
       padding: 0 !important;
       border-radius: 50% !important;
-      background: #7a2f1c !important;
-      border-color: #a95c26 !important;
-      font-size: 1rem !important;
+      font-size: 1.15rem !important;
+      line-height: 1;
+    }
+
+    .icon-control[aria-pressed="true"] {
+      background: linear-gradient(135deg, var(--spice), var(--gold)) !important;
+      border-color: var(--gold) !important;
+      color: #15120F !important;
+    }
+
+    .text-control {
+      margin-left: auto;
+    }
+
+    .legacy-control {
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      border: 1px dashed rgba(200, 117, 50, 0.6);
+      border-radius: 50%;
+      background: rgba(200, 117, 50, 0.08);
+      color: var(--muted);
+      font-size: 1rem;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .legacy-control:hover {
+      border-color: var(--spice);
+      color: var(--beige);
+    }
+
+    .sub-title {
+      margin: 24px 0 4px;
+      color: var(--gold);
+      font-family: var(--display);
+      font-size: 1.15rem;
+    }
+
+    .focus-trail {
+      min-height: 60px;
+      margin: 8px 0 0;
+      padding: 10px 12px 10px 30px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(11, 9, 7, 0.35);
+      font-size: 0.82rem;
+      line-height: 1.8;
+    }
+
+    .focus-trail .empty {
+      padding: 0;
+      border: 0;
+      color: var(--muted);
+      list-style: none;
+      text-align: left;
+    }
+
+    .focus-trail li:not(.empty) {
+      color: var(--beige);
+    }
+
+    .focus-trail strong {
+      color: var(--gold);
     }
 
     .fix-points {
-      margin: 10px 0 0;
+      margin: 10px 0 18px;
       padding-left: 20px;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       line-height: 1.8;
     }
 
@@ -138,21 +221,109 @@
       color: var(--gold);
     }
 
-    h3 {
-      color: var(--beige);
-      font-size: 1rem;
+    .code-details {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(11, 9, 7, 0.3);
+      padding: 10px 14px;
+    }
+
+    .code-details summary {
+      cursor: pointer;
+      color: var(--sand);
+      font-size: 0.82rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .code-label {
+      margin: 12px 0 4px;
+      color: var(--muted) !important;
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .code-pair pre {
+      margin: 0;
+    }
+
+    .code-pair pre + .code-label {
+      margin-top: 14px;
     }
   </style>
 
   <script>
     const result = document.getElementById('result');
+    const trail = document.getElementById('focusTrail');
+    const trailEntries = [];
 
-    document.getElementById('submitBtn').addEventListener('click', function () {
-      result.textContent = 'Form submitted — activated with a mouse, Enter or Space.';
+    function announce(message) {
+      result.textContent = message;
+    }
+
+    const playBtn = document.getElementById('playBtn');
+    const muteBtn = document.getElementById('muteBtn');
+    const likeBtn = document.getElementById('likeBtn');
+
+    playBtn.addEventListener('click', function () {
+      const pressed = playBtn.getAttribute('aria-pressed') === 'true';
+      playBtn.setAttribute('aria-pressed', String(!pressed));
+      playBtn.setAttribute('aria-label', pressed ? 'Play' : 'Pause');
+      playBtn.querySelector('.icon').textContent = pressed ? '▶' : '❚❚';
+      announce(pressed ? 'Playback paused.' : 'Playback started.');
+    });
+
+    muteBtn.addEventListener('click', function () {
+      const pressed = muteBtn.getAttribute('aria-pressed') === 'true';
+      muteBtn.setAttribute('aria-pressed', String(!pressed));
+      muteBtn.setAttribute('aria-label', pressed ? 'Mute' : 'Unmute');
+      muteBtn.querySelector('.icon').textContent = pressed ? '♪' : '×';
+      announce(pressed ? 'Sound on.' : 'Sound muted.');
+    });
+
+    likeBtn.addEventListener('click', function () {
+      const pressed = likeBtn.getAttribute('aria-pressed') === 'true';
+      likeBtn.setAttribute('aria-pressed', String(!pressed));
+      likeBtn.setAttribute('aria-label', pressed ? 'Add to favourites' : 'Remove from favourites');
+      likeBtn.querySelector('.icon').textContent = pressed ? '☆' : '★';
+      announce(pressed ? 'Removed from favourites.' : 'Added to favourites.');
     });
 
     document.getElementById('closeBtn').addEventListener('click', function () {
-      result.textContent = 'Dialog closed — the button has an accessible name and keyboard focus.';
+      announce('Player closed. On a real page this would return focus to the trigger.');
+    });
+
+    // Record the last four focused buttons, newest first.
+    document.addEventListener('focusin', function (event) {
+      const el = event.target;
+      if (!(el instanceof HTMLButtonElement)) return;
+
+      const label = el.getAttribute('aria-label') || el.textContent.trim() || el.tagName.toLowerCase();
+      const pressed = el.hasAttribute('aria-pressed')
+        ? ' · pressed=' + el.getAttribute('aria-pressed')
+        : '';
+
+      trailEntries.unshift({ label: label, pressed: pressed });
+      trailEntries.splice(4);
+
+      trail.textContent = '';
+      trailEntries.forEach(function (entry) {
+        const li = document.createElement('li');
+        const strong = document.createElement('strong');
+        strong.textContent = entry.label;
+        li.appendChild(strong);
+        li.appendChild(document.createTextNode(entry.pressed));
+        trail.appendChild(li);
+      });
+    });
+
+    // The legacy row only works with a mouse.
+    document.querySelectorAll('.legacy-control').forEach(function (control) {
+      control.addEventListener('click', function () {
+        announce('Legacy “' + control.dataset.action + '” clicked with a mouse. ' +
+          'Keyboard users cannot reach it.');
+      });
     });
   </script>
 
