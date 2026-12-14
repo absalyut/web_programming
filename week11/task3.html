@@ -4,311 +4,562 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#15120F">
-  <meta name="description" content="Web Programming course task by Xasanov Elbek (202537363), Gachon University.">
-  <title>Week 11 · Task 3: ProductCard Code Challenge</title>
+  <meta name="description" content="Week 11 ProductCard challenge by Xasanov Elbek (202537363): props, Korean won formatting, star ratings, conditional stock badges and an interactive gear catalogue.">
+  <title>Gear Depot · Week 11 · Web Programming</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <script>(function(){var t=localStorage.getItem("site-theme")||"dark";document.documentElement.setAttribute("data-theme",t);document.documentElement.classList.add("js");})();</script>
   <link rel="stylesheet" href="../theme.css">
-  <style>
-    .task-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 24px; }
-    .task-nav a {
-      display: inline-block; padding: 6px 14px; border-radius: 999px;
-      font-size: 0.88rem; font-weight: 600; text-decoration: none;
-      background: var(--surface); border: 1px solid var(--border); color: var(--text);
-      transition: all .2s;
-    }
-    .task-nav a:hover, .task-nav a.active {
-      background: var(--primary); color: #fff; border-color: var(--primary);
-    }
-
-    /* Product card styling */
-    .product-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 18px;
-      margin: 20px 0;
-    }
-    .product-card {
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      position: relative;
-      transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s, opacity 0.25s;
-      box-shadow: 0 4px 14px rgba(15, 27, 61, 0.04);
-    }
-    .product-card:hover {
-      transform: translateY(-5px);
-      box-shadow: var(--shadow);
-      border-color: var(--primary);
-    }
-    .product-card.sold-out {
-      opacity: 0.65;
-      background: #fafafa;
-    }
-    .product-card h3 {
-      margin: 0 0 8px;
-      font-size: 1.2rem;
-      color: #0f172a;
-    }
-    .product-price {
-      font-size: 1.35rem;
-      font-weight: 800;
-      color: var(--gold);
-      margin: 4px 0 10px;
-    }
-    .product-rating {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      margin-bottom: 14px;
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
-    .stars-icon {
-      color: #f59e0b;
-      letter-spacing: 2px;
-      font-size: 1.05rem;
-    }
-    .stock-badge {
-      display: inline-block;
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 0.82rem;
-      align-self: flex-start;
-    }
-    .stock-badge.in-stock {
-      background: #dcfce7;
-      color: #166534;
-      border: 1px solid #86efac;
-    }
-    .stock-badge.out-of-stock {
-      background: #fee2e2;
-      color: #991b1b;
-      border: 1px solid #fca5a5;
-    }
-
-    .toggle-stock-btn {
-      margin-top: 12px;
-      background: var(--surface-2);
-      border: 1px solid var(--line);
-      padding: 6px 12px;
-      border-radius: 8px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-      color: var(--beige);
-      transition: all 0.2s;
-    }
-    .toggle-stock-btn:hover {
-      background: var(--surface-3);
-      color: var(--gold);
-    }
-
-    .filter-pills {
-      display: flex; gap: 8px; flex-wrap: wrap; margin: 16px 0;
-    }
-    .filter-btn {
-      background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px;
-      padding: 6px 14px; font-size: 0.88rem; font-weight: 600; cursor: pointer;
-      color: var(--muted); transition: all 0.2s;
-    }
-    .filter-btn.active {
-      background: var(--spice); color: #fff8e9; border-color: var(--gold);
-    }
-  </style>
-
-  <!-- React 18 & Babel Standalone -->
+  <link rel="stylesheet" href="../assets/lesson.css?v=20261212">
   <script crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
   <script crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.24.7/babel.min.js"></script>
 </head>
 <body>
-  <a class="skip-link" href="#main">skip to main content</a>
-  <header>
-    <strong>Elbek</strong> <span style="margin-left:10px;font-size:.9rem;opacity:.85">Week 11 · Task 3 · <a href="../" style="color:#fff">All tasks</a></span>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="banner page-hero">
+    <p class="eyebrow">Week 11 · Code Challenge</p>
+    <h1>Gear Depot</h1>
+    <p class="lede">
+      The <code>ProductCard</code> challenge with a desert-survey inventory: won prices, star
+      ratings, stock badges that change on click and a filter that keeps the grid honest.
+    </p>
+    <ul class="hero-tags">
+      <li>typed props</li>
+      <li>won formatting</li>
+      <li>conditional badge</li>
+      <li>state updates</li>
+    </ul>
   </header>
 
   <main id="main" tabindex="-1">
-    <section class="banner" style="margin:-30px -18px 20px;border-radius:0 0 22px 22px">
-      <h1>Code Challenge: ProductCard</h1>
-      <p>Week 11 Friday Lecture Slide 19 &amp; Code Challenge Implementation</p>
-    </section>
-
-    <!-- Navigation -->
-    <nav class="task-nav" aria-label="Week 11 Tasks">
-      <a href="./task1.html">Task 1: Student Directory (11-A)</a>
-      <a href="./task2.html">Task 2: Study Guide Exercises</a>
-      <a class="active" href="./task3.html">Task 3: ProductCard Challenge</a>
-      <a href="./task4.html">Task 4: Portfolio Gallery</a>
-      <a href="./task5.html">Task 5: Course Catalog &amp; Grades</a>
-      <a href="../week11_2/index.html">Week 11.2 · State &amp; Events</a>
+    <nav class="task-nav" aria-label="Week 11 tasks">
+      <a href="./task1.html">Task 1 · Cohort Roster</a>
+      <a href="./task2.html">Task 2 · Guide Exercises</a>
+      <a class="active" href="./task3.html" aria-current="page">Task 3 · ProductCard</a>
+      <a href="./task4.html">Task 4 · Project Gallery</a>
+      <a href="./task5.html">Task 5 · Course Board</a>
+      <a href="../week11_2/index.html">11.2 · State &amp; Events</a>
     </nav>
 
-    <!-- Requirements Card -->
-    <article class="card">
-      <h2>Challenge Specifications</h2>
-      <p>Build a <code>ProductCard</code> component that accepts: <code>name</code> (string), <code>price</code> (number in KRW), <code>rating</code> (0 to 5 stars), and <code>inStock</code> (boolean).</p>
-      <ul style="padding-left:22px;line-height:1.7;margin:10px 0">
-        <li><strong>Bonus 1:</strong> Display rating formatted as <code>rating / 5 stars</code> alongside visual star icons (<code>★★★★½</code>).</li>
-        <li><strong>Bonus 2:</strong> Conditionally display <strong>"In Stock"</strong> (green) or <strong>"Out of Stock"</strong> (red badge) and apply sold-out opacity dimming to unavailable products.</li>
-        <li><strong>Korean Won Price:</strong> Formatted with thousands separators using <code>price.toLocaleString('ko-KR') + '원'</code>.</li>
-      </ul>
-    </article>
-
-    <!-- REACT ROOT -->
-    <article class="card">
-      <h2>Interactive Product Catalog</h2>
-      <p style="color:var(--muted);font-size:0.9rem">Test real-time React state: filter products, or click <em>"Toggle Stock Status"</em> on any card to watch React conditionally re-render the badges and opacity.</p>
-      
-      <div id="root">
-        <div style="padding:20px;text-align:center;color:#64748b">Loading ProductCard demo...</div>
+    <section class="brief" aria-labelledby="brief-title">
+      <div>
+        <p class="brief-kicker">Challenge brief</p>
+        <h2 id="brief-title">Four required props, two bonuses</h2>
       </div>
-    </article>
+      <ul class="brief-list">
+        <li><code>name</code> — item title</li>
+        <li><code>price</code> — number in Korean won</li>
+        <li><code>rating</code> — 0 to 5</li>
+        <li><code>inStock</code> — boolean</li>
+        <li><em>Bonus</em> — star string and a readable rating</li>
+        <li><em>Bonus</em> — live stock badge and dimmed sold-out card</li>
+      </ul>
+    </section>
 
-    <!-- Code Explanation -->
-    <article class="card">
-      <h2>Source Code Implementation</h2>
-      <pre style="background:#0f1b3d;color:#e2e8f0;padding:16px;border-radius:10px;font-family:ui-monospace,Consolas,monospace;font-size:0.85rem;overflow-x:auto"><code>// ProductCard.jsx
-function ProductCard({ name, price, rating, inStock, onToggleStock }) {
-  // Bonus 1: Calculate star icons based on rating
+    <section class="catalogue" aria-labelledby="catalogue-title">
+      <h2 id="catalogue-title">Depot inventory</h2>
+      <p class="section-note">Every card is the same component with different props.</p>
+      <div id="root">
+        <p class="loading">Loading the gear catalogue…</p>
+      </div>
+    </section>
+
+    <section class="source-section" aria-labelledby="source-title">
+      <h2 id="source-title">Source</h2>
+
+      <details class="source-file" open>
+        <summary><code>src/ProductCard.jsx</code></summary>
+        <pre><code>const won = new Intl.NumberFormat('ko-KR');
+
+function ProductCard({ name, price, rating, inStock, onToggle }) {
   const filled = Math.round(rating);
   const stars = '★'.repeat(filled) + '☆'.repeat(5 - filled);
 
   return (
-    &lt;div className={inStock ? 'product-card' : 'product-card sold-out'}&gt;
-      &lt;h3&gt;{name}&lt;/h3&gt;
-      &lt;p className="product-price"&gt;{price.toLocaleString('ko-KR')}원&lt;/p&gt;
-
-      &lt;div className="product-rating"&gt;
-        &lt;span className="stars-icon"&gt;{stars}&lt;/span&gt;
-        &lt;span&gt;{rating} / 5 stars&lt;/span&gt;
+    &lt;article className={'gear-card' + (inStock ? '' : ' is-out')}&gt;
+      &lt;div className="gear-card-top"&gt;
+        &lt;span className={'gear-stock ' + (inStock ? 'is-in' : 'is-out')}&gt;
+          {inStock ? 'In stock' : 'Out of stock'}
+        &lt;/span&gt;
+        &lt;span className="gear-rating" aria-label={rating + ' out of 5'}&gt;
+          &lt;span aria-hidden="true"&gt;{stars}&lt;/span&gt; {rating.toFixed(1)}
+        &lt;/span&gt;
       &lt;/div&gt;
 
-      {/* Bonus 2: Conditional Stock Badge */}
-      &lt;span className={inStock ? 'stock-badge in-stock' : 'stock-badge out-of-stock'}&gt;
-        {inStock ? '✓ In Stock' : '✕ Out of Stock'}
-      &lt;/span&gt;
+      &lt;h3&gt;{name}&lt;/h3&gt;
+      &lt;p className="gear-price"&gt;{won.format(price)}원&lt;/p&gt;
 
-      &lt;button className="toggle-stock-btn" onClick={onToggleStock}&gt;
-        Toggle Stock Status
+      &lt;button type="button" onClick={onToggle}&gt;
+        {inStock ? 'Mark as unavailable' : 'Return to stock'}
       &lt;/button&gt;
+    &lt;/article&gt;
+  );
+}
+
+export default ProductCard;</code></pre>
+      </details>
+
+      <details class="source-file">
+        <summary><code>src/App.jsx</code></summary>
+        <pre><code>const INITIAL_GEAR = [
+  { id: 'lantern', name: 'Solar lantern', price: 68000, rating: 4.6, inStock: true },
+  { id: 'goggles', name: 'Sand goggles', price: 42000, rating: 4.2, inStock: false },
+  { id: 'compass', name: 'Compass &amp; clinometer', price: 154000, rating: 4.9, inStock: true },
+  { id: 'flask', name: 'Filter water flask', price: 39000, rating: 4.4, inStock: true },
+  { id: 'notebook', name: 'Windproof field notebook', price: 15000, rating: 3.8, inStock: false },
+  { id: 'radio', name: 'Two-way field radio', price: 210000, rating: 4.7, inStock: true }
+];
+
+function App() {
+  const [gear, setGear] = useState(INITIAL_GEAR);
+  const [view, setView] = useState('all');
+  const [order, setOrder] = useState('name');
+
+  const shown = gear
+    .filter((item) =&gt; {
+      if (view === 'available') return item.inStock;
+      if (view === 'missing') return !item.inStock;
+      return true;
+    })
+    .sort((a, b) =&gt; {
+      if (order === 'price-low') return a.price - b.price;
+      if (order === 'price-high') return b.price - a.price;
+      if (order === 'rating') return b.rating - a.rating;
+      return a.name.localeCompare(b.name);
+    });
+
+  return (
+    &lt;div className="depot"&gt;
+      &lt;div className="depot-toolbar"&gt;
+        &lt;div className="depot-tabs" role="group" aria-label="Filter by availability"&gt;
+          {['all', 'available', 'missing'].map((key) =&gt; (
+            &lt;button
+              key={key}
+              type="button"
+              className={view === key ? 'is-active' : ''}
+              aria-pressed={view === key}
+              onClick={() =&gt; setView(key)}
+            &gt;
+              {key === 'all' ? 'All gear' : key === 'available' ? 'Available' : 'Out of stock'}
+            &lt;/button&gt;
+          ))}
+        &lt;/div&gt;
+        &lt;label className="depot-order"&gt;
+          Order by
+          &lt;select value={order} onChange={(event) =&gt; setOrder(event.target.value)}&gt;
+            &lt;option value="name"&gt;Name&lt;/option&gt;
+            &lt;option value="price-low"&gt;Price, low first&lt;/option&gt;
+            &lt;option value="price-high"&gt;Price, high first&lt;/option&gt;
+            &lt;option value="rating"&gt;Rating&lt;/option&gt;
+          &lt;/select&gt;
+        &lt;/label&gt;
+        &lt;output aria-live="polite"&gt;{shown.length} item{shown.length === 1 ? '' : 's'}&lt;/output&gt;
+      &lt;/div&gt;
+
+      &lt;div className="gear-grid"&gt;
+        {shown.map((item) =&gt; (
+          &lt;ProductCard
+            key={item.id}
+            name={item.name}
+            price={item.price}
+            rating={item.rating}
+            inStock={item.inStock}
+            onToggle={() =&gt; toggleStock(item.id)}
+          /&gt;
+        ))}
+      &lt;/div&gt;
     &lt;/div&gt;
   );
 }</code></pre>
-    </article>
+      </details>
+    </section>
   </main>
 
-  <footer>
-    <p>&copy; 2026 Elbek (202537363) · Web Programming K0126002 · Task 3</p>
-  </footer>
+  <style>
+    .loading {
+      padding: 20px;
+      color: var(--muted);
+      text-align: center;
+    }
 
-  <!-- Babel Script: Interactive Product Card App -->
+    .brief {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: 20px;
+      padding: 22px 24px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      background: linear-gradient(165deg, var(--surface-2), var(--surface));
+    }
+
+    .brief-kicker {
+      margin: 0 0 6px;
+      color: var(--spice-bright);
+      font-family: var(--mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .brief h2 {
+      margin: 0;
+      color: var(--gold);
+      font-family: var(--display);
+      font-size: clamp(1.3rem, 2.6vw, 1.7rem);
+      line-height: 1.25;
+    }
+
+    .brief-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 18px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .brief-list code {
+      color: var(--sand);
+      font-family: var(--mono);
+    }
+
+    .brief-list em {
+      color: var(--spice-bright);
+      font-style: normal;
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .catalogue,
+    .source-section {
+      margin-top: 34px;
+    }
+
+    .catalogue h2,
+    .source-section h2 {
+      margin: 0 0 4px;
+      color: var(--gold);
+      font-family: var(--display);
+      font-size: 1.55rem;
+    }
+
+    .section-note {
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    .depot-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin: 14px 0 18px;
+    }
+
+    .depot-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .depot-tabs button {
+      padding: 0.52em 0.9em !important;
+      border-color: var(--line-strong) !important;
+      background: var(--surface-2) !important;
+      color: var(--beige) !important;
+      font-size: 0.66rem !important;
+      letter-spacing: 0.08em;
+    }
+
+    .depot-tabs button.is-active {
+      border-color: var(--spice) !important;
+      background: rgba(200, 117, 50, 0.2) !important;
+      color: #fff8e9 !important;
+    }
+
+    .depot-order {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .depot-order select {
+      padding: 0.45em 0.6em !important;
+      font-size: 0.76rem;
+      text-transform: none;
+    }
+
+    .depot-toolbar output {
+      margin-left: auto;
+      color: var(--sand);
+      font-family: var(--mono);
+      font-size: 0.74rem;
+    }
+
+    .gear-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 14px;
+    }
+
+    .gear-card {
+      display: flex;
+      flex-direction: column;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      transition: transform 180ms ease, border-color 180ms ease;
+    }
+
+    .gear-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--line-strong);
+    }
+
+    .gear-card.is-out {
+      opacity: 0.62;
+    }
+
+    .gear-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .gear-stock {
+      padding: 2px 9px;
+      border: 1px solid var(--line-strong);
+      border-radius: 999px;
+      font-family: var(--mono);
+      font-size: 0.58rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .gear-stock.is-in {
+      color: var(--gold);
+      background: rgba(201, 163, 106, 0.12);
+    }
+
+    .gear-stock.is-out {
+      color: var(--spice-bright);
+      background: rgba(200, 117, 50, 0.12);
+      border-color: rgba(200, 117, 50, 0.5);
+    }
+
+    .gear-rating {
+      color: var(--sand);
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      white-space: nowrap;
+    }
+
+    .gear-card h3 {
+      margin: 0 0 6px;
+      color: var(--beige);
+      font-family: var(--display);
+      font-size: 1.2rem;
+      line-height: 1.25;
+    }
+
+    .gear-price {
+      margin: 0 0 14px;
+      color: var(--gold);
+      font-family: var(--mono);
+      font-size: 0.98rem;
+    }
+
+    .gear-card button {
+      margin-top: auto;
+      padding: 0.55em 0.8em !important;
+      border-color: var(--line-strong) !important;
+      background: transparent !important;
+      color: var(--sand) !important;
+      font-size: 0.62rem !important;
+      letter-spacing: 0.08em;
+    }
+
+    .gear-card button:hover {
+      border-color: var(--spice) !important;
+      color: var(--beige) !important;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .source-file {
+      margin-bottom: 10px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+
+    .source-file summary {
+      padding: 12px 16px;
+      color: var(--sand);
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .source-file summary code {
+      color: var(--gold);
+    }
+
+    .source-file pre {
+      margin: 0;
+      padding: 16px;
+      overflow-x: auto;
+      border-top: 1px solid var(--line);
+      background: var(--code-bg);
+      color: var(--sand);
+      font-size: 0.74rem;
+      line-height: 1.7;
+    }
+
+    @media (max-width: 760px) {
+      .brief {
+        grid-template-columns: 1fr;
+      }
+
+      .brief-list {
+        grid-template-columns: 1fr;
+      }
+
+      .depot-toolbar output {
+        margin-left: 0;
+      }
+    }
+  </style>
+
   <script type="text/babel">
     const { useState } = React;
 
-    function ProductCard({ name, price, rating, inStock, onToggleStock }) {
+    const won = new Intl.NumberFormat('ko-KR');
+
+    const INITIAL_GEAR = [
+      { id: 'lantern', name: 'Solar lantern', price: 68000, rating: 4.6, inStock: true },
+      { id: 'goggles', name: 'Sand goggles', price: 42000, rating: 4.2, inStock: false },
+      { id: 'compass', name: 'Compass & clinometer', price: 154000, rating: 4.9, inStock: true },
+      { id: 'flask', name: 'Filter water flask', price: 39000, rating: 4.4, inStock: true },
+      { id: 'notebook', name: 'Windproof field notebook', price: 15000, rating: 3.8, inStock: false },
+      { id: 'radio', name: 'Two-way field radio', price: 210000, rating: 4.7, inStock: true }
+    ];
+
+    function ProductCard({ name, price, rating, inStock, onToggle }) {
       const filled = Math.round(rating);
       const stars = '★'.repeat(filled) + '☆'.repeat(5 - filled);
 
       return (
-        <div className={inStock ? 'product-card' : 'product-card sold-out'}>
-          <div>
-            <h3>{name}</h3>
-            <p className="product-price">{price.toLocaleString('ko-KR')}원</p>
-            <div className="product-rating">
-              <span className="stars-icon">{stars}</span>
-              <span>{rating} / 5 stars</span>
-            </div>
-          </div>
-          
-          <div>
-            <span className={inStock ? 'stock-badge in-stock' : 'stock-badge out-of-stock'}>
-              {inStock ? '✓ In Stock' : '✕ Out of Stock'}
+        <article className={'gear-card' + (inStock ? '' : ' is-out')}>
+          <div className="gear-card-top">
+            <span className={'gear-stock ' + (inStock ? 'is-in' : 'is-out')}>
+              {inStock ? 'In stock' : 'Out of stock'}
             </span>
-            <br />
-            <button
-              type="button"
-              className="toggle-stock-btn"
-              onClick={onToggleStock}
-              title="Toggle in-stock status"
-            >
-              Toggle Stock Status
-            </button>
+            <span className="gear-rating" aria-label={rating + ' out of 5'}>
+              <span aria-hidden="true">{stars}</span> {rating.toFixed(1)}
+            </span>
           </div>
-        </div>
+
+          <h3>{name}</h3>
+          <p className="gear-price">{won.format(price)}원</p>
+
+          <button type="button" onClick={onToggle}>
+            {inStock ? 'Mark as unavailable' : 'Return to stock'}
+          </button>
+        </article>
       );
     }
 
-    function ProductApp() {
-      const [filter, setFilter] = useState('all');
-      const [products, setProducts] = useState([
-        { id: 1, name: "Wireless Earbuds", price: 89000, rating: 4.5, inStock: true },
-        { id: 2, name: "Mechanical Gaming Keyboard", price: 129000, rating: 4.0, inStock: false },
-        { id: 3, name: "27-inch 4K USB-C Monitor", price: 450000, rating: 4.8, inStock: true },
-        { id: 4, name: "Ergonomic Vertical Mouse", price: 49000, rating: 3.5, inStock: false },
-        { id: 5, name: "Noise Cancelling Headphones", price: 199000, rating: 5.0, inStock: true },
-        { id: 6, name: "Braided USB-C Cable (2m)", price: 12000, rating: 4.2, inStock: true }
-      ]);
+    function DepotApp() {
+      const [gear, setGear] = useState(INITIAL_GEAR);
+      const [view, setView] = useState('all');
+      const [order, setOrder] = useState('name');
 
-      const toggleStock = (id) => {
-        setProducts(prev => prev.map(p => p.id === id ? { ...p, inStock: !p.inStock } : p));
-      };
+      function toggleStock(id) {
+        setGear(function (current) {
+          return current.map(function (item) {
+            return item.id === id ? Object.assign({}, item, { inStock: !item.inStock }) : item;
+          });
+        });
+      }
 
-      const visible = products.filter(p => {
-        if (filter === 'in-stock') return p.inStock;
-        if (filter === 'out-of-stock') return !p.inStock;
-        return true;
-      });
+      const shown = gear
+        .filter(function (item) {
+          if (view === 'available') return item.inStock;
+          if (view === 'missing') return !item.inStock;
+          return true;
+        })
+        .sort(function (a, b) {
+          if (order === 'price-low') return a.price - b.price;
+          if (order === 'price-high') return b.price - a.price;
+          if (order === 'rating') return b.rating - a.rating;
+          return a.name.localeCompare(b.name);
+        });
 
       return (
-        <div>
-          <div className="filter-pills">
-            <button
-              type="button"
-              className={`filter-btn ${filter === 'all' ? 'active' : ''}`}
-              onClick={() => setFilter('all')}
-            >
-              All Items ({products.length})
-            </button>
-            <button
-              type="button"
-              className={`filter-btn ${filter === 'in-stock' ? 'active' : ''}`}
-              onClick={() => setFilter('in-stock')}
-            >
-              In Stock Only ({products.filter(p => p.inStock).length})
-            </button>
-            <button
-              type="button"
-              className={`filter-btn ${filter === 'out-of-stock' ? 'active' : ''}`}
-              onClick={() => setFilter('out-of-stock')}
-            >
-              Out of Stock ({products.filter(p => !p.inStock).length})
-            </button>
+        <div className="depot">
+          <div className="depot-toolbar">
+            <div className="depot-tabs" role="group" aria-label="Filter by availability">
+              {['all', 'available', 'missing'].map(function (key) {
+                return (
+                  <button
+                    key={key}
+                    type="button"
+                    className={view === key ? 'is-active' : ''}
+                    aria-pressed={view === key}
+                    onClick={function () { setView(key); }}
+                  >
+                    {key === 'all' ? 'All gear' : key === 'available' ? 'Available' : 'Out of stock'}
+                  </button>
+                );
+              })}
+            </div>
+
+            <label className="depot-order">
+              Order by
+              <select value={order} onChange={function (event) { setOrder(event.target.value); }}>
+                <option value="name">Name</option>
+                <option value="price-low">Price, low first</option>
+                <option value="price-high">Price, high first</option>
+                <option value="rating">Rating</option>
+              </select>
+            </label>
+
+            <output aria-live="polite">{shown.length} item{shown.length === 1 ? '' : 's'}</output>
           </div>
 
-          <div className="product-grid">
-            {visible.map(p => (
-              <ProductCard
-                key={p.id}
-                name={p.name}
-                price={p.price}
-                rating={p.rating}
-                inStock={p.inStock}
-                onToggleStock={() => toggleStock(p.id)}
-              />
-            ))}
+          <div className="gear-grid">
+            {shown.map(function (item) {
+              return (
+                <ProductCard
+                  key={item.id}
+                  name={item.name}
+                  price={item.price}
+                  rating={item.rating}
+                  inStock={item.inStock}
+                  onToggle={function () { toggleStock(item.id); }}
+                />
+              );
+            })}
           </div>
         </div>
       );
     }
 
-    ReactDOM.createRoot(document.getElementById('root')).render(<ProductApp />);
+    ReactDOM.createRoot(document.getElementById('root')).render(<DepotApp />);
   </script>
-  <script src="../reveal.js"></script>
+
   <script src="../dune.js" data-root="../" data-week="Week 11" defer></script>
 </body>
 </html>

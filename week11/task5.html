@@ -4,310 +4,316 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#15120F">
-  <meta name="description" content="Web Programming course task by Xasanov Elbek (202537363), Gachon University.">
-  <title>Week 11 · Task 5: Course Catalog &amp; Grade Board</title>
+  <meta name="description" content="Week 11 course and grade board by Xasanov Elbek (202537363): React props, conditional badges, a course filter and a live pass-mark slider.">
+  <title>Course &amp; Grade Board · Week 11 · Web Programming</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <script>(function(){var t=localStorage.getItem("site-theme")||"dark";document.documentElement.setAttribute("data-theme",t);document.documentElement.classList.add("js");})();</script>
   <link rel="stylesheet" href="../theme.css">
-  <style>
-    .task-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 24px; }
-    .task-nav a {
-      display: inline-block; padding: 6px 14px; border-radius: 999px;
-      font-size: 0.88rem; font-weight: 600; text-decoration: none;
-      background: var(--surface); border: 1px solid var(--border); color: var(--text);
-      transition: all .2s;
-    }
-    .task-nav a:hover, .task-nav a.active {
-      background: var(--primary); color: #fff; border-color: var(--primary);
-    }
-
-    /* Course Card styling */
-    .course-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 16px;
-      margin: 16px 0;
-    }
-    .course-card {
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 18px 20px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      box-shadow: 0 4px 12px rgba(15, 27, 61, 0.04);
-      transition: transform 0.2s, box-shadow 0.2s;
-    }
-    .course-card:hover {
-      transform: translateY(-4px);
-      box-shadow: var(--shadow);
-    }
-    .course-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-      margin-bottom: 8px;
-    }
-    .course-header h3 {
-      margin: 0;
-      font-size: 1.15rem;
-      color: #0f172a;
-    }
-    .badge {
-      color: #fff;
-      font-size: 0.8rem;
-      font-weight: 700;
-      padding: 3px 10px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-    .badge.required { background: #dc2626; }
-    .badge.elective { background: #64748b; }
-    .course-card p {
-      margin: 4px 0;
-      color: #475569;
-      font-size: 0.9rem;
-    }
-
-    /* Grade Card styling */
-    .grade-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 16px;
-      margin: 16px 0;
-    }
-    .grade-card {
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 18px 20px;
-      transition: transform 0.2s, box-shadow 0.2s;
-      box-shadow: 0 4px 12px rgba(15, 27, 61, 0.04);
-    }
-    .grade-card:hover {
-      transform: translateY(-4px);
-      box-shadow: var(--shadow);
-    }
-    .grade-card h3 { margin: 0 0 6px; font-size: 1.15rem; color: #0f172a; }
-    .grade-card p { margin: 4px 0; font-size: 0.92rem; color: #475569; }
-    .status-pill {
-      display: inline-block;
-      margin-top: 8px;
-      padding: 4px 12px;
-      border-radius: 6px;
-      font-weight: 700;
-      font-size: 0.85rem;
-    }
-    .status-pill.pass { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
-    .status-pill.fail { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
-
-    .control-row {
-      display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 14px;
-    }
-    .control-row select, .control-row input {
-      padding: 6px 12px; border: 1px solid var(--line); border-radius: 8px;
-      background: var(--surface-2); color: var(--beige);
-      font-size: 0.88rem; font-family: inherit;
-    }
-  </style>
-
-  <!-- React 18 & Babel Standalone -->
+  <link rel="stylesheet" href="../assets/lesson.css?v=20261212">
   <script crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
   <script crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.24.7/babel.min.js"></script>
 </head>
 <body>
-  <a class="skip-link" href="#main">skip to main content</a>
-  <header>
-    <strong>Elbek</strong> <span style="margin-left:10px;font-size:.9rem;opacity:.85">Week 11 · Task 5 · <a href="../" style="color:#fff">All tasks</a></span>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="banner page-hero">
+    <p class="eyebrow">Week 11 · Props in Practice</p>
+    <h1>Course &amp; Grade Board</h1>
+    <p class="lede">
+      Two small React demos on one page: course cards that switch badges by type, and a score
+      sheet whose pass mark you can move.
+    </p>
+    <ul class="hero-tags">
+      <li>props</li>
+      <li>conditional badges</li>
+      <li>filter state</li>
+      <li>derived values</li>
+    </ul>
   </header>
 
   <main id="main" tabindex="-1">
-    <section class="banner" style="margin:-30px -18px 20px;border-radius:0 0 22px 22px">
-      <h1>Course Catalog &amp; Grade Board</h1>
-      <p>Week 11 In-Class Demos · Props &amp; Conditional Badges</p>
-    </section>
-
-    <!-- Navigation -->
-    <nav class="task-nav" aria-label="Week 11 Tasks">
-      <a href="./task1.html">Task 1: Student Directory (11-A)</a>
-      <a href="./task2.html">Task 2: Study Guide Exercises</a>
-      <a href="./task3.html">Task 3: ProductCard Challenge</a>
-      <a href="./task4.html">Task 4: Portfolio Gallery</a>
-      <a class="active" href="./task5.html">Task 5: Course Catalog &amp; Grades</a>
-      <a href="../week11_2/index.html">Week 11.2 · State &amp; Events</a>
+    <nav class="task-nav" aria-label="Week 11 tasks">
+      <a href="./task1.html">Task 1 · Cohort Roster</a>
+      <a href="./task2.html">Task 2 · Guide Exercises</a>
+      <a href="./task3.html">Task 3 · ProductCard</a>
+      <a href="./task4.html">Task 4 · Project Gallery</a>
+      <a class="active" href="./task5.html" aria-current="page">Task 5 · Course Board</a>
+      <a href="../week11_2/index.html">11.2 · State &amp; Events</a>
     </nav>
 
-    <!-- REACT ROOT -->
     <div id="root">
-      <div style="padding:20px;text-align:center;color:#64748b">Loading Course &amp; Grade Demos...</div>
+      <p class="loading">Loading the board…</p>
     </div>
   </main>
 
-  <footer>
-    <p>&copy; 2026 Elbek (202537363) · Web Programming K0126002 · Task 5</p>
-  </footer>
+  <style>
+    .loading { padding: 20px; color: var(--muted); text-align: center; }
+    .board-section {
+      margin-bottom: 26px;
+      padding: clamp(20px, 3.2vw, 30px);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+    }
+    .board-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 4px;
+    }
+    .board-no {
+      color: var(--spice-bright);
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+    .board-section h2 {
+      margin: 0;
+      color: var(--gold);
+      font-family: var(--display);
+      font-size: clamp(1.35rem, 2.8vw, 1.7rem);
+      line-height: 1.2;
+    }
+    .board-section > p { margin: 0 0 16px; color: var(--muted); font-size: 0.88rem; line-height: 1.7; }
+    .board-section code { color: var(--sand); font-family: var(--mono); font-size: 0.86em; }
 
-  <!-- Babel Script: Interactive Course Catalog & Grade Board -->
+    .control-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 14px;
+      margin: 0 0 16px;
+    }
+    .control-row label { color: var(--muted); font-size: 0.74rem; letter-spacing: 0.06em; text-transform: uppercase; }
+    .control-row select, .control-row input[type="range"] { font-size: 0.82rem; }
+    .control-row output { color: var(--sand); font-family: var(--mono); font-size: 0.74rem; }
+
+    .course-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 14px;
+    }
+    .course-card {
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface-2);
+    }
+    .course-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .course-card h3 { margin: 0; color: var(--beige); font-family: var(--display); font-size: 1.12rem; line-height: 1.25; }
+    .course-badge {
+      flex: 0 0 auto;
+      padding: 2px 9px;
+      border: 1px solid var(--line-strong);
+      border-radius: 999px;
+      font-family: var(--mono);
+      font-size: 0.58rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .course-badge.core {
+      color: var(--gold);
+      background: rgba(201, 163, 106, 0.14);
+      border-color: rgba(201, 163, 106, 0.55);
+    }
+    .course-badge.elective {
+      color: var(--sand);
+      background: rgba(200, 117, 50, 0.1);
+    }
+    .course-meta { margin: 0; color: var(--muted); font-size: 0.82rem; line-height: 1.8; }
+    .course-meta strong { color: var(--sand); font-weight: 600; }
+    .course-credits { margin: 10px 0 0; color: var(--gold); font-family: var(--mono); font-size: 0.74rem; }
+
+    .grade-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 14px;
+    }
+    .grade-card {
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface-2);
+    }
+    .grade-card h3 { margin: 0 0 8px; color: var(--beige); font-family: var(--display); font-size: 1.08rem; }
+    .grade-card p { margin: 0 0 4px; color: var(--muted); font-size: 0.82rem; }
+    .grade-card p strong { color: var(--sand); font-weight: 600; }
+    .grade-result {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 3px 10px;
+      border: 1px solid var(--line-strong);
+      border-radius: 999px;
+      font-family: var(--mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .grade-result.pass {
+      color: var(--gold);
+      background: rgba(201, 163, 106, 0.14);
+      border-color: rgba(201, 163, 106, 0.55);
+    }
+    .grade-result.fail {
+      color: var(--spice-bright);
+      background: rgba(200, 117, 50, 0.12);
+      border-color: rgba(200, 117, 50, 0.5);
+    }
+  </style>
+
   <script type="text/babel">
     const { useState } = React;
 
-    /* ========================================================
-       SECTION 1: CourseCard & CourseCatalog Component
-       ======================================================== */
-    function CourseCard({ title, instructor, credits, required }) {
+    const COURSES = [
+      { id: 'wp', title: 'Web Programming', instructor: 'Dr. Toshpulatov', credits: 3, kind: 'core' },
+      { id: 'ds', title: 'Data Structures', instructor: 'Prof. Han', credits: 3, kind: 'core' },
+      { id: 'dm', title: 'Discrete Mathematics', instructor: 'Prof. Ryu', credits: 3, kind: 'core' },
+      { id: 'ui', title: 'Interface Sketching', instructor: 'Prof. Lim', credits: 2, kind: 'elective' },
+      { id: 'wr', title: 'Technical Writing', instructor: 'Prof. Park', credits: 2, kind: 'elective' }
+    ];
+
+    function CourseCard({ title, instructor, credits, kind }) {
+      const isCore = kind === 'core';
       return (
-        <div className="course-card">
-          <div>
-            <div className="course-header">
-              <h3>{title}</h3>
-              <span className={required ? 'badge required' : 'badge elective'}>
-                {required ? '필수 (Required)' : '선택 (Elective)'}
-              </span>
-            </div>
-            <p><strong>교수 (Instructor):</strong> {instructor}</p>
+        <article className="course-card">
+          <div className="course-top">
+            <h3>{title}</h3>
+            <span className={'course-badge ' + (isCore ? 'core' : 'elective')}>
+              {isCore ? 'Core' : 'Elective'}
+            </span>
           </div>
-          <p style={{marginTop:8,fontWeight:600,color:'var(--gold)'}}>
-            학점 (Credits): {credits}학점
-          </p>
-        </div>
+          <p className="course-meta"><strong>Instructor</strong> · {instructor}</p>
+          <p className="course-credits">{credits} credits</p>
+        </article>
       );
     }
 
-    function CourseCatalogDemo() {
-      const [filter, setFilter] = useState('all');
-
-      const courses = [
-        { id: 1, title: 'Web Programming', instructor: 'Dr. Toshpulatov', credits: 3, required: true },
-        { id: 2, title: 'Database Systems', instructor: 'Dr. Kim', credits: 3, required: true },
-        { id: 3, title: 'Mobile App Dev', instructor: 'Dr. Lee', credits: 2, required: false },
-        { id: 4, title: 'Algorithms & Complexity', instructor: 'Dr. Park', credits: 3, required: true },
-        { id: 5, title: 'Cloud Infrastructure', instructor: 'Dr. Choi', credits: 3, required: false },
-      ];
-
-      const visible = courses.filter(c => {
-        if (filter === 'required') return c.required;
-        if (filter === 'elective') return !c.required;
-        return true;
+    function CourseBoard() {
+      const [kind, setKind] = useState('all');
+      const visible = COURSES.filter(function (course) {
+        return kind === 'all' ? true : course.kind === kind;
       });
 
       return (
-        <div>
+        <section className="board-section" aria-labelledby="courses-title">
+          <div className="board-head">
+            <span className="board-no">Board 01</span>
+            <h2 id="courses-title">Course catalogue</h2>
+          </div>
+          <p>
+            <code>CourseCard</code> receives <code>title</code>, <code>instructor</code>,
+            <code> credits</code> and <code>kind</code>. The badge is chosen by a condition, not by
+            a separate component.
+          </p>
+
           <div className="control-row">
-            <label htmlFor="course-filter" style={{fontWeight:600,fontSize:'0.9rem'}}>Filter courses:</label>
-            <select
-              id="course-filter"
-              value={filter}
-              onChange={(e) => setFilter(e.target.value)}
-            >
-              <option value="all">All Courses ({courses.length})</option>
-              <option value="required">Required Only [필수] ({courses.filter(c => c.required).length})</option>
-              <option value="elective">Elective Only [선택] ({courses.filter(c => !c.required).length})</option>
+            <label htmlFor="kindFilter">Show</label>
+            <select id="kindFilter" value={kind} onChange={function (e) { setKind(e.target.value); }}>
+              <option value="all">All courses ({COURSES.length})</option>
+              <option value="core">Core only ({COURSES.filter(function (c) { return c.kind === 'core'; }).length})</option>
+              <option value="elective">Electives only ({COURSES.filter(function (c) { return c.kind === 'elective'; }).length})</option>
             </select>
+            <output aria-live="polite">{visible.length} shown</output>
           </div>
 
           <div className="course-grid">
-            {visible.map(c => (
-              <CourseCard
-                key={c.id}
-                title={c.title}
-                instructor={c.instructor}
-                credits={c.credits}
-                required={c.required}
-              />
-            ))}
+            {visible.map(function (course) {
+              return (
+                <CourseCard
+                  key={course.id}
+                  title={course.title}
+                  instructor={course.instructor}
+                  credits={course.credits}
+                  kind={course.kind}
+                />
+              );
+            })}
           </div>
-        </div>
+        </section>
       );
     }
 
-    /* ========================================================
-       SECTION 2: GradeCard & GradeBoard Component
-       ======================================================== */
-    function GradeCard({ student, passThreshold }) {
-      const passed = student.score >= passThreshold;
+    function GradeCard({ record, passMark }) {
+      const passed = record.score >= passMark;
       return (
-        <div className="grade-card">
-          <h3>{student.name}</h3>
-          <p><strong>학번 (ID):</strong> {student.id}</p>
-          <p><strong>점수 (Score):</strong> {student.score}점</p>
-          <span className={`status-pill ${passed ? 'pass' : 'fail'}`}>
-            {passed ? '✅ 합격 (Pass)' : '❌ 불합격 (Fail)'}
+        <article className="grade-card">
+          <h3>{record.name}</h3>
+          <p><strong>ID</strong> · {record.id}</p>
+          <p><strong>Score</strong> · {record.score} / 100</p>
+          <span className={'grade-result ' + (passed ? 'pass' : 'fail')}>
+            {passed ? 'Pass' : 'Needs work'}
           </span>
-        </div>
+        </article>
       );
     }
 
-    function GradeBoardDemo() {
-      const [threshold, setThreshold] = useState(60);
-
-      const roster = [
-        { id: '202537363', name: 'Xasanov Elbek', score: 98 },
-        { id: '202537265', name: 'Muso', score: 95 },
-        { id: '202537234', name: 'Jasurbek', score: 91 },
-        { id: '20231001',  name: '김민준', score: 88 },
-        { id: '20231002',  name: '이서연', score: 54 },
-        { id: '20231003',  name: '박지호', score: 72 }
+    function GradeBoard() {
+      const [passMark, setPassMark] = useState(60);
+      const records = [
+        { id: '202537363', name: 'Xasanov Elbek', score: 96 },
+        { id: '202537401', name: 'Hana Seo', score: 88 },
+        { id: '202537418', name: 'Daniel Cho', score: 73 },
+        { id: '202537422', name: 'Mina Park', score: 54 },
+        { id: '202537439', name: 'Jamal R.', score: 91 },
+        { id: '202537455', name: 'Sora Kim', score: 67 }
       ];
+      const passing = records.filter(function (r) { return r.score >= passMark; }).length;
 
       return (
-        <div>
+        <section className="board-section" aria-labelledby="grades-title">
+          <div className="board-head">
+            <span className="board-no">Board 02</span>
+            <h2 id="grades-title">Score sheet</h2>
+          </div>
+          <p>
+            <code>GradeCard</code> compares <code>score</code> with the pass mark and renders the
+            matching status. Move the slider to see the condition change the result.
+          </p>
+
           <div className="control-row">
-            <label htmlFor="thresh" style={{fontWeight:600,fontSize:'0.9rem'}}>
-              Pass/Fail Threshold: <strong>{threshold}점</strong>
-            </label>
+            <label htmlFor="passMark">Pass mark</label>
             <input
+              id="passMark"
               type="range"
-              id="thresh"
               min="40"
               max="90"
-              value={threshold}
-              onChange={(e) => setThreshold(Number(e.target.value))}
-              style={{cursor:'pointer'}}
+              value={passMark}
+              onChange={function (e) { setPassMark(Number(e.target.value)); }}
             />
-            <span style={{fontSize:'0.85rem',color:'var(--muted)'}}>
-              Passing: {roster.filter(s => s.score >= threshold).length} / {roster.length} students
-            </span>
+            <output htmlFor="passMark">{passMark} / 100</output>
+            <output aria-live="polite">{passing} of {records.length} passing</output>
           </div>
 
           <div className="grade-grid">
-            {roster.map(s => (
-              <GradeCard
-                key={s.id}
-                student={s}
-                passThreshold={threshold}
-              />
-            ))}
+            {records.map(function (record) {
+              return <GradeCard key={record.id} record={record} passMark={passMark} />;
+            })}
           </div>
-        </div>
+        </section>
       );
     }
 
-    /* ========================================================
-       MAIN APP CONTAINER
-       ======================================================== */
     function App() {
       return (
-        <>
-          <article className="card">
-            <h2>1. Course Catalog Component</h2>
-            <p>From professor's in-class demonstration: <code>CourseCard</code> accepts <code>title</code>, <code>instructor</code>, <code>credits</code>, and a boolean <code>required</code> prop, conditionally applying the <code>[필수]</code> or <code>[선택]</code> badge.</p>
-            <CourseCatalogDemo />
-          </article>
-
-          <article className="card">
-            <h2>2. Academic Grade Board Component</h2>
-            <p>From professor's in-class demonstration: <code>GradeCard</code> consumes a student object and conditionally renders pass/fail status based on threshold logic (<code>score &gt;= threshold</code>).</p>
-            <GradeBoardDemo />
-          </article>
-        </>
+        <div>
+          <CourseBoard />
+          <GradeBoard />
+        </div>
       );
     }
 
     ReactDOM.createRoot(document.getElementById('root')).render(<App />);
   </script>
-  <script src="../reveal.js"></script>
+
   <script src="../dune.js" data-root="../" data-week="Week 11" defer></script>
 </body>
 </html>

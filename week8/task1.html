@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#15120F">
-  <meta name="description" content="Week 8 login form by Xasanov Elbek (202537363): labelled fields, password visibility toggle, remembered email and a clear status message.">
-  <title>Library Sign-in · Week 8 · Web Programming</title>
+  <meta name="description" content="Week 8 station sign-in by Xasanov Elbek (202537363): labelled fields, native e-mail and length checks, a passphrase reveal control and a station address remembered on this device.">
+  <title>Station Access · Week 8 · Web Programming</title>
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <script>(function(){var t=localStorage.getItem("site-theme")||"dark";document.documentElement.setAttribute("data-theme",t);document.documentElement.classList.add("js");})();</script>
   <link rel="stylesheet" href="../theme.css">
@@ -16,257 +16,320 @@
 
   <header class="banner page-hero">
     <p class="eyebrow">Week 8 · HTML5 Forms</p>
-    <h1>Library Sign-in</h1>
+    <h1>Station Access</h1>
     <p class="lede">
-      A small sign-in form built with real labels, native validation, a password visibility
-      toggle and a remembered email address.
+      A one-screen console for the night shift: real labels, browser-side checks, a passphrase
+      reveal control and a station address that can be remembered on this device.
     </p>
     <ul class="hero-tags">
-      <li>labels</li>
+      <li>labelled inputs</li>
       <li>autocomplete</li>
-      <li>password toggle</li>
+      <li>passphrase reveal</li>
       <li>localStorage</li>
     </ul>
   </header>
 
   <main id="main" tabindex="-1">
     <nav class="task-nav" aria-label="Week 8 tasks">
-      <a class="active" href="./task1.html">Task 1 · Login Form</a>
-      <a href="./task2.html">Task 2 · Registration</a>
-      <a href="./task3.html">Task 3 · Contact Form</a>
+      <a class="active" href="./task1.html" aria-current="page">Task 1 · Station Access</a>
+      <a href="./task2.html">Task 2 · Kit Request</a>
+      <a href="./task3.html">Task 3 · Guild Message</a>
     </nav>
 
-    <div class="auth-shell">
-      <aside class="auth-side">
-        <p class="auth-kicker">Samarkand Library</p>
-        <h2>Welcome back to the reading room</h2>
-        <p>Sign in to see your borrowed books, renew items and keep your reading lists in one place.</p>
-        <ul class="auth-list">
-          <li>Borrow up to five books at a time</li>
-          <li>Renew online in one click</li>
-          <li>Save lists and reading notes</li>
-        </ul>
-        <p class="auth-note">This is a course demo. No real account is created and no password leaves the page.</p>
-      </aside>
+    <section class="console" aria-labelledby="console-title">
+      <p class="console-rail">
+        <span class="lamp" aria-hidden="true"></span>
+        Arrakis Field Station · Dock 07
+        <span class="console-time">night shift</span>
+      </p>
 
-      <section class="auth-panel" aria-labelledby="signin-title">
-        <h2 id="signin-title">Sign in</h2>
-        <p class="hint">Use the email you registered with.</p>
+      <div class="console-body">
+        <h2 id="console-title">Researcher sign-in</h2>
+        <p class="hint">Use the address linked to your survey permit.</p>
 
-        <form id="loginForm" method="post" action="#">
+        <form id="accessForm" method="post" action="#">
           <div class="field">
-            <label for="userEmail">Email</label>
-            <input type="email" id="userEmail" name="email" autocomplete="username"
-                   placeholder="you@example.com" required>
+            <label for="stationMail">Station e-mail</label>
+            <input type="email" id="stationMail" name="stationMail" placeholder="name@gachon.ac.kr"
+                   autocomplete="username" required>
           </div>
 
           <div class="field">
-            <label for="userPass">Password</label>
-            <div class="password-wrap">
-              <input type="password" id="userPass" name="password" autocomplete="current-password"
-                     placeholder="Your password" minlength="6" required>
-              <button type="button" class="toggle" id="togglePass" aria-pressed="false">Show</button>
+            <label for="accessPhrase">Access phrase</label>
+            <div class="reveal-wrap">
+              <input type="password" id="accessPhrase" name="accessPhrase"
+                     placeholder="At least 8 characters" minlength="8"
+                     autocomplete="current-password" required>
+              <button type="button" class="reveal" id="revealPhrase"
+                      aria-pressed="false" aria-controls="accessPhrase">Reveal</button>
             </div>
-            <p class="hint" style="margin-top:6px">At least 6 characters.</p>
+            <p class="hint">Eight characters or more. The value never leaves this page.</p>
           </div>
 
-          <div class="auth-extras">
-            <label class="remember">
-              <input type="checkbox" id="rememberMe" name="remember">
-              <span>Keep me signed in</span>
+          <div class="console-options">
+            <label class="stay">
+              <input type="checkbox" id="rememberStation" name="rememberStation">
+              <span>Remember this station e-mail</span>
             </label>
-            <a href="#reset-help" id="forgotLink">Forgot password?</a>
+            <button type="button" class="linkish" id="resetHelp">Forgot phrase?</button>
           </div>
 
-          <button type="submit" class="auth-submit">Sign in</button>
-          <p class="note" id="status" role="status" aria-live="polite" hidden></p>
-          <p class="hint" id="reset-help" style="margin-top:12px">
-            A real library would email a reset link. In this demo the button only shows the form status.
-          </p>
+          <div class="form-actions">
+            <button type="submit">Unlock console</button>
+            <button type="reset" class="btn-ghost">Clear</button>
+          </div>
+
+          <p class="status" id="accessState" role="status" aria-live="polite"></p>
         </form>
-      </section>
-    </div>
+
+        <details class="console-notes">
+          <summary>What the browser checks for you</summary>
+          <ul>
+            <li><strong>Station e-mail</strong> must look like an address.</li>
+            <li><strong>Access phrase</strong> must be at least eight characters long.</li>
+            <li>The checkbox only remembers the address; it does not sign you in.</li>
+          </ul>
+        </details>
+      </div>
+    </section>
   </main>
 
   <style>
-    .auth-shell {
-      display: grid;
-      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
-      gap: 20px;
-      align-items: stretch;
-    }
-
-    .auth-side {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 18px;
-      padding: 30px 28px;
-      border: 1px solid var(--line);
-      border-radius: var(--radius-lg);
-      background:
-        radial-gradient(circle at 20% 10%, rgba(200, 117, 50, 0.22), transparent 60%),
-        linear-gradient(160deg, #3a2c20, #1a1511);
-      box-shadow: var(--shadow);
-    }
-
-    .auth-kicker {
-      margin: 0 0 8px;
-      color: var(--spice-bright) !important;
-      font-size: 0.68rem;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-    }
-
-    .auth-side h2 {
-      margin: 0 0 10px;
-      color: var(--beige);
-      font-family: var(--display);
-      font-size: clamp(1.5rem, 3.4vw, 2rem);
-      line-height: 1.2;
-    }
-
-    .auth-side p {
-      margin: 0;
-      color: var(--beige) !important;
-      font-size: 0.92rem;
-    }
-
-    .auth-list {
-      margin: 0;
-      padding: 0;
-      list-style: none;
-      display: grid;
-      gap: 8px;
-      font-size: 0.88rem;
-    }
-
-    .auth-list li::before {
-      content: "✦ ";
-      color: var(--gold);
-    }
-
-    .auth-note {
-      color: var(--muted) !important;
-      font-size: 0.78rem !important;
-      line-height: 1.6;
-    }
-
-    .auth-panel {
-      padding: 28px 30px;
-      border: 1px solid var(--line);
+    .console {
+      max-width: 660px;
+      margin: 0 auto;
+      overflow: hidden;
+      border: 1px solid var(--line-strong);
       border-radius: var(--radius-lg);
       background: var(--surface);
       box-shadow: var(--shadow);
     }
 
-    .auth-panel h2 {
+    .console-rail {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0;
+      padding: 12px 20px;
+      border-bottom: 1px solid var(--line);
+      background: var(--dune-brown-light);
+      color: var(--sand);
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .lamp {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 10px var(--gold);
+    }
+
+    .console-time {
+      margin-left: auto;
+      color: var(--muted);
+      letter-spacing: 0.16em;
+    }
+
+    .console-body {
+      padding: clamp(22px, 4vw, 38px);
+    }
+
+    .console-body h2 {
       margin: 0 0 4px;
       color: var(--gold);
       font-family: var(--display);
-      font-size: 1.7rem;
+      font-size: 1.9rem;
+      line-height: 1.15;
     }
 
-    .password-wrap {
+    .reveal-wrap {
       position: relative;
     }
 
-    .password-wrap input {
+    .reveal-wrap input {
       width: 100%;
-      padding-right: 4.6rem !important;
+      padding-right: 6.2rem !important;
     }
 
-    .toggle {
+    .reveal {
       position: absolute;
       top: 50%;
       right: 6px;
       transform: translateY(-50%);
-      padding: 0.4em 0.6em !important;
-      font-size: 0.64rem !important;
-      letter-spacing: 0.08em;
+      padding: 0.45em 0.7em !important;
+      font-size: 0.6rem !important;
+      letter-spacing: 0.1em;
     }
 
-    .auth-extras {
+    .console-options {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin: 4px 0 18px;
-      font-size: 0.82rem;
+      gap: 12px;
+      margin: 2px 0 20px;
     }
 
-    .remember {
+    .stay {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 9px;
+      margin: 0;
       color: var(--beige);
-      font-size: 0.84rem;
+      font-size: 0.86rem;
     }
 
-    .remember input {
-      width: 16px;
-      height: 16px;
+    .stay input {
+      width: 17px;
+      height: 17px;
+      flex: 0 0 auto;
+      accent-color: var(--spice);
     }
 
-    .auth-submit {
-      width: 100%;
+    .linkish {
+      border: 0 !important;
+      padding: 0 !important;
+      background: none !important;
+      color: var(--sand) !important;
+      font-size: 0.76rem !important;
+      font-weight: 600 !important;
+      letter-spacing: 0.03em;
+      text-transform: none;
+      text-decoration: underline;
+      text-underline-offset: 3px;
     }
 
-    @media (max-width: 780px) {
-      .auth-shell {
-        grid-template-columns: 1fr;
-      }
+    .linkish:hover {
+      background: none !important;
+      color: var(--gold) !important;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .console-notes {
+      margin-top: 22px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    .console-notes summary {
+      cursor: pointer;
+      color: var(--sand);
+      font-size: 0.74rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .console-notes ul {
+      margin: 10px 0 0;
+      padding-left: 18px;
+      line-height: 1.8;
+    }
+
+    .console-notes strong {
+      color: var(--beige);
+    }
+
+    #accessState.is-ok {
+      color: var(--gold);
+    }
+
+    #accessState.is-warn {
+      color: var(--spice-bright);
     }
   </style>
 
   <script>
-    const form = document.getElementById('loginForm');
-    const emailEl = document.getElementById('userEmail');
-    const passEl = document.getElementById('userPass');
-    const rememberEl = document.getElementById('rememberMe');
-    const statusEl = document.getElementById('status');
-    const toggleBtn = document.getElementById('togglePass');
+    (function () {
+      'use strict';
 
-    try {
-      const saved = localStorage.getItem('lib-email');
-      if (saved) {
-        emailEl.value = saved;
-        rememberEl.checked = true;
-      }
-    } catch (error) {
-      /* Storage may be unavailable; the form still works. */
-    }
+      var MEMORY_KEY = 'arrakis.station.mail';
 
-    toggleBtn.addEventListener('click', function () {
-      const hidden = passEl.type === 'password';
-      passEl.type = hidden ? 'text' : 'password';
-      toggleBtn.textContent = hidden ? 'Hide' : 'Show';
-      toggleBtn.setAttribute('aria-pressed', String(hidden));
-      passEl.focus();
-    });
+      var form = document.getElementById('accessForm');
+      var mail = document.getElementById('stationMail');
+      var phrase = document.getElementById('accessPhrase');
+      var remember = document.getElementById('rememberStation');
+      var state = document.getElementById('accessState');
+      var reveal = document.getElementById('revealPhrase');
+      var resetHelp = document.getElementById('resetHelp');
 
-    form.addEventListener('submit', function (event) {
-      event.preventDefault();
-
-      try {
-        if (rememberEl.checked) localStorage.setItem('lib-email', emailEl.value);
-        else localStorage.removeItem('lib-email');
-      } catch (error) {
-        /* Ignore storage failures. */
+      function readSavedMail() {
+        try {
+          return window.localStorage.getItem(MEMORY_KEY) || '';
+        } catch (error) {
+          return '';
+        }
       }
 
-      statusEl.hidden = false;
-      statusEl.className = 'note success';
-      statusEl.textContent = 'Signed in as ' + emailEl.value +
-        (rememberEl.checked ? ' — your email will be remembered on this device.' : '.');
-    });
+      function saveMail(value) {
+        try {
+          if (value) {
+            window.localStorage.setItem(MEMORY_KEY, value);
+          } else {
+            window.localStorage.removeItem(MEMORY_KEY);
+          }
+        } catch (error) {
+          /* Private mode can block storage; the form still works. */
+        }
+      }
 
-    document.getElementById('forgotLink').addEventListener('click', function () {
-      statusEl.hidden = false;
-      statusEl.className = 'note warning';
-      statusEl.textContent = 'Password reset is not connected in this demo. Enter any email and password to test the form.';
-    });
+      function announce(message, tone) {
+        state.textContent = message;
+        state.className = 'status' + (tone ? ' is-' + tone : '');
+      }
+
+      var savedMail = readSavedMail();
+      if (savedMail) {
+        mail.value = savedMail;
+        remember.checked = true;
+      }
+
+      reveal.addEventListener('click', function () {
+        var concealed = phrase.type === 'password';
+        phrase.type = concealed ? 'text' : 'password';
+        reveal.textContent = concealed ? 'Conceal' : 'Reveal';
+        reveal.setAttribute('aria-pressed', String(concealed));
+        phrase.focus();
+      });
+
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        var address = mail.value.trim();
+        saveMail(remember.checked ? address : '');
+        announce(
+          'Console unlocked for ' + address +
+            (remember.checked ? '. The address will be filled in next time.' : '.'),
+          'ok'
+        );
+      });
+
+      form.addEventListener('reset', function () {
+        window.setTimeout(function () {
+          announce('');
+          phrase.type = 'password';
+          reveal.textContent = 'Reveal';
+          reveal.setAttribute('aria-pressed', 'false');
+          if (savedMail) {
+            mail.value = savedMail;
+            remember.checked = true;
+          }
+        }, 0);
+      });
+
+      resetHelp.addEventListener('click', function () {
+        announce(
+          'Passphrase reset is not connected to a server in this demo. Use any eight-character phrase to try the form.',
+          'warn'
+        );
+        phrase.focus();
+      });
+    })();
   </script>
 
   <script src="../dune.js" data-root="../" data-week="Week 8" defer></script>

@@ -4,392 +4,614 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#15120F">
-  <meta name="description" content="Web Programming course task by Xasanov Elbek (202537363), Gachon University.">
-  <title>Week 11 · Task 2: Study Guide Practice Exercises</title>
+  <meta name="description" content="Week 11 React practice by Xasanov Elbek (202537363): default props, conditional rendering, children composition and a small crew card lab.">
+  <title>Guide Exercises · Week 11 · Web Programming</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <script>(function(){var t=localStorage.getItem("site-theme")||"dark";document.documentElement.setAttribute("data-theme",t);document.documentElement.classList.add("js");})();</script>
   <link rel="stylesheet" href="../theme.css">
-  <style>
-    .task-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 24px; }
-    .task-nav a {
-      display: inline-block; padding: 6px 14px; border-radius: 999px;
-      font-size: 0.88rem; font-weight: 600; text-decoration: none;
-      background: var(--surface); border: 1px solid var(--border); color: var(--text);
-      transition: all .2s;
-    }
-    .task-nav a:hover, .task-nav a.active {
-      background: var(--primary); color: #fff; border-color: var(--primary);
-    }
-    .exercise-badge {
-      background: #e0f2fe; color: #0284c7; padding: 3px 10px; border-radius: 6px;
-      font-size: 0.82rem; font-weight: 700; display: inline-block; margin-bottom: 8px;
-    }
-
-    /* Exercise 1: ProfileCard styling */
-    .profile-card-comp {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 20px;
-      background: #fff;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      box-shadow: 0 4px 14px rgba(15, 27, 61, 0.05);
-      transition: transform 0.2s, box-shadow 0.2s;
-    }
-    .profile-card-comp:hover {
-      transform: translateY(-4px);
-      box-shadow: var(--shadow);
-    }
-    .profile-avatar {
-      width: 80px; height: 80px; border-radius: 50%;
-      object-fit: cover; border: 3px solid var(--line-strong); margin-bottom: 12px;
-    }
-    .profile-card-comp h3 { margin: 0 0 4px; font-size: 1.15rem; color: #0f172a; }
-    .profile-card-comp .role { color: var(--muted); margin: 0 0 10px; font-size: 0.9rem; font-weight: 500; }
-    .profile-card-comp a {
-      color: var(--primary); text-decoration: none; font-size: 0.88rem; font-weight: 600;
-      word-break: break-all;
-    }
-    .profile-card-comp a:hover { text-decoration: underline; }
-
-    /* Exercise 2: Notifications styling */
-    .notif-list { list-style: none; padding: 0; margin: 12px 0; display: flex; flex-direction: column; gap: 8px; }
-    .notif-item {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 12px 16px; border-radius: 10px; border-left: 5px solid;
-      background: var(--surface-2); border: 1px solid var(--line); border-left-width: 5px;
-      transition: transform 0.2s;
-    }
-    .notif-item:hover { transform: translateX(4px); }
-    .notif-item.success { border-left-color: var(--gold); background: rgba(201, 163, 106, 0.14); }
-    .notif-item.warning { border-left-color: var(--spice); background: rgba(200, 117, 50, 0.16); }
-    .notif-item.info    { border-left-color: var(--sand); background: rgba(201, 163, 106, 0.08); }
-    .notif-content { display: flex; align-items: center; gap: 10px; font-size: 0.92rem; font-weight: 500; }
-    .notif-dismiss {
-      background: none; border: none; font-size: 1.1rem; color: var(--muted);
-      cursor: pointer; padding: 0 4px; line-height: 1;
-    }
-    .notif-dismiss:hover { color: var(--spice-bright); }
-
-    /* Exercise 3: Composition Card styling */
-    .comp-box {
-      border: 1px solid #bae6fd;
-      border-radius: 12px;
-      padding: 18px 22px;
-      margin-bottom: 16px;
-      background: #ffffff;
-      box-shadow: 0 2px 8px rgba(14, 116, 144, 0.04);
-    }
-    .comp-box h3 { margin: 0 0 10px; color: var(--gold); font-size: 1.1rem; border-bottom: 1px solid var(--line); padding-bottom: 6px; }
-
-    .student-inline-card {
-      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
-      background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px;
-      padding: 14px 18px;
-    }
-    .student-inline-card h4 { margin: 0; color: var(--gold); font-size: 1.05rem; }
-    .student-inline-card p { margin: 2px 0 0; color: var(--muted); font-size: 0.85rem; }
-    .student-inline-card .student-id-chip {
-      background: rgba(200, 117, 50, 0.16); border: 1px solid var(--line-strong);
-      color: var(--gold); padding: 4px 12px; border-radius: 999px;
-      font-weight: 700; font-size: 0.85rem; white-space: nowrap;
-    }
-
-    .code-box {
-      background: #0f1b3d; color: #e2e8f0; padding: 14px; border-radius: 8px;
-      font-family: ui-monospace, Consolas, monospace; font-size: 0.83rem;
-      overflow-x: auto; margin-top: 10px; white-space: pre-wrap;
-    }
-  </style>
-
-  <!-- React 18 & Babel Standalone -->
+  <link rel="stylesheet" href="../assets/lesson.css?v=20261212">
   <script crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
   <script crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.24.7/babel.min.js"></script>
 </head>
 <body>
-  <a class="skip-link" href="#main">skip to main content</a>
-  <header>
-    <strong>Elbek</strong> <span style="margin-left:10px;font-size:.9rem;opacity:.85">Week 11 · Task 2 · <a href="../" style="color:#fff">All tasks</a></span>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="banner page-hero">
+    <p class="eyebrow">Week 11 · Practice Set</p>
+    <h1>Guide Exercises</h1>
+    <p class="lede">
+      Four short React builds: a default prop, a dismissible notice list, a wrapper that uses
+      <code>children</code>, and the Monday crew card.
+    </p>
+    <ul class="hero-tags">
+      <li>default props</li>
+      <li>conditional render</li>
+      <li>props.children</li>
+      <li>list keys</li>
+    </ul>
   </header>
 
   <main id="main" tabindex="-1">
-    <section class="banner" style="margin:-30px -18px 20px;border-radius:0 0 22px 22px">
-      <h1>Study Guide Practice Exercises</h1>
-      <p>Exercises 1, 2, 3 &amp; Monday Lecture Labs from Week 11</p>
-    </section>
-
-    <!-- Navigation -->
-    <nav class="task-nav" aria-label="Week 11 Tasks">
-      <a href="./task1.html">Task 1: Student Directory (11-A)</a>
-      <a class="active" href="./task2.html">Task 2: Study Guide Exercises</a>
-      <a href="./task3.html">Task 3: ProductCard Challenge</a>
-      <a href="./task4.html">Task 4: Portfolio Gallery</a>
-      <a href="./task5.html">Task 5: Course Catalog &amp; Grades</a>
-      <a href="../week11_2/index.html">Week 11.2 · State &amp; Events</a>
+    <nav class="task-nav" aria-label="Week 11 tasks">
+      <a href="./task1.html">Task 1 · Cohort Roster</a>
+      <a class="active" href="./task2.html" aria-current="page">Task 2 · Guide Exercises</a>
+      <a href="./task3.html">Task 3 · ProductCard</a>
+      <a href="./task4.html">Task 4 · Project Gallery</a>
+      <a href="./task5.html">Task 5 · Course Board</a>
+      <a href="../week11_2/index.html">11.2 · State &amp; Events</a>
     </nav>
 
-    <!-- REACT ROOT MOUNT -->
     <div id="root">
-      <div style="padding:20px;text-align:center;color:var(--muted)">Loading Practice Labs...</div>
+      <p class="loading">Loading the practice builds…</p>
     </div>
   </main>
 
-  <footer>
-    <p>&copy; 2026 Elbek (202537363) · Web Programming K0126002 · Task 2</p>
-  </footer>
+  <style>
+    .loading {
+      padding: 20px;
+      color: var(--muted);
+      text-align: center;
+    }
 
-  <!-- React Interactive Applications -->
+    .exercise {
+      margin-bottom: 26px;
+      padding: clamp(20px, 3.2vw, 30px);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+    }
+
+    .exercise-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 4px;
+    }
+
+    .exercise-no {
+      color: var(--spice-bright);
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .exercise h2 {
+      margin: 0;
+      color: var(--gold);
+      font-family: var(--display);
+      font-size: clamp(1.35rem, 2.8vw, 1.7rem);
+      line-height: 1.2;
+    }
+
+    .exercise > p {
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: 0.88rem;
+      line-height: 1.7;
+    }
+
+    .exercise code {
+      color: var(--sand);
+      font-family: var(--mono);
+      font-size: 0.86em;
+    }
+
+    .demo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin: 16px 0 18px;
+    }
+
+    .guide-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      padding: 20px 16px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface-2);
+      text-align: center;
+    }
+
+    .guide-avatar {
+      width: 64px;
+      height: 64px;
+      margin-bottom: 6px;
+      border: 2px solid var(--line-strong);
+      border-radius: 50%;
+      background: var(--surface-3);
+      object-fit: cover;
+    }
+
+    .guide-card h3 {
+      margin: 0;
+      color: var(--beige);
+      font-size: 1rem;
+    }
+
+    .guide-role {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.78rem;
+    }
+
+    .guide-card a {
+      color: var(--sand);
+      font-size: 0.75rem;
+      overflow-wrap: anywhere;
+    }
+
+    .notice-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .notice-tools button {
+      padding: 0.5em 0.9em !important;
+      font-size: 0.66rem !important;
+    }
+
+    .notice-list {
+      display: grid;
+      gap: 8px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .notice {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--sand);
+      border-radius: var(--radius);
+      background: var(--surface-2);
+      font-size: 0.85rem;
+    }
+
+    .notice[data-kind="success"] {
+      border-left-color: var(--gold);
+    }
+
+    .notice[data-kind="hazard"] {
+      border-left-color: var(--spice-bright);
+    }
+
+    .notice-icon {
+      display: grid;
+      place-items: center;
+      width: 22px;
+      height: 22px;
+      flex: 0 0 auto;
+      border: 1px solid var(--line-strong);
+      border-radius: 50%;
+      color: var(--gold);
+      font-family: var(--mono);
+      font-size: 0.7rem;
+    }
+
+    .notice-text {
+      flex: 1 1 auto;
+      color: var(--beige);
+    }
+
+    .notice-close {
+      width: 26px;
+      height: 26px;
+      padding: 0 !important;
+      border: 1px solid var(--line) !important;
+      border-radius: 50% !important;
+      background: transparent !important;
+      color: var(--muted) !important;
+      font-size: 0.9rem !important;
+      line-height: 1;
+    }
+
+    .notice-close:hover {
+      border-color: var(--spice) !important;
+      color: var(--beige) !important;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .notice-empty {
+      margin: 0;
+      padding: 14px;
+      border: 1px dashed var(--line-strong);
+      border-radius: var(--radius);
+      color: var(--muted);
+      font-size: 0.85rem;
+      text-align: center;
+    }
+
+    .frame-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin: 16px 0 18px;
+    }
+
+    .frame {
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--gold);
+      border-radius: var(--radius);
+      background: var(--surface-2);
+    }
+
+    .frame h3 {
+      margin: 0 0 8px;
+      color: var(--gold);
+      font-family: var(--display);
+      font-size: 1.1rem;
+    }
+
+    .frame ul {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--beige);
+      font-size: 0.84rem;
+      line-height: 1.75;
+    }
+
+    .crew-card {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 14px;
+      padding: 14px 18px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface-2);
+    }
+
+    .crew-card h3 {
+      margin: 0;
+      color: var(--beige);
+      font-size: 1rem;
+    }
+
+    .crew-card p {
+      margin: 2px 0 0;
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    .crew-chip {
+      padding: 3px 10px;
+      border: 1px solid var(--line-strong);
+      border-radius: 999px;
+      color: var(--sand);
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.06em;
+    }
+
+    .code-block {
+      margin-top: 4px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--code-bg);
+    }
+
+    .code-block summary {
+      padding: 9px 14px;
+      color: var(--sand);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .code-block pre {
+      margin: 0;
+      padding: 14px;
+      overflow-x: auto;
+      border-top: 1px solid var(--line);
+      color: var(--sand);
+      font-size: 0.75rem;
+      line-height: 1.7;
+    }
+  </style>
+
   <script type="text/babel">
     const { useState } = React;
 
-    // SVG Default Avatar placeholder
-    const DEFAULT_AVATAR = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='%231a56db'/><circle cx='32' cy='24' r='11' fill='%23ffffff'/><path d='M10 58c3-14 12-20 22-20s19 6 22 20z' fill='%23ffffff'/></svg>";
+    const FALLBACK_PORTRAIT =
+      "data:image/svg+xml;utf8," +
+      encodeURIComponent(
+        "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'>" +
+        "<rect width='64' height='64' fill='#2e241b'/>" +
+        "<circle cx='32' cy='24' r='10' fill='#c9a36a'/>" +
+        "<path d='M12 58c2-13 10-19 20-19s18 6 20 19z' fill='#c9a36a'/>" +
+        "</svg>"
+      );
 
-    /* ========================================================
-       EXERCISE 1: ProfileCard with Default Props
-       ======================================================== */
-    function ProfileCard({ name, role, email, avatarUrl = DEFAULT_AVATAR }) {
+    const MARKED_PORTRAIT =
+      "data:image/svg+xml;utf8," +
+      encodeURIComponent(
+        "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'>" +
+        "<rect width='64' height='64' fill='#c87532'/>" +
+        "<text x='32' y='42' font-family='Georgia,serif' font-size='28' fill='#15120f' text-anchor='middle'>MS</text>" +
+        "</svg>"
+      );
+
+    /* Exercise 1: default prop for a missing portrait. */
+    function GuideCard({ name, role, email, portrait = FALLBACK_PORTRAIT }) {
       return (
-        <div className="profile-card-comp">
-          <img loading="lazy" className="profile-avatar" src={avatarUrl} alt={name}
-               onError={(e) => { e.currentTarget.src = DEFAULT_AVATAR; }} />
+        <article className="guide-card">
+          <img className="guide-avatar" src={portrait} alt="" width="64" height="64" />
           <h3>{name}</h3>
-          <p className="role">{role}</p>
-          <a href={`mailto:${email}`}>{email}</a>
-        </div>
+          <p className="guide-role">{role}</p>
+          <a href={'mailto:' + email}>{email}</a>
+        </article>
       );
     }
 
-    /* ========================================================
-       EXERCISE 2: NotificationList with Conditional Rendering
-       ======================================================== */
-    function NotificationItem({ type, message, onDismiss }) {
-      const icon = type === 'success' ? '✅' : type === 'warning' ? '⚠️' : 'ℹ️';
+    /* Exercise 2: conditional icon and a dismiss action. */
+    function Notice({ kind, text, onDismiss }) {
+      const symbol = kind === 'success' ? '✓' : kind === 'hazard' ? '!' : 'i';
       return (
-        <li className={`notif-item ${type}`}>
-          <div className="notif-content">
-            <span style={{fontSize:'1.2rem'}}>{icon}</span>
-            <span>{message}</span>
-          </div>
+        <li className="notice" data-kind={kind}>
+          <span className="notice-icon" aria-hidden="true">{symbol}</span>
+          <span className="notice-text">{text}</span>
           <button
             type="button"
-            className="notif-dismiss"
+            className="notice-close"
             onClick={onDismiss}
-            title="Dismiss notification"
-            aria-label="Dismiss notification"
+            aria-label={'Dismiss: ' + text}
           >
-            &times;
+            ×
           </button>
         </li>
       );
     }
 
-    function NotificationDemo() {
-      const [notifications, setNotifications] = useState([
-        { id: 1, type: 'success', message: 'Task 11-A React code successfully validated (Score: 30/30)' },
-        { id: 2, type: 'warning', message: 'Course homework submission deadline approaching' },
-        { id: 3, type: 'info',    message: 'Week 12 React State & Effects materials are now live' }
+    function NoticeBoard() {
+      const [items, setItems] = useState([
+        { id: 1, kind: 'success', text: 'Route survey copied to the shared field drive.' },
+        { id: 2, kind: 'hazard', text: 'Wind warning after 16:00 near the ridge line.' },
+        { id: 3, kind: 'info', text: 'Water rations are restocked every second morning.' }
       ]);
 
-      const addNotification = (type, text) => {
-        setNotifications(prev => [
-          ...prev,
-          { id: Date.now(), type, message: `${text} (at ${new Date().toLocaleTimeString()})` }
-        ]);
-      };
+      function add(kind, text) {
+        setItems(function (current) {
+          return current.concat({ id: Date.now(), kind: kind, text: text });
+        });
+      }
 
-      const removeNotification = (id) => {
-        setNotifications(prev => prev.filter(n => n.id !== id));
-      };
+      function dismiss(id) {
+        setItems(function (current) {
+          return current.filter(function (item) { return item.id !== id; });
+        });
+      }
 
       return (
         <div>
-          <div style={{display:'flex',gap:'8px',flexWrap:'wrap',marginBottom:'12px'}}>
-            <button className="btn" style={{padding:'6px 14px',fontSize:'0.85rem'}} onClick={() => addNotification('success', 'Build compiled')}>
-              + Add Success (✅)
+          <div className="notice-tools">
+            <button type="button" onClick={function () { add('success', 'New note added at ' + new Date().toLocaleTimeString() + '.'); }}>
+              Add success
             </button>
-            <button className="btn" style={{background:'#d97706',padding:'6px 14px',fontSize:'0.85rem'}} onClick={() => addNotification('warning', 'Low battery')}>
-              + Add Warning (⚠️)
+            <button type="button" onClick={function () { add('hazard', 'New hazard logged at ' + new Date().toLocaleTimeString() + '.'); }}>
+              Add hazard
             </button>
-            <button className="btn" style={{background:'#0284c7',padding:'6px 14px',fontSize:'0.85rem'}} onClick={() => addNotification('info', 'System update')}>
-              + Add Info (ℹ️)
+            <button type="button" onClick={function () { add('info', 'New update posted at ' + new Date().toLocaleTimeString() + '.'); }}>
+              Add update
             </button>
           </div>
 
-          <ul className="notif-list">
-            {notifications.map(n => (
-              <NotificationItem
-                key={n.id}
-                type={n.type}
-                message={n.message}
-                onDismiss={() => removeNotification(n.id)}
-              />
-            ))}
+          <ul className="notice-list">
+            {items.map(function (item) {
+              return (
+                <Notice
+                  key={item.id}
+                  kind={item.kind}
+                  text={item.text}
+                  onDismiss={function () { dismiss(item.id); }}
+                />
+              );
+            })}
           </ul>
-          {notifications.length === 0 && (
-            <p style={{color:'var(--muted)',fontStyle:'italic',margin:'10px 0'}}>No notifications remaining. Click the buttons above to add one!</p>
+
+          {items.length === 0 && (
+            <p className="notice-empty">The board is clear. Add a note with the buttons above.</p>
           )}
         </div>
       );
     }
 
-    /* ========================================================
-       EXERCISE 3: Card with props.children (Wrapper Component)
-       ======================================================== */
-    function Card({ title, children }) {
+    /* Exercise 3: a wrapper whose content comes through children. */
+    function Frame({ title, children }) {
       return (
-        <div className="comp-box">
+        <section className="frame">
           <h3>{title}</h3>
-          <div>{children}</div>
-        </div>
+          {children}
+        </section>
       );
     }
 
-    /* ========================================================
-       IN-CLASS LAB: StudentCard (Monday Lecture Challenge)
-       ======================================================== */
-    function StudentCard({ name, id, major }) {
+    /* Monday lab: a compact card built from three props. */
+    function CrewCard({ name, studentId, programme }) {
       return (
-        <div className="student-inline-card">
+        <div className="crew-card">
           <div>
-            <h4>{name}</h4>
-            <p>Major: {major}</p>
+            <h3>{name}</h3>
+            <p>{programme}</p>
           </div>
-          <span className="student-id-chip">ID: {id}</span>
+          <span className="crew-chip">ID {studentId}</span>
         </div>
       );
     }
 
-    /* ========================================================
-       MAIN PAGE CONTAINER
-       ======================================================== */
-    function App() {
+    function PracticeApp() {
       return (
-        <>
-          {/* Section 1: ProfileCard */}
-          <article className="card">
-            <span className="exercise-badge">Exercise 1</span>
-            <h2>Exercise 1: ProfileCard (Default Props)</h2>
-            <p>Demonstrates receiving props (<code>name</code>, <code>role</code>, <code>email</code>) and handling missing values with a default prop fallback for <code>avatarUrl</code>.</p>
+        <div>
+          <section className="exercise">
+            <div className="exercise-head">
+              <span className="exercise-no">Exercise 01</span>
+              <h2>Default props</h2>
+            </div>
+            <p>
+              <code>GuideCard</code> declares a fallback portrait in the parameter list. The first
+              card leaves the prop out, the second passes its own image, and the third uses a
+              different role to show the same component adapting.
+            </p>
 
-            <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit, minmax(230px, 1fr))',gap:16,margin:'16px 0'}}>
-              {/* Card 1: Uses default prop */}
-              <ProfileCard
+            <div className="demo-grid">
+              <GuideCard
+                name="Orin Vale"
+                role="Route historian"
+                email="orin.vale@example.com"
+              />
+              <GuideCard
+                name="Mira Sol"
+                role="Field archivist"
+                email="mira.sol@example.com"
+                portrait={MARKED_PORTRAIT}
+              />
+              <GuideCard
                 name="Xasanov Elbek"
-                role="Computer Science Student"
-                email="xasanove879@gmail.com"
-              />
-              {/* Card 2: Uses Dr. Toshpulatov's profile */}
-              <ProfileCard
-                name="Dr. Toshpulatov"
-                role="Professor · Web Programming"
-                email="muhiddin@gachon.ac.kr"
-              />
-              {/* Card 3: Classmate with custom avatar */}
-              <ProfileCard
-                name="Muso"
-                role="Frontend Developer"
-                email="muso@gachon.ac.kr"
-                avatarUrl="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=160&auto=format&fit=crop&q=80"
+                role="Computer Science student"
+                email="elbek@example.com"
               />
             </div>
 
-            <div className="code-box">
-              <code>{`// Destructuring with default prop syntax
-function ProfileCard({ name, role, email, avatarUrl = 'default-avatar.svg' }) {
+            <details className="code-block">
+              <summary>Show the default-prop pattern</summary>
+              <pre><code>{`function GuideCard({ name, role, email, portrait = FALLBACK_PORTRAIT }) {
   return (
-    <div className="card">
-      <img loading="lazy" src={avatarUrl} alt={name} />
-      <h3>{name}</h3>
-      <p>{role}</p>
-      <a href={"mailto:" + email}>{email}</a>
-    </div>
+    &lt;article className="guide-card"&gt;
+      &lt;img src={portrait} alt="" /&gt;
+      &lt;h3&gt;{name}&lt;/h3&gt;
+      &lt;p&gt;{role}&lt;/p&gt;
+      &lt;a href={'mailto:' + email}&gt;{email}&lt;/a&gt;
+    &lt;/article&gt;
   );
-}`}</code>
+}`}</code></pre>
+            </details>
+          </section>
+
+          <section className="exercise">
+            <div className="exercise-head">
+              <span className="exercise-no">Exercise 02</span>
+              <h2>Conditional rendering</h2>
             </div>
-          </article>
+            <p>
+              Each notice stores a <code>kind</code> and chooses its symbol from that value. Adding
+              a record uses a new array, and dismissing one filters by <code>id</code>, so React
+              keeps every key stable.
+            </p>
 
-          {/* Section 2: Notifications */}
-          <article className="card">
-            <span className="exercise-badge">Exercise 2</span>
-            <h2>Exercise 2: Notification List (Conditional Rendering)</h2>
-            <p>Renders a list of notification items with conditional icons (✅ for <code>success</code>, ⚠️ for <code>warning</code>, ℹ️ for <code>info</code>) mapped with unique <code>key</code> props. Try adding and dismissing items below:</p>
+            <NoticeBoard />
 
-            <NotificationDemo />
+            <details className="code-block">
+              <summary>Show the conditional symbol</summary>
+              <pre><code>{`function Notice({ kind, text, onDismiss }) {
+  const symbol = kind === 'success' ? '✓' : kind === 'hazard' ? '!' : 'i';
 
-            <div className="code-box">
-              <code>{`// Conditional rendering with ternary operator
-function NotificationItem({ type, message }) {
-  const icon = type === 'success' ? '✅' : type === 'warning' ? '⚠️' : 'ℹ️';
   return (
-    <li className={"notif " + type}>
-      <span>{icon}</span> {message}
-    </li>
+    &lt;li className="notice" data-kind={kind}&gt;
+      &lt;span aria-hidden="true"&gt;{symbol}&lt;/span&gt;
+      &lt;span&gt;{text}&lt;/span&gt;
+      &lt;button onClick={onDismiss}&gt;×&lt;/button&gt;
+    &lt;/li&gt;
   );
-}`}</code>
+}`}</code></pre>
+            </details>
+          </section>
+
+          <section className="exercise">
+            <div className="exercise-head">
+              <span className="exercise-no">Exercise 03</span>
+              <h2>Composition with children</h2>
             </div>
-          </article>
+            <p>
+              <code>Frame</code> owns the border, heading and spacing. The two lists below are
+              passed as children, so the wrapper never needs to know what they contain.
+            </p>
 
-          {/* Section 3: Component Composition */}
-          <article className="card">
-            <span className="exercise-badge">Exercise 3</span>
-            <h2>Exercise 3: Wrapper Components with <code>props.children</code></h2>
-            <p>Creates a reusable <code>Card</code> layout component that wraps diverse child content using <code>props.children</code>.</p>
-
-            <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit, minmax(280px, 1fr))',gap:16}}>
-              <Card title="📘 Lecture Topics Covered">
-                <ul style={{paddingLeft:20,margin:0,fontSize:'0.9rem',lineHeight:1.6}}>
-                  <li>JSX Compiler (<code>React.createElement</code>)</li>
-                  <li>Functional Components &amp; PascalCase Naming</li>
-                  <li>One-way data flow via read-only Props</li>
-                  <li>Lists with <code>.map()</code> &amp; unique keys</li>
+            <div className="frame-grid">
+              <Frame title="React ideas in this set">
+                <ul>
+                  <li>JSX becomes a function call after compilation.</li>
+                  <li>Props flow in one direction, from parent to child.</li>
+                  <li>Lists need a stable <code>key</code>.</li>
+                  <li><code>children</code> lets a wrapper stay generic.</li>
                 </ul>
-              </Card>
+              </Frame>
 
-              <Card title="✅ Week 11 Homework Checklist">
-                <ul style={{paddingLeft:20,margin:0,fontSize:'0.9rem',lineHeight:1.6}}>
-                  <li>Task 11-A Student Directory (30 pts)</li>
-                  <li>Exercise 1 ProfileCard with default props</li>
-                  <li>Exercise 2 Notification conditional icons</li>
-                  <li>Exercise 3 Layout with props.children</li>
+              <Frame title="Revision checklist">
+                <ul>
+                  <li>Default value written in the destructuring pattern.</li>
+                  <li>Ternary chooses the icon, not a separate component.</li>
+                  <li>State updates return a new array.</li>
+                  <li>One card component reused for three records.</li>
                 </ul>
-              </Card>
+              </Frame>
             </div>
 
-            <div className="code-box">
-              <code>{`// Reusable container using props.children
-function Card({ title, children }) {
+            <details className="code-block">
+              <summary>Show the wrapper</summary>
+              <pre><code>{`function Frame({ title, children }) {
   return (
-    <div className="box">
-      <h3>{title}</h3>
-      <div>{children}</div>
-    </div>
+    &lt;section className="frame"&gt;
+      &lt;h3&gt;{title}&lt;/h3&gt;
+      {children}
+    &lt;/section&gt;
   );
-}`}</code>
+}`}</code></pre>
+            </details>
+          </section>
+
+          <section className="exercise">
+            <div className="exercise-head">
+              <span className="exercise-no">Monday lab</span>
+              <h2>Crew card</h2>
             </div>
-          </article>
+            <p>
+              The lab card receives three scalar props and puts the identifier in its own chip.
+              Nothing inside the component is hard-coded to one student.
+            </p>
 
-          {/* Section 4: In-Class Lab */}
-          <article className="card">
-            <span className="exercise-badge">Monday Lab</span>
-            <h2>In-Class Lab: StudentCard Attendance Challenge</h2>
-            <p>From Monday Visual Lecture Slide 14: Filling in the blanks to render a student card displaying the student ID.</p>
-
-            <StudentCard
+            <CrewCard
               name="Xasanov Elbek"
-              id="202537363"
-              major="Computer Science (K0126_002)"
+              studentId="202537363"
+              programme="Computer Science · K0126_002"
             />
-          </article>
-        </>
+
+            <details className="code-block">
+              <summary>Show the crew card</summary>
+              <pre><code>{`function CrewCard({ name, studentId, programme }) {
+  return (
+    &lt;div className="crew-card"&gt;
+      &lt;div&gt;
+        &lt;h3&gt;{name}&lt;/h3&gt;
+        &lt;p&gt;{programme}&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;span className="crew-chip"&gt;ID {studentId}&lt;/span&gt;
+    &lt;/div&gt;
+  );
+}`}</code></pre>
+            </details>
+          </section>
+        </div>
       );
     }
 
-    ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+    ReactDOM.createRoot(document.getElementById('root')).render(<PracticeApp />);
   </script>
-  <script src="../reveal.js"></script>
+
   <script src="../dune.js" data-root="../" data-week="Week 11" defer></script>
 </body>
 </html>

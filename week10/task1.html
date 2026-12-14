@@ -4,74 +4,472 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#15120F">
-  <meta name="description" content="Web Programming course task by Xasanov Elbek (202537363), Gachon University.">
-  <title>Week 10: Git, GitHub and Deployment</title>
+  <meta name="description" content="Week 10 deployment log by Xasanov Elbek (202537363): Git commands, a feature branch, GitHub Pages settings, a custom 404 page and the checks that shipped this course site.">
+  <title>Deployment Log · Week 10 · Web Programming</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <script>(function(){var t=localStorage.getItem("site-theme")||"dark";document.documentElement.setAttribute("data-theme",t);document.documentElement.classList.add("js");})();</script>
   <link rel="stylesheet" href="../theme.css">
-<style>
-    .links a{margin-right:14px;font-weight:600}
-    ul.check{list-style:none;padding:0}
-    ul.check li{margin-bottom:6px}
-    ul.check li::before{content:"\2713\00a0";color:#166534;font-weight:700}
-  </style>
+  <link rel="stylesheet" href="../assets/lesson.css?v=20261212">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
-  <header><strong>Elbek</strong> <span style="color:#cbd5e1;margin-left:10px;font-size:.9rem">Week 10 · <a href="../" style="color:#fff">All tasks</a></span></header>
-  <main id="main" tabindex="-1">
-    <section class="banner" style="margin:-30px -18px 10px;border-radius:0 0 22px 22px"><h1>Week 10 tasks</h1>
-    <p>Everything from the Git and Deployment lectures, each one live on GitHub Pages.</p></section>
 
-    <h2 class="reveal">Homework</h2>
-    <article class="card">
-      <h3>1. Personal portfolio</h3>
-      <p>Semantic HTML, responsive CSS, a dark mode toggle, alt text on every image and a Lighthouse score of 100 in all categories.</p>
-      <p class="links"><a href="https://absalyut.github.io/web_programming/portfolio/">Live site</a><a href="https://github.com/absalyut/web_programming">Repository</a><a href="https://github.com/absalyut/web_programming/commits/main/">Commits</a></p>
-    </article>
-    <article class="card">
-      <h3>2. webpro-w9</h3>
-      <p>A page with my name and the date, published with Pages, plus the Friday 404 exercises.</p>
-      <p class="links"><a href="https://absalyut.github.io/web_programming/week9/task1.html">Live site</a><a href="https://github.com/absalyut/web_programming">Repository</a><a href="https://github.com/absalyut/web_programming/commits/main/">Commits</a></p>
-    </article>
-    <article class="card">
-      <h3>3. Book Search app</h3>
-      <p>The Book Search app (Open Library API) deployed with <code>index.html</code> in the root, relative paths only and no debug logging.</p>
-      <p class="links"><a href="https://absalyut.github.io/web_programming/week7/book-search.html">Live site</a><a href="https://github.com/absalyut/web_programming/blob/main/week7/book-search.html">Source code</a><a href="https://github.com/absalyut/web_programming/commits/main/week7/book-search.html">Commits</a></p>
-    </article>
-
-    <h2 class="reveal">Monday practice: Git</h2>
-    <table class="reveal">
-      <thead><tr><th>Exercise</th><th>Commands</th></tr></thead>
-      <tbody>
-        <tr><td>E1 First repository</td><td><code>git init</code>, <code>git add index.html</code>, <code>git commit -m "Initial commit"</code></td></tr>
-        <tr><td>E2 Branch and merge</td><td><code>git checkout -b feature-style</code>, commit <code>style.css</code>, <code>git checkout main</code>, <code>git merge feature-style</code></td></tr>
-        <tr><td>E3 Push</td><td><code>git remote add origin ...</code>, <code>git push -u origin main</code></td></tr>
-      </tbody>
-    </table>
-
-    <h2 class="reveal">Friday practice: GitHub Pages</h2>
-    <table class="reveal">
-      <thead><tr><th>Exercise</th><th>Result</th></tr></thead>
-      <tbody>
-        <tr><td>E1 Enable Pages</td><td>Settings, Pages, branch <code>main</code>, folder <code>/(root)</code>; the site went live in about a minute.</td></tr>
-        <tr><td>E2 Default 404</td><td>GitHub's default page is plain and gives no way back, so it is a poor experience.</td></tr>
-        <tr><td>E3 Custom 404</td><td>Added <code>404.html</code> with a friendly message and a "Back to Home" link, then pushed it.</td></tr>
-      </tbody>
-    </table>
-    <p style="margin-top:10px">This course site also has its own styled 404 page: <a href="../this-page-does-not-exist.html">test a missing page</a>.</p>
-
-    <h2 class="reveal">Deployment checklist</h2>
-    <ul class="check">
-      <li>All file paths are relative.</li>
-      <li>File names are lowercase (GitHub's servers are case-sensitive).</li>
-      <li>No debug <code>console.log()</code> calls left.</li>
-      <li>No API keys, passwords or tokens in the public repo.</li>
-      <li><code>index.html</code> is in the repo root.</li>
-      <li>Tested the live URL in a private window.</li>
+  <header class="banner page-hero">
+    <p class="eyebrow">Week 10 · Git, GitHub &amp; Pages</p>
+    <h1>Deployment Log</h1>
+    <p class="lede">
+      From an empty folder to a live address: the repository, the feature branch, the Pages
+      settings and the final checks that put this course site online.
+    </p>
+    <ul class="hero-tags">
+      <li>git init → push</li>
+      <li>feature branch</li>
+      <li>Pages from main</li>
+      <li>custom 404</li>
     </ul>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <div class="log-grid">
+      <section class="log-main" aria-labelledby="route-title">
+        <h2 id="route-title">Route to production</h2>
+        <p class="section-note">Four stages, in the order I ran them.</p>
+
+        <ol class="route">
+          <li class="phase">
+            <span class="phase-no" aria-hidden="true">01</span>
+            <div class="phase-body">
+              <h3>Create the local repository</h3>
+              <p>
+                The project starts as a normal folder. <code>git init</code> turns it into a
+                repository, the first commit records the starting point, and later changes can be
+                compared against it.
+              </p>
+              <pre class="commands"><code>git init
+git add index.html style.css
+git commit -m "Add the first page and stylesheet"
+git status</code></pre>
+            </div>
+          </li>
+
+          <li class="phase">
+            <span class="phase-no" aria-hidden="true">02</span>
+            <div class="phase-body">
+              <h3>Work on a branch, then merge</h3>
+              <p>
+                A separate branch keeps experiments away from <code>main</code>. Once the new
+                styles are checked, the branch is merged back so history shows both the work and
+                the integration.
+              </p>
+              <pre class="commands"><code>git switch -c feature/layout
+git add .
+git commit -m "Rework the page layout"
+git switch main
+git merge feature/layout</code></pre>
+            </div>
+          </li>
+
+          <li class="phase">
+            <span class="phase-no" aria-hidden="true">03</span>
+            <div class="phase-body">
+              <h3>Connect the remote and push</h3>
+              <p>
+                The remote points at the GitHub repository. The first push publishes
+                <code>main</code>; every later push updates the same branch.
+              </p>
+              <pre class="commands"><code>git remote add origin https://github.com/absalyut/web_programming.git
+git branch -M main
+git push -u origin main</code></pre>
+            </div>
+          </li>
+
+          <li class="phase">
+            <span class="phase-no" aria-hidden="true">04</span>
+            <div class="phase-body">
+              <h3>Publish with GitHub Pages</h3>
+              <p>
+                Pages reads the selected branch and folder, then builds the public address. The
+                repository uses <code>main</code> and <code>/(root)</code>, so
+                <code>index.html</code> becomes the home page and <code>404.html</code> handles
+                missing paths.
+              </p>
+              <p class="phase-result">
+                <span>Settings → Pages → main → /(root)</span>
+                <span>Live in about a minute</span>
+              </p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <aside class="log-side" aria-labelledby="side-title">
+        <h2 id="side-title">Repository facts</h2>
+        <dl class="facts">
+          <div>
+            <dt>Remote</dt>
+            <dd><a href="https://github.com/absalyut/web_programming" target="_blank" rel="noopener">absalyut/web_programming</a></dd>
+          </div>
+          <div>
+            <dt>Publishing branch</dt>
+            <dd>main</dd>
+          </div>
+          <div>
+            <dt>Pages folder</dt>
+            <dd>/(root)</dd>
+          </div>
+          <div>
+            <dt>Error page</dt>
+            <dd>404.html with a route home</dd>
+          </div>
+          <div>
+            <dt>Live address</dt>
+            <dd><a href="https://absalyut.github.io/web_programming/" target="_blank" rel="noopener">absalyut.github.io/web_programming</a></dd>
+          </div>
+        </dl>
+
+        <p class="note info">
+          GitHub's default “site not found” screen is plain and offers no route back. The custom
+          page keeps the course navigation and wording instead.
+        </p>
+
+        <p class="side-link">
+          Test it: <a href="../this-page-does-not-exist.html">open a missing page</a>
+        </p>
+      </aside>
+    </div>
+
+    <section class="artifacts-section" aria-labelledby="artifacts-title">
+      <h2 id="artifacts-title">Published artifacts</h2>
+      <p class="section-note">The three homework deployments for this week.</p>
+
+      <div class="artifacts">
+        <article class="artifact">
+          <p class="artifact-kind">01 · Portfolio</p>
+          <h3>Personal portfolio</h3>
+          <p>
+            Semantic sections, responsive rules, a theme switch, alternative text on every image
+            and a full Lighthouse pass.
+          </p>
+          <p class="links-row">
+            <a href="https://absalyut.github.io/web_programming/portfolio/" target="_blank" rel="noopener">Live site</a>
+            <a href="https://github.com/absalyut/web_programming" target="_blank" rel="noopener">Repository</a>
+            <a href="https://github.com/absalyut/web_programming/commits/main/" target="_blank" rel="noopener">Commits</a>
+          </p>
+        </article>
+
+        <article class="artifact">
+          <p class="artifact-kind">02 · Course site</p>
+          <h3>This website</h3>
+          <p>
+            The course project itself, published from the repository root with relative paths, a
+            shared navigation bar and a styled 404 response.
+          </p>
+          <p class="links-row">
+            <a href="https://absalyut.github.io/web_programming/" target="_blank" rel="noopener">Live site</a>
+            <a href="https://github.com/absalyut/web_programming/blob/main/index.html" target="_blank" rel="noopener">Source</a>
+            <a href="https://github.com/absalyut/web_programming/commits/main/" target="_blank" rel="noopener">Commits</a>
+          </p>
+        </article>
+
+        <article class="artifact">
+          <p class="artifact-kind">03 · API app</p>
+          <h3>Book Search</h3>
+          <p>
+            A small Open Library search that runs from a static page: no build step, no debug
+            output, and only relative links once it is on Pages.
+          </p>
+          <p class="links-row">
+            <a href="https://absalyut.github.io/web_programming/week7/book-search.html" target="_blank" rel="noopener">Live site</a>
+            <a href="https://github.com/absalyut/web_programming/blob/main/week7/book-search.html" target="_blank" rel="noopener">Source</a>
+            <a href="https://github.com/absalyut/web_programming/commits/main/week7/book-search.html" target="_blank" rel="noopener">History</a>
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="preflight-section" aria-labelledby="preflight-title">
+      <h2 id="preflight-title">Pre-flight checklist</h2>
+      <p class="section-note">Run through this list before calling a deployment finished.</p>
+      <ul class="preflight">
+        <li><span>Links are relative, so pages work from the project subfolder.</span><span class="pass">pass</span></li>
+        <li><span>File and folder names match exactly; Pages treats them as case-sensitive.</span><span class="pass">pass</span></li>
+        <li><span>No debugging output is left in the browser console.</span><span class="pass">pass</span></li>
+        <li><span>No keys, passwords or private tokens are committed.</span><span class="pass">pass</span></li>
+        <li><span><code>index.html</code> sits at the repository root.</span><span class="pass">pass</span></li>
+        <li><span>The live address was tested in a private window.</span><span class="pass">pass</span></li>
+        <li><span>A missing path shows the custom 404 page with a way home.</span><span class="pass">pass</span></li>
+      </ul>
+    </section>
   </main>
-  <footer><p>&copy; 2026 Elbek · Web Programming course</p></footer>
-  <script src="../reveal.js"></script>
+
+  <style>
+    .log-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, 0.85fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .log-main h2,
+    .artifacts-section h2,
+    .preflight-section h2,
+    .log-side h2 {
+      margin: 0 0 4px;
+      color: var(--gold);
+      font-family: var(--display);
+      font-size: clamp(1.5rem, 3vw, 1.9rem);
+      line-height: 1.2;
+    }
+
+    .section-note {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .route {
+      display: grid;
+      gap: 14px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .phase {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 16px;
+      padding: 18px 20px;
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--spice);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+
+    .phase-no {
+      color: var(--spice-bright);
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      line-height: 1.9;
+    }
+
+    .phase h3 {
+      margin: 0 0 5px;
+      color: var(--beige);
+      font-size: 1.02rem;
+      letter-spacing: 0.01em;
+    }
+
+    .phase p {
+      margin: 0 0 8px;
+      color: var(--muted);
+      font-size: 0.88rem;
+      line-height: 1.75;
+    }
+
+    .phase p code,
+    .preflight code {
+      color: var(--sand);
+      font-size: 0.86em;
+    }
+
+    .phase-result {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 !important;
+    }
+
+    .phase-result span {
+      padding: 3px 10px;
+      border: 1px solid var(--line-strong);
+      border-radius: 999px;
+      background: rgba(200, 117, 50, 0.1);
+      color: var(--sand);
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.04em;
+    }
+
+    .commands {
+      margin: 10px 0 0;
+      padding: 12px 15px;
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--code-bg);
+      color: var(--sand);
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      line-height: 1.85;
+      white-space: pre;
+    }
+
+    .log-side {
+      position: sticky;
+      top: 96px;
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      background: linear-gradient(165deg, var(--surface-2), var(--surface));
+    }
+
+    .facts {
+      display: grid;
+      gap: 12px;
+      margin: 14px 0 18px;
+    }
+
+    .facts dt {
+      color: var(--muted);
+      font-size: 0.66rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .facts dd {
+      margin: 2px 0 0;
+      color: var(--beige);
+      font-size: 0.86rem;
+      overflow-wrap: anywhere;
+    }
+
+    .facts a,
+    .side-link a {
+      color: var(--sand);
+      text-underline-offset: 3px;
+    }
+
+    .facts a:hover,
+    .side-link a:hover {
+      color: var(--gold);
+    }
+
+    .side-link {
+      margin: 14px 0 0;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .artifacts-section,
+    .preflight-section {
+      margin-top: 42px;
+    }
+
+    .artifacts {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .artifact {
+      display: flex;
+      flex-direction: column;
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+    }
+
+    .artifact-kind {
+      margin: 0 0 8px;
+      color: var(--spice-bright);
+      font-family: var(--mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .artifact h3 {
+      margin: 0 0 8px;
+      color: var(--gold);
+      font-family: var(--display);
+      font-size: 1.25rem;
+    }
+
+    .artifact p {
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 0.86rem;
+      line-height: 1.7;
+    }
+
+    .links-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      margin-top: auto !important;
+      font-size: 0.8rem;
+    }
+
+    .links-row a {
+      color: var(--sand);
+      font-weight: 600;
+      text-underline-offset: 3px;
+    }
+
+    .links-row a:hover {
+      color: var(--gold);
+    }
+
+    .preflight {
+      display: grid;
+      gap: 0;
+      margin: 0;
+      padding: 0;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      list-style: none;
+    }
+
+    .preflight li {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 16px;
+      background: var(--surface);
+      color: var(--beige);
+      font-size: 0.86rem;
+    }
+
+    .preflight li + li {
+      border-top: 1px solid var(--line);
+    }
+
+    .pass {
+      padding: 2px 9px;
+      border: 1px solid rgba(201, 163, 106, 0.6);
+      border-radius: 999px;
+      background: rgba(201, 163, 106, 0.14);
+      color: var(--gold);
+      font-family: var(--mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    @media (max-width: 900px) {
+      .log-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .log-side {
+        position: static;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .phase {
+        grid-template-columns: 1fr;
+        gap: 4px;
+      }
+    }
+  </style>
+
   <script src="../dune.js" data-root="../" data-week="Week 10" defer></script>
 </body>
 </html>

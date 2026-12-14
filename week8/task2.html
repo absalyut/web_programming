@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#15120F">
-  <meta name="description" content="Week 8 student registration by Xasanov Elbek (202537363): a full HTML5 validation demo with pattern, minlength, date limits, a range slider and a live progress meter.">
-  <title>Student Registration · Week 8 · Web Programming</title>
+  <meta name="description" content="Week 8 kit requisition by Xasanov Elbek (202537363): a full HTML5 constraint-validation exercise with patterns, date limits, number ranges, a live checklist and a completeness meter.">
+  <title>Kit Request · Week 8 · Web Programming</title>
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <script>(function(){var t=localStorage.getItem("site-theme")||"dark";document.documentElement.setAttribute("data-theme",t);document.documentElement.classList.add("js");})();</script>
   <link rel="stylesheet" href="../theme.css">
@@ -15,153 +15,203 @@
   <a class="skip-link" href="#main">Skip to main content</a>
 
   <header class="banner page-hero">
-    <p class="eyebrow">Week 8 · HTML5 Forms</p>
-    <h1>Student Registration</h1>
+    <p class="eyebrow">Week 8 · Constraint Validation</p>
+    <h1>Kit Request</h1>
     <p class="lede">
-      The browser checks every field using HTML attributes alone — no custom validation rules.
-      Watch the progress meter fill as the form becomes valid.
+      Every rule lives in the HTML: required fields, patterns, a date window, number limits and
+      a checklist that fills in as the browser accepts each value.
     </p>
     <ul class="hero-tags">
       <li>required</li>
       <li>pattern</li>
-      <li>minlength</li>
-      <li>range &amp; output</li>
+      <li>date window</li>
+      <li>live checklist</li>
     </ul>
   </header>
 
   <main id="main" tabindex="-1">
     <nav class="task-nav" aria-label="Week 8 tasks">
-      <a href="./task1.html">Task 1 · Login Form</a>
-      <a class="active" href="./task2.html">Task 2 · Registration</a>
-      <a href="./task3.html">Task 3 · Contact Form</a>
+      <a href="./task1.html">Task 1 · Station Access</a>
+      <a class="active" href="./task2.html" aria-current="page">Task 2 · Kit Request</a>
+      <a href="./task3.html">Task 3 · Guild Message</a>
     </nav>
 
-    <section aria-labelledby="reg-title">
-      <h2 id="reg-title">Create your student record</h2>
+    <div class="request-grid">
+      <section class="form-card" aria-labelledby="request-title">
+        <p class="form-tag">Requisition · Form 8-B</p>
+        <h2 id="request-title">Field kit for a survey crew</h2>
+        <p class="hint">
+          Fill in the briefing below. The browser blocks the submit button until every required
+          rule is met.
+        </p>
 
-      <div class="meter" aria-live="polite">
-        <div class="meter-top">
-          <span>Form progress</span>
-          <span id="meterText">0 / 8 fields valid</span>
+        <div class="progress-box">
+          <div class="progress-head">
+            <span>Completeness</span>
+            <output id="progressText" for="leadName leadMail permitId callsign teamSize departDate campZone kitConfirm" aria-live="polite">0 of 8 checks</output>
+          </div>
+          <div class="bar"><span id="progressFill"></span></div>
         </div>
-        <div class="bar"><span id="meterFill" style="width:0%"></span></div>
-      </div>
 
-      <form id="regForm" method="post" action="#">
-        <fieldset>
-          <legend>About you</legend>
+        <form id="kitForm" method="post" action="#">
           <div class="form-grid">
             <div class="field wide">
-              <label for="fullName">Full name</label>
-              <input type="text" id="fullName" name="fullName" placeholder="First and last name"
-                     required minlength="3" maxlength="60" autocomplete="name">
+              <label for="leadName">Crew lead</label>
+              <input type="text" id="leadName" name="leadName" data-track
+                     placeholder="e.g. Lyla Nadir" minlength="3" maxlength="48"
+                     autocomplete="name" required>
             </div>
 
             <div class="field">
-              <label for="sid">Student ID <span class="hint-inline">(9 digits)</span></label>
-              <input type="text" id="sid" name="sid" placeholder="202612345" inputmode="numeric"
-                     required pattern="[0-9]{9}" title="Student ID must be exactly 9 digits" autocomplete="off">
+              <label for="leadMail">Contact e-mail</label>
+              <input type="email" id="leadMail" name="leadMail" data-track
+                     placeholder="lead@gachon.ac.kr" autocomplete="email" required>
             </div>
 
             <div class="field">
-              <label for="birth">Date of birth</label>
-              <input type="date" id="birth" name="birth" required min="1980-01-01" max="2010-12-31">
+              <label for="permitId">Survey permit</label>
+              <input type="text" id="permitId" name="permitId" data-track
+                     placeholder="AR-217" pattern="[A-Z]{2}-[0-9]{3}"
+                     title="Two capital letters, a hyphen, then three digits" required>
             </div>
 
-            <div class="field wide">
-              <label for="major">Major</label>
-              <select id="major" name="major" required>
-                <option value="" selected disabled>Choose your major</option>
-                <option>Computer Science</option>
-                <option>Software Engineering</option>
-                <option>Information Technology</option>
-                <option>Electrical Engineering</option>
+            <div class="field">
+              <label for="callsign">Radio call sign</label>
+              <input type="text" id="callsign" name="callsign" data-track
+                     placeholder="SZ-04" pattern="[A-Z]{2}-[0-9]{2}"
+                     title="Two capital letters, a hyphen, then two digits" required>
+            </div>
+
+            <div class="field">
+              <label for="teamSize">Crew size</label>
+              <input type="number" id="teamSize" name="teamSize" data-track
+                     min="2" max="8" step="1" placeholder="4" required>
+            </div>
+
+            <div class="field">
+              <label for="departDate">Departure date</label>
+              <input type="date" id="departDate" name="departDate" data-track required>
+              <p class="hint" id="dateHint">Pick a date inside the open window.</p>
+            </div>
+
+            <div class="field">
+              <label for="campZone">Camp zone</label>
+              <select id="campZone" name="campZone" data-track required>
+                <option value="" selected disabled>Choose a zone</option>
+                <option value="north-erg">North erg</option>
+                <option value="salt-basin">Salt basin</option>
+                <option value="ridge-shadow">Ridge shadow</option>
+                <option value="dry-river">Dry river bed</option>
               </select>
             </div>
-          </div>
-        </fieldset>
-
-        <fieldset>
-          <legend>Account</legend>
-          <div class="form-grid">
-            <div class="field wide">
-              <label for="mail">Email</label>
-              <input type="email" id="mail" name="mail" placeholder="name@gachon.ac.kr" required autocomplete="email">
-            </div>
-
-            <div class="field">
-              <label for="pw">Password <span class="hint-inline">(min 8)</span></label>
-              <input type="password" id="pw" name="pw" placeholder="At least 8 characters" required minlength="8" autocomplete="new-password">
-            </div>
-
-            <div class="field">
-              <label for="tel">Telephone</label>
-              <input type="tel" id="tel" name="tel" placeholder="010-1234-5678" required
-                     pattern="01[0-9]-[0-9]{4}-[0-9]{4}" title="Format: 010-1234-5678" autocomplete="tel">
-            </div>
 
             <div class="field wide">
-              <label for="years">Years of coding experience</label>
-              <div class="slider">
-                <input type="range" id="years" name="years" min="0" max="10" value="0" step="1">
-                <output id="yearsOut" for="years">0 yrs</output>
-              </div>
+              <label for="missionLength">Mission length <output id="lengthOut" for="missionLength">14 days</output></label>
+              <input type="range" id="missionLength" name="missionLength" min="1" max="30" value="14" step="1">
             </div>
           </div>
-        </fieldset>
 
-        <div class="terms">
-          <input type="checkbox" id="agree" name="agree" required>
-          <label for="agree">I agree to the course rules and the terms of use.</label>
+          <label class="confirm">
+            <input type="checkbox" id="kitConfirm" name="kitConfirm" data-track required>
+            <span>I confirm the crew has water, maps and a working radio for the whole window.</span>
+          </label>
+
+          <div class="form-actions">
+            <button type="submit">Log requisition</button>
+            <button type="reset" class="btn-ghost">Start over</button>
+          </div>
+        </form>
+
+        <div class="receipt" id="requestReceipt" role="status" aria-live="polite" hidden>
+          <h3 id="receiptTitle">Requisition logged</h3>
+          <p id="receiptText"></p>
         </div>
+      </section>
 
-        <div class="form-actions">
-          <button type="submit">Check validation</button>
-          <button type="reset" class="btn-ghost">Reset</button>
-        </div>
-      </form>
-
-      <div id="receipt" class="note success" role="status" aria-live="polite" hidden>
-        <h3 style="margin:0 0 10px">All fields are valid ✔</h3>
-        <dl class="detail-list" id="receiptList"></dl>
-      </div>
-    </section>
+      <aside class="check-panel" aria-labelledby="check-title">
+        <h2 id="check-title">Browser checks</h2>
+        <p class="hint">Each line turns gold when its rule passes.</p>
+        <ul class="check-list" id="checkList">
+          <li data-check="leadName">Crew lead has 3–48 characters</li>
+          <li data-check="leadMail">Contact looks like an e-mail</li>
+          <li data-check="permitId">Permit matches <code>AR-217</code></li>
+          <li data-check="callsign">Call sign matches <code>SZ-04</code></li>
+          <li data-check="teamSize">Crew size is 2–8</li>
+          <li data-check="departDate">Date is inside the window</li>
+          <li data-check="campZone">A camp zone is chosen</li>
+          <li data-check="kitConfirm">Safety confirmation is ticked</li>
+        </ul>
+        <p class="side-note">
+          No script mirrors these rules: <code>required</code>, <code>pattern</code>,
+          <code>minlength</code>, <code>min</code>, <code>max</code> and <code>type</code> do the
+          work. JavaScript only reports the result.
+        </p>
+      </aside>
+    </div>
   </main>
 
   <style>
-    .meter {
-      margin: 14px 0 20px;
+    .request-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.9fr);
+      gap: 22px;
+      align-items: start;
+    }
+
+    .form-card {
+      padding: clamp(20px, 3.4vw, 32px);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+
+    .form-tag {
+      margin: 0 0 8px;
+      color: var(--spice-bright);
+      font-family: var(--mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .form-card h2 {
+      margin: 0 0 8px;
+      color: var(--gold);
+      font-family: var(--display);
+      font-size: clamp(1.5rem, 3vw, 1.95rem);
+      line-height: 1.2;
+    }
+
+    .progress-box {
+      margin: 18px 0 22px;
       padding: 12px 16px;
       border: 1px solid var(--line);
       border-radius: var(--radius);
       background: var(--surface-2);
     }
 
-    .meter-top {
+    .progress-head {
       display: flex;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 7px;
+      margin-bottom: 6px;
       color: var(--muted);
-      font-size: 0.78rem;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-    }
-
-    fieldset {
-      margin-bottom: 18px;
-    }
-
-    legend {
-      color: var(--gold);
-      font-size: 0.82rem;
+      font-size: 0.7rem;
       letter-spacing: 0.12em;
       text-transform: uppercase;
     }
 
+    .progress-head output {
+      color: var(--gold);
+      font-family: var(--mono);
+      letter-spacing: 0.04em;
+      text-transform: none;
+    }
+
     .form-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 0 18px;
     }
 
@@ -169,53 +219,21 @@
       grid-column: 1 / -1;
     }
 
-    .hint-inline {
-      color: var(--muted);
-      font-weight: 400;
-      letter-spacing: 0;
+    .field output {
+      float: right;
+      color: var(--gold);
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.04em;
       text-transform: none;
     }
 
-    /* Only paint fields after the user has typed something. */
-    input:not([type="range"]):not(:placeholder-shown):valid,
-    select:valid {
-      border-color: rgba(201, 163, 106, 0.75) !important;
-      background: rgba(201, 163, 106, 0.08) !important;
-    }
-
-    input:not([type="range"]):not(:placeholder-shown):invalid {
-      border-color: var(--spice) !important;
-      background: rgba(200, 117, 50, 0.12) !important;
-    }
-
-    input[type="date"]:valid {
-      border-color: rgba(201, 163, 106, 0.75) !important;
-    }
-
-    select:invalid {
-      color: var(--muted) !important;
-    }
-
-    .slider {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .slider input[type="range"] {
-      flex: 1;
+    input[type="range"] {
+      width: 100%;
       accent-color: var(--spice);
     }
 
-    .slider output {
-      min-width: 3.4em;
-      color: var(--gold);
-      font-family: var(--mono);
-      font-size: 0.88rem;
-      text-align: right;
-    }
-
-    .terms {
+    .confirm {
       display: flex;
       align-items: flex-start;
       gap: 10px;
@@ -224,30 +242,115 @@
       border: 1px solid var(--line);
       border-radius: var(--radius);
       background: var(--surface-2);
+      color: var(--beige);
+      font-size: 0.86rem;
+      line-height: 1.6;
     }
 
-    .terms input {
-      margin-top: 3px;
+    .confirm input {
       width: 17px;
       height: 17px;
+      margin-top: 2px;
       flex: 0 0 auto;
+      accent-color: var(--spice);
     }
 
-    .terms label {
-      margin: 0;
-      font-size: 0.88rem;
-      color: var(--beige) !important;
-    }
-
-    #receipt {
-      margin-top: 20px;
+    .receipt {
+      margin-top: 22px;
       padding: 16px 18px;
+      border: 1px dashed rgba(201, 163, 106, 0.65);
+      border-radius: var(--radius);
+      background: rgba(201, 163, 106, 0.08);
     }
 
-    #receipt h3 {
+    .receipt h3 {
+      margin: 0 0 6px;
       color: var(--gold);
       font-family: var(--display);
       font-size: 1.2rem;
+    }
+
+    .receipt p {
+      margin: 0;
+      color: var(--beige);
+      font-size: 0.92rem;
+    }
+
+    .check-panel {
+      padding: 22px 22px 24px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      background: linear-gradient(165deg, var(--surface-2), var(--surface));
+    }
+
+    .check-panel h2 {
+      margin: 0 0 4px;
+      color: var(--gold);
+      font-family: var(--display);
+      font-size: 1.35rem;
+    }
+
+    .check-list {
+      display: grid;
+      gap: 9px;
+      margin: 16px 0 18px;
+      padding: 0;
+      list-style: none;
+      font-size: 0.86rem;
+    }
+
+    .check-list li {
+      position: relative;
+      padding-left: 25px;
+      color: var(--muted);
+      transition: color 160ms ease;
+    }
+
+    .check-list li::before {
+      position: absolute;
+      left: 0;
+      top: 0.1em;
+      width: 16px;
+      height: 16px;
+      border: 1px solid var(--line-strong);
+      border-radius: 50%;
+      color: transparent;
+      content: "✓";
+      font-size: 0.65rem;
+      font-weight: 700;
+      line-height: 15px;
+      text-align: center;
+    }
+
+    .check-list li.done {
+      color: var(--beige);
+    }
+
+    .check-list li.done::before {
+      border-color: var(--gold);
+      background: var(--gold);
+      color: var(--dune-black-deep);
+    }
+
+    .check-list code,
+    .side-note code {
+      color: var(--sand);
+      font-size: 0.85em;
+    }
+
+    .side-note {
+      margin: 0;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.8rem;
+      line-height: 1.7;
+    }
+
+    @media (max-width: 860px) {
+      .request-grid {
+        grid-template-columns: 1fr;
+      }
     }
 
     @media (max-width: 560px) {
@@ -258,68 +361,98 @@
   </style>
 
   <script>
-    const form = document.getElementById('regForm');
-    const fields = Array.from(form.querySelectorAll('input:not([type="range"]), select'));
-    const fill = document.getElementById('meterFill');
-    const meterText = document.getElementById('meterText');
-    const years = document.getElementById('years');
-    const yearsOut = document.getElementById('yearsOut');
-    const receipt = document.getElementById('receipt');
+    (function () {
+      'use strict';
 
-    const LABELS = {
-      fullName: 'Name',
-      sid: 'Student ID',
-      birth: 'Born',
-      major: 'Major',
-      mail: 'Email',
-      tel: 'Phone',
-      years: 'Coding'
-    };
+      var form = document.getElementById('kitForm');
+      var trackers = Array.prototype.slice.call(form.querySelectorAll('[data-track]'));
+      var fill = document.getElementById('progressFill');
+      var progressText = document.getElementById('progressText');
+      var checkList = document.getElementById('checkList');
+      var dateInput = document.getElementById('departDate');
+      var dateHint = document.getElementById('dateHint');
+      var lengthInput = document.getElementById('missionLength');
+      var lengthOut = document.getElementById('lengthOut');
+      var receipt = document.getElementById('requestReceipt');
+      var receiptTitle = document.getElementById('receiptTitle');
+      var receiptText = document.getElementById('receiptText');
 
-    function refreshMeter() {
-      const valid = fields.filter(function (field) { return field.checkValidity(); }).length;
-      const percent = (valid / fields.length) * 100;
-      fill.style.width = percent + '%';
-      meterText.textContent = valid + ' / ' + fields.length + ' fields valid';
-    }
+      function localStamp(date) {
+        var month = String(date.getMonth() + 1).padStart(2, '0');
+        var day = String(date.getDate()).padStart(2, '0');
+        return date.getFullYear() + '-' + month + '-' + day;
+      }
 
-    years.addEventListener('input', function () {
-      yearsOut.textContent = years.value + (years.value === '1' ? ' yr' : ' yrs');
-    });
+      function setDateWindow() {
+        var first = new Date();
+        var last = new Date();
+        last.setDate(last.getDate() + 120);
+        dateInput.min = localStamp(first);
+        dateInput.max = localStamp(last);
+        dateHint.textContent = 'Between ' + localStamp(first) + ' and ' + localStamp(last) + '.';
+      }
 
-    form.addEventListener('input', refreshMeter);
-    form.addEventListener('change', refreshMeter);
+      function markChecklist() {
+        var passed = 0;
 
-    form.addEventListener('reset', function () {
-      window.setTimeout(function () {
-        refreshMeter();
-        yearsOut.textContent = '0 yrs';
-        receipt.hidden = true;
+        trackers.forEach(function (field) {
+          var ok = field.checkValidity();
+          if (ok) passed += 1;
+
+          var row = checkList.querySelector('[data-check="' + field.id + '"]');
+          if (row) row.classList.toggle('done', ok);
+        });
+
+        fill.style.width = Math.round((passed / trackers.length) * 100) + '%';
+        progressText.textContent = passed + ' of ' + trackers.length + ' checks';
+      }
+
+      function describeLength() {
+        var days = lengthInput.value;
+        lengthOut.textContent = days + (days === '1' ? ' day' : ' days');
+      }
+
+      setDateWindow();
+      describeLength();
+
+      form.addEventListener('input', markChecklist);
+      form.addEventListener('change', markChecklist);
+      lengthInput.addEventListener('input', describeLength);
+
+      form.addEventListener('reset', function () {
+        window.setTimeout(function () {
+          describeLength();
+          markChecklist();
+          receipt.hidden = true;
+        }, 0);
       });
-    });
 
-    form.addEventListener('submit', function (event) {
-      event.preventDefault();
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
 
-      // The submit event only fires when every constraint is satisfied.
-      const data = new FormData(form);
-      const list = document.getElementById('receiptList');
-      list.textContent = '';
+        var zoneField = form.elements.campZone;
+        var zone = zoneField.options[zoneField.selectedIndex].text;
+        var depart = new Date(form.elements.departDate.value + 'T00:00:00');
+        var prettyDate = depart.toLocaleDateString('en-GB', {
+          day: 'numeric',
+          month: 'short',
+          year: 'numeric'
+        });
+        var code = 'KIT-' + String(Date.now()).slice(-6);
 
-      Object.keys(LABELS).forEach(function (key) {
-        const dt = document.createElement('dt');
-        dt.textContent = LABELS[key];
-        const dd = document.createElement('dd');
-        dd.textContent = String(data.get(key) || '—') + (key === 'years' ? ' yrs' : '');
-        list.appendChild(dt);
-        list.appendChild(dd);
+        receiptTitle.textContent = 'Requisition ' + code + ' logged';
+        receiptText.textContent =
+          form.elements.leadName.value.trim() + ' requested a ' +
+          form.elements.missionLength.value + '-day survey for ' +
+          form.elements.teamSize.value + ' crew in the ' + zone.toLowerCase() +
+          ', departing ' + prettyDate + '. Radio call sign ' +
+          form.elements.callsign.value.toUpperCase() + '.';
+        receipt.hidden = false;
+        receipt.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       });
 
-      receipt.hidden = false;
-      receipt.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    });
-
-    refreshMeter();
+      markChecklist();
+    })();
   </script>
 
   <script src="../dune.js" data-root="../" data-week="Week 8" defer></script>

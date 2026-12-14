@@ -4,335 +4,222 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#15120F">
-  <meta name="description" content="Web Programming course task by Xasanov Elbek (202537363), Gachon University.">
-  <title>Week 11 · Task 4: Portfolio Gallery Component</title>
+  <meta name="description" content="Week 11 project gallery by Xasanov Elbek (202537363): a React gallery with a filter bar, reusable project cards and live links to my course work.">
+  <title>Project Gallery · Week 11 · Web Programming</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <script>(function(){var t=localStorage.getItem("site-theme")||"dark";document.documentElement.setAttribute("data-theme",t);document.documentElement.classList.add("js");})();</script>
   <link rel="stylesheet" href="../theme.css">
-  <style>
-    .task-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 24px; }
-    .task-nav a {
-      display: inline-block; padding: 6px 14px; border-radius: 999px;
-      font-size: 0.88rem; font-weight: 600; text-decoration: none;
-      background: var(--surface); border: 1px solid var(--border); color: var(--text);
-      transition: all .2s;
-    }
-    .task-nav a:hover, .task-nav a.active {
-      background: var(--primary); color: #fff; border-color: var(--primary);
-    }
-
-    /* FilterBar styling */
-    .filter-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin: 16px 0 24px;
-    }
-    .filter-pill {
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      border-radius: 999px;
-      padding: 7px 16px;
-      cursor: pointer;
-      font-family: inherit;
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: var(--beige);
-      transition: all 0.2s ease;
-    }
-    .filter-pill:hover {
-      border-color: var(--primary);
-      color: var(--primary);
-    }
-    .filter-pill.active {
-      background: var(--spice);
-      color: #fff8e9;
-      border-color: var(--gold);
-      box-shadow: 0 4px 12px rgba(200, 117, 50, 0.25);
-    }
-
-    /* Project List and Cards */
-    .project-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
-      gap: 20px;
-    }
-    .project-card {
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 22px 20px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
-      box-shadow: 0 4px 14px rgba(15, 27, 61, 0.04);
-      position: relative;
-    }
-    .project-card:hover {
-      transform: translateY(-6px);
-      box-shadow: var(--shadow);
-      border-color: var(--primary);
-    }
-    .project-card h3 {
-      margin: 0 0 8px;
-      font-size: 1.22rem;
-      color: #0f172a;
-    }
-    .project-card p {
-      margin: 0 0 14px;
-      color: var(--beige);
-      font-size: 0.92rem;
-      line-height: 1.5;
-    }
-    .tech-pill-list {
-      list-style: none;
-      padding: 0;
-      margin: 0 0 16px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-    .tech-pill {
-      background: #e8eefc;
-      color: #1e429f;
-      border-radius: 6px;
-      padding: 3px 10px;
-      font-size: 0.78rem;
-      font-weight: 700;
-    }
-    .project-actions {
-      display: flex;
-      gap: 12px;
-      align-items: center;
-      padding-top: 10px;
-      border-top: 1px solid #f1f5f9;
-    }
-    .project-actions a {
-      font-size: 0.88rem;
-      font-weight: 700;
-      text-decoration: none;
-    }
-    .project-actions a.live-btn {
-      color: var(--primary);
-    }
-    .project-actions a.live-btn:hover {
-      text-decoration: underline;
-    }
-    .project-actions a.gh-btn {
-      color: var(--muted);
-    }
-    .project-actions a.gh-btn:hover {
-      color: var(--gold);
-      text-decoration: underline;
-    }
-    .empty-state {
-      padding: 40px 20px;
-      text-align: center;
-      color: var(--muted);
-      font-size: 1rem;
-      background: var(--surface-2);
-      border: 1px dashed var(--line-strong);
-      border-radius: 12px;
-    }
-  </style>
-
-  <!-- React 18 & Babel Standalone -->
+  <link rel="stylesheet" href="../assets/lesson.css?v=20261212">
   <script crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
   <script crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.24.7/babel.min.js"></script>
 </head>
 <body>
-  <a class="skip-link" href="#main">skip to main content</a>
-  <header>
-    <strong>Elbek</strong> <span style="margin-left:10px;font-size:.9rem;opacity:.85">Week 11 · Task 4 · <a href="../" style="color:#fff">All tasks</a></span>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="banner page-hero">
+    <p class="eyebrow">Week 11 · Composition</p>
+    <h1>Project Gallery</h1>
+    <p class="lede">
+      A small catalogue of my own course work. <code>FilterBar</code> chooses a technology,
+      <code>ProjectList</code> renders the matching cards, and each <code>ProjectCard</code> keeps
+      the same shape.
+    </p>
+    <ul class="hero-tags">
+      <li>three components</li>
+      <li>derived filters</li>
+      <li>stable keys</li>
+      <li>live links</li>
+    </ul>
   </header>
 
   <main id="main" tabindex="-1">
-    <section class="banner" style="margin:-30px -18px 20px;border-radius:0 0 22px 22px">
-      <h1>Portfolio Gallery Component</h1>
-      <p>Week 11 Friday Lecture Slide 20 Homework · FilterBar &amp; ProjectList</p>
-    </section>
-
-    <!-- Navigation -->
-    <nav class="task-nav" aria-label="Week 11 Tasks">
-      <a href="./task1.html">Task 1: Student Directory (11-A)</a>
-      <a href="./task2.html">Task 2: Study Guide Exercises</a>
-      <a href="./task3.html">Task 3: ProductCard Challenge</a>
-      <a class="active" href="./task4.html">Task 4: Portfolio Gallery</a>
-      <a href="./task5.html">Task 5: Course Catalog &amp; Grades</a>
-      <a href="../week11_2/index.html">Week 11.2 · State &amp; Events</a>
+    <nav class="task-nav" aria-label="Week 11 tasks">
+      <a href="./task1.html">Task 1 · Cohort Roster</a>
+      <a href="./task2.html">Task 2 · Guide Exercises</a>
+      <a href="./task3.html">Task 3 · ProductCard</a>
+      <a class="active" href="./task4.html" aria-current="page">Task 4 · Project Gallery</a>
+      <a href="./task5.html">Task 5 · Course Board</a>
+      <a href="../week11_2/index.html">11.2 · State &amp; Events</a>
     </nav>
 
-    <!-- Overview Card -->
-    <article class="card">
-      <h2>Homework Specifications</h2>
-      <p>Build a modular React portfolio gallery consisting of three structured components:</p>
-      <ul style="padding-left:22px;line-height:1.7;margin:10px 0">
-        <li><code>ProjectCard</code> (title, description, tech stack array, GitHub link, demo link).</li>
-        <li><code>ProjectList</code> that renders an array of projects with stable unique keys.</li>
-        <li><code>FilterBar</code> that dynamically computes technology tags and allows the user to filter the list.</li>
-      </ul>
-      <p>Integrated with my actual semester projects (Weeks 6–11), and also accessible via the compiled standalone app: <a href="./gallery/index.html">Open Built Gallery Bundle &rarr;</a></p>
-    </article>
-
-    <!-- REACT ROOT -->
-    <article class="card">
-      <h2>Interactive Gallery Explorer</h2>
-      <p style="color:var(--muted);font-size:0.9rem">Select any technology filter below to see React filter the project catalog in real time:</p>
-      
+    <section aria-labelledby="gallery-title">
+      <h2 id="gallery-title" class="section-title">Course projects</h2>
+      <p class="section-note">Filter by the tool that mattered most in each build.</p>
       <div id="root">
-        <div style="padding:20px;text-align:center;color:#64748b">Loading Portfolio Gallery...</div>
+        <p class="loading">Loading the gallery…</p>
       </div>
-    </article>
+    </section>
 
-    <!-- Code Architecture -->
-    <article class="card">
-      <h2>Component Structure &amp; Code</h2>
-      <pre style="background:#0f1b3d;color:#e2e8f0;padding:16px;border-radius:10px;font-family:ui-monospace,Consolas,monospace;font-size:0.84rem;overflow-x:auto"><code>// 1. FilterBar.jsx
-function FilterBar({ techs, selected, onSelect }) {
+    <section class="source-section" aria-labelledby="source-title">
+      <h2 id="source-title" class="section-title">Component shape</h2>
+      <details class="source-file" open>
+        <summary><code>ProjectCard.jsx / FilterBar.jsx / ProjectList.jsx</code></summary>
+        <pre><code>function FilterBar({ options, selected, onSelect }) {
   return (
-    &lt;div className="filter-bar"&gt;
-      {techs.map(t =&gt; (
+    &lt;div className="filter-row" role="group" aria-label="Filter by technology"&gt;
+      {options.map((option) =&gt; (
         &lt;button
-          key={t}
-          className={t === selected ? 'filter-pill active' : 'filter-pill'}
-          onClick={() =&gt; onSelect(t)}
+          key={option}
+          type="button"
+          className={option === selected ? 'is-active' : ''}
+          aria-pressed={option === selected}
+          onClick={() =&gt; onSelect(option)}
         &gt;
-          {t}
+          {option}
         &lt;/button&gt;
       ))}
     &lt;/div&gt;
   );
 }
 
-// 2. ProjectCard.jsx
-function ProjectCard({ title, description, tech, github, demo }) {
+function ProjectCard({ title, summary, tools, demo, source }) {
   return (
     &lt;article className="project-card"&gt;
       &lt;h3&gt;{title}&lt;/h3&gt;
-      &lt;p&gt;{description}&lt;/p&gt;
-      &lt;ul className="tech-pill-list"&gt;
-        {tech.map(t =&gt; &lt;li key={t} className="tech-pill"&gt;{t}&lt;/li&gt;)}
+      &lt;p&gt;{summary}&lt;/p&gt;
+      &lt;ul className="tool-list"&gt;
+        {tools.map((tool) =&gt; &lt;li key={tool}&gt;{tool}&lt;/li&gt;)}
       &lt;/ul&gt;
-      &lt;div className="project-actions"&gt;
-        &lt;a href={demo} target="_blank" rel="noopener" className="live-btn"&gt;Live Demo &rarr;&lt;/a&gt;
-        &lt;a href={github} target="_blank" rel="noopener" className="gh-btn"&gt;Source &lt;/a&gt;
-      &lt;/div&gt;
+      &lt;p className="project-links"&gt;
+        &lt;a href={demo} target="_blank" rel="noopener noreferrer"&gt;Open page&lt;/a&gt;
+        &lt;a href={source} target="_blank" rel="noopener noreferrer"&gt;View source&lt;/a&gt;
+      &lt;/p&gt;
     &lt;/article&gt;
   );
 }</code></pre>
-    </article>
+      </details>
+    </section>
   </main>
 
-  <footer>
-    <p>&copy; 2026 Elbek (202537363) · Web Programming K0126002 · Task 4</p>
-  </footer>
+  <style>
+    .loading { padding: 20px; color: var(--muted); text-align: center; }
+    .section-title {
+      margin: 0 0 4px;
+      color: var(--gold);
+      font-family: var(--display);
+      font-size: 1.55rem;
+    }
+    .section-note { margin: 0 0 14px; color: var(--muted); font-size: 0.86rem; }
+    .filter-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
+    .filter-row button {
+      padding: 0.52em 0.95em !important;
+      border-color: var(--line-strong) !important;
+      background: var(--surface-2) !important;
+      color: var(--beige) !important;
+      font-size: 0.66rem !important;
+      letter-spacing: 0.08em;
+    }
+    .filter-row button.is-active {
+      border-color: var(--spice) !important;
+      background: rgba(200, 117, 50, 0.2) !important;
+      color: #fff8e9 !important;
+    }
+    .gallery-meta {
+      margin: 0 0 14px;
+      color: var(--sand);
+      font-family: var(--mono);
+      font-size: 0.74rem;
+    }
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 16px;
+    }
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+    }
+    .project-card h3 {
+      margin: 0 0 8px;
+      color: var(--beige);
+      font-family: var(--display);
+      font-size: 1.22rem;
+      line-height: 1.25;
+    }
+    .project-card p { margin: 0 0 12px; color: var(--muted); font-size: 0.86rem; line-height: 1.7; }
+    .tool-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 0 0 14px;
+      padding: 0;
+      list-style: none;
+    }
+    .tool-list li {
+      padding: 2px 9px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(200, 117, 50, 0.1);
+      color: var(--sand);
+      font-size: 0.64rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .project-links { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: auto !important; font-size: 0.8rem; }
+    .project-links a { color: var(--sand); font-weight: 600; text-underline-offset: 3px; }
+    .project-links a:hover { color: var(--gold); }
+    .empty-state {
+      padding: 28px 18px;
+      border: 1px dashed var(--line-strong);
+      border-radius: var(--radius);
+      color: var(--muted);
+      text-align: center;
+    }
+    .source-section { margin-top: 34px; }
+    .source-file { margin-bottom: 10px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+    .source-file summary { padding: 12px 16px; color: var(--sand); font-size: 0.82rem; cursor: pointer; }
+    .source-file summary code { color: var(--gold); }
+    .source-file pre { margin: 0; padding: 16px; overflow-x: auto; border-top: 1px solid var(--line); background: var(--code-bg); color: var(--sand); font-size: 0.74rem; line-height: 1.7; }
+  </style>
 
-  <!-- Babel Script: Portfolio Gallery Interactive App -->
   <script type="text/babel">
     const { useState, useMemo } = React;
+    const SITE = 'https://absalyut.github.io/web_programming/';
+    const REPO = 'https://github.com/absalyut/web_programming/blob/main/';
 
-    const BASE_DEMO = "https://absalyut.github.io/web_programming/";
-    const BASE_REPO = "https://github.com/absalyut/web_programming/blob/main/";
-
-    const MY_PROJECTS = [
-      {
-        id: 1,
-        title: "Student Directory React App",
-        description: "Task 11-A Vite + React application with 5 props, student ID badge, and automated rubric verification.",
-        tech: ["React", "Vite", "CSS"],
-        demo: "https://absalyut.github.io/web_programming/week11/task1.html",
-        github: "https://github.com/absalyut/web_programming"
-      },
-      {
-        id: 2,
-        title: "Personal Developer Portfolio",
-        description: "Responsive personal portfolio website featuring dark mode toggle, semantic HTML, and 100 Lighthouse score.",
-        tech: ["HTML", "CSS", "JavaScript"],
-        demo: "https://absalyut.github.io/web_programming/",
-        github: "https://github.com/absalyut/web_programming"
-      },
-      {
-        id: 3,
-        title: "Open Library Book Search",
-        description: "Interactive book search application consuming the Open Library REST API with responsive card layouts.",
-        tech: ["JavaScript", "API", "CSS"],
-        demo: BASE_DEMO + "week7/book-search.html",
-        github: BASE_REPO + "week7/book-search.html"
-      },
-      {
-        id: 4,
-        title: "Web Accessibility (a11y) Audit",
-        description: "Lighthouse accessibility overhaul achieving a 100 score: skip links, alt tags, and keyboard navigation.",
-        tech: ["HTML", "Accessibility", "CSS"],
-        demo: BASE_DEMO + "week9_1/task1.html",
-        github: BASE_REPO + "week9_1/task1.html"
-      },
-      {
-        id: 5,
-        title: "Performance & Asset Optimization",
-        description: "Web performance engineering: WebP image conversion, CSS/JS bundle minification, and caching.",
-        tech: ["Performance", "HTML", "CSS"],
-        demo: BASE_DEMO + "week9_2/task1.html",
-        github: BASE_REPO + "week9_2/task1.html"
-      },
-      {
-        id: 6,
-        title: "HTML5 Form Validation App",
-        description: "Client-side form validation with real-time feedback, ARIA attributes, and interactive error styling.",
-        tech: ["JavaScript", "HTML", "Validation"],
-        demo: BASE_DEMO + "week8/task2.html",
-        github: BASE_REPO + "week8/task2.html"
-      },
-      {
-        id: 7,
-        title: "REST Countries & Joke Explorer",
-        description: "DOM scripting and asynchronous API data fetching with loading spinners and error handling.",
-        tech: ["JavaScript", "API"],
-        demo: BASE_DEMO + "week6/task1-random-joke-fetcher.html",
-        github: BASE_REPO + "week6/task1-random-joke-fetcher.html"
-      }
+    const PROJECTS = [
+      { id: 'station-access', title: 'Station Access', summary: 'A sign-in console with native validation, a reveal control and a remembered station e-mail.', tools: ['HTML', 'CSS', 'JavaScript'], demo: SITE + 'week8/task1.html', source: REPO + 'week8/task1.html' },
+      { id: 'kit-request', title: 'Kit Request', summary: 'A constraint-driven requisition form with a date window, patterns and a live checklist.', tools: ['HTML', 'Forms', 'JavaScript'], demo: SITE + 'week8/task2.html', source: REPO + 'week8/task2.html' },
+      { id: 'book-search', title: 'Book Search', summary: 'A search page that reads the Open Library API and renders covers, authors and years.', tools: ['JavaScript', 'API', 'CSS'], demo: SITE + 'week7/book-search.html', source: REPO + 'week7/book-search.html' },
+      { id: 'museum-guide', title: 'Desert Museum Guide', summary: 'An accessibility pass: landmarks, skip links, labelled controls and Lighthouse evidence.', tools: ['HTML', 'Accessibility', 'CSS'], demo: SITE + 'week9_1/task1.html', source: REPO + 'week9_1/task1.html' },
+      { id: 'trails-journal', title: 'Desert Trails Journal', summary: 'A performance pass with WebP artwork, deferred loading and before/after Lighthouse proof.', tools: ['Performance', 'HTML', 'CSS'], demo: SITE + 'week9_2/task1.html', source: REPO + 'week9_2/task1.html' },
+      { id: 'deployment-log', title: 'Deployment Log', summary: 'A record of the Git commands, branch flow and GitHub Pages settings behind this site.', tools: ['Git', 'HTML', 'CSS'], demo: SITE + 'week10/task1.html', source: REPO + 'week10/task1.html' }
     ];
 
-    function FilterBar({ techs, selected, onSelect }) {
+    function FilterBar({ options, selected, onSelect }) {
       return (
-        <div className="filter-bar" role="toolbar" aria-label="Filter projects by technology">
-          {techs.map(t => (
-            <button
-              key={t}
-              type="button"
-              className={t === selected ? 'filter-pill active' : 'filter-pill'}
-              aria-pressed={t === selected}
-              onClick={() => onSelect(t)}
-            >
-              {t}
-            </button>
-          ))}
+        <div className="filter-row" role="group" aria-label="Filter by technology">
+          {options.map(function (option) {
+            return (
+              <button key={option} type="button" className={option === selected ? 'is-active' : ''} aria-pressed={option === selected} onClick={function () { onSelect(option); }}>
+                {option}
+              </button>
+            );
+          })}
         </div>
       );
     }
 
-    function ProjectCard({ title, description, tech, github, demo }) {
+    function ProjectCard({ title, summary, tools, demo, source }) {
       return (
         <article className="project-card">
           <div>
             <h3>{title}</h3>
-            <p>{description}</p>
+            <p>{summary}</p>
           </div>
           <div>
-            <ul className="tech-pill-list" aria-label="Technologies used">
-              {tech.map(t => (
-                <li key={t} className="tech-pill">{t}</li>
-              ))}
+            <ul className="tool-list" aria-label="Tools used">
+              {tools.map(function (tool) { return <li key={tool}>{tool}</li>; })}
             </ul>
-            <div className="project-actions">
-              <a href={demo} target="_blank" rel="noopener noreferrer" className="live-btn">
-                Live Demo &rarr;
-              </a>
-              <a href={github} target="_blank" rel="noopener noreferrer" className="gh-btn">
-                GitHub
-              </a>
-            </div>
+            <p className="project-links">
+              <a href={demo} target="_blank" rel="noopener noreferrer">Open page</a>
+              <a href={source} target="_blank" rel="noopener noreferrer">View source</a>
+            </p>
           </div>
         </article>
       );
@@ -340,63 +227,38 @@ function ProjectCard({ title, description, tech, github, demo }) {
 
     function ProjectList({ projects }) {
       if (projects.length === 0) {
-        return (
-          <div className="empty-state">
-            <p>No projects match the selected technology filter.</p>
-          </div>
-        );
+        return <p className="empty-state">No projects use that filter. Pick another tool.</p>;
       }
-
       return (
         <div className="project-grid">
-          {projects.map(p => (
-            <ProjectCard
-              key={p.id}
-              title={p.title}
-              description={p.description}
-              tech={p.tech}
-              github={p.github}
-              demo={p.demo}
-            />
-          ))}
+          {projects.map(function (project) {
+            return <ProjectCard key={project.id} title={project.title} summary={project.summary} tools={project.tools} demo={project.demo} source={project.source} />;
+          })}
         </div>
       );
     }
 
     function GalleryApp() {
-      const [selectedTech, setSelectedTech] = useState('All');
-
-      // Dynamically extract distinct technologies from dataset
-      const techs = useMemo(() => {
-        return ['All', ...new Set(MY_PROJECTS.flatMap(p => p.tech))];
+      const [selected, setSelected] = useState('All');
+      const options = useMemo(function () {
+        return ['All'].concat(Array.from(new Set(PROJECTS.flatMap(function (project) { return project.tools; }))));
       }, []);
-
-      const visibleProjects = useMemo(() => {
-        if (selectedTech === 'All') return MY_PROJECTS;
-        return MY_PROJECTS.filter(p => p.tech.includes(selectedTech));
-      }, [selectedTech]);
+      const visible = useMemo(function () {
+        return selected === 'All' ? PROJECTS : PROJECTS.filter(function (project) { return project.tools.indexOf(selected) !== -1; });
+      }, [selected]);
 
       return (
         <div>
-          <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',flexWrap:'wrap',gap:10}}>
-            <FilterBar
-              techs={techs}
-              selected={selectedTech}
-              onSelect={setSelectedTech}
-            />
-            <span style={{fontSize:'0.88rem',color:'#64748b',fontWeight:600}}>
-              Showing {visibleProjects.length} of {MY_PROJECTS.length} projects
-            </span>
-          </div>
-
-          <ProjectList projects={visibleProjects} />
+          <FilterBar options={options} selected={selected} onSelect={setSelected} />
+          <p className="gallery-meta" aria-live="polite">Showing {visible.length} of {PROJECTS.length} projects</p>
+          <ProjectList projects={visible} />
         </div>
       );
     }
 
     ReactDOM.createRoot(document.getElementById('root')).render(<GalleryApp />);
   </script>
-  <script src="../reveal.js"></script>
+
   <script src="../dune.js" data-root="../" data-week="Week 11" defer></script>
 </body>
 </html>
